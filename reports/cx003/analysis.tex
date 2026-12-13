@@ -52,7 +52,7 @@ The STMN2--MATCAP hypothesis asks whether resistant cells can buffer a change in
 Both start at \(3.52424\ \uM\). The effect in each arm is about \(1\%\). Both initially rise.}
 
 \subt{What a stationary measurement misses}
-For the published proliferative parameters, total tubulin \(T=5\ \uM\) and fixed tubulin tyrosine ligase (TTL), both mechanisms restore polymer concentration \(P\) and its detyrosinated fraction \(f\). The gross polymer exchange flux \(J\) distinguishes them before the step. The soluble response provides a second test when absolute exchange is unavailable.
+For the published proliferative parameters, total tubulin \(T=5\ \uM\) and fixed tubulin tyrosine ligase (TTL), both mechanisms restore polymer concentration \(P\) and its detyrosinated fraction \(f\). The gross polymer exchange flux \(J\) distinguishes them before the step. With known starting pools, half-saturation constants and fractional change, one late soluble Tyr level identifies exchange relative to modification flux, even if both responses have the same sign.
 
 \begin{center}\small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
@@ -181,6 +181,39 @@ Here \(N(d_0)=3.14856\ \rate\) and \(N'=3p+W>0\). Thus the split tangent \(\Gamm
 The starting bulk interval is approximately \([12.206\%,24.715\%)\). Its endpoints require the matched pools and calibrated shapes.}
 
 \newpage
+\topic{One plateau identifies relative exchange}
+\lead{Claim} Fix the four initial concentrations, the three Michaelis constants and the fractional TCP change. Across all admissible positive exit multipliers, final soluble Tyr is strictly increasing in the initial exchange-to-modification ratio \(J/q\). This holds for arbitrary positive kinetic constants in this model, even when both responses have the same sign.
+
+Let \(\rho=k'/k\in(0,1)\), \(r=q'/q\), \(\eta=q/A=S/(J/q)\) and \(\phi_i(x)=x/(h_i+x)\) for \(i=Y,D,H\), with \(h_H=h_{\ttl}\). Initially \(Ay=u_YG_Y+q\) requires \(0<\eta<y\). Conversely choose any such \(\eta\) and \(A>0\). Set \(q=A\eta\), \(k=q/L(X)\), \(v=q/H(d)\), \(u_Y=A(y-\eta)/G_Y(X)\) and \(u_D=A(d+\eta)/G_D(Z)\). These realize the given state with positive rates.
+
+\subt{Eliminating the unknown maximal rates}
+Divide final by initial balances. With only TCP altered, a trial \(r\) specifies all final pools,
+\begin{align}
+ X'&=Xr/\rho, & \phi_H(d')&=r\phi_H(d),\nonumber\\
+ \frac{\phi_D(Z')}{\phi_D(Z)}&=\frac{d'+r\eta}{d+\eta},&
+ y'&=(y-\eta)\frac{\phi_Y(X')}{\phi_Y(X)}+r\eta .\label{inverse}
+\end{align}
+Their sum increases strictly with \(r\). At \(r=\rho\), \(X'=X\), \(y'\le y\), \(d'<d\), \(Z'<Z\). At \(r=1\), \(X'>X\), \(y'\ge y\) and the other pools are unchanged. Hence the total constraint has a unique root in \((\rho,1)\), including at the limiting \(\eta=0,y\).
+
+Write \(F(r,\eta)=y'\) and \(N(r,\eta)=X'+Z'+d'\) in \eqref{inverse}. Both increase strictly with \(r\). At fixed \(r\) one has \(d'=h_H rd/[h_H+(1-r)d]<rd\), so
+\[
+ F_\eta=r-\frac{\phi_Y(X')}{\phi_Y(X)}<0,\qquad
+ \frac{\partial}{\partial\eta}\frac{d'+r\eta}{d+\eta}
+ =\frac{rd-d'}{(d+\eta)^2}>0 .
+\]
+Thus \(N_\eta>0\). Implicit differentiation of \(F+N=T\) gives the ordering and inverse sensitivity,
+\begin{equation}
+ \frac{dy'}{d\eta}=\frac{F_\eta N_r-F_rN_\eta}{F_r+N_r}<0,\qquad
+ \frac{d\log(J/q)}{dy'}=-\frac{1}{\eta\,dy'/d\eta}>0.
+\end{equation}
+Every plateau strictly between the limiting values at \(\eta=y\) and \(\eta=0\) identifies one \(J/q\). The implied initial Detyr share of exit \((d+\eta)/S\) can be compared with the common-exit prediction \(\theta\). Absolute time remains unidentified.
+
+\subt{What measurement precision would affect}
+At \(2\to1.6\), the attainable plateau lies between \(3.398314\) and \(3.607449\ \uM\) (rounded limits). The joint and split plateaus recover \(J/q=7.65326\) and \(2.55515\). With all other inputs fixed, a \(1\) nM increase in plateau changes the inferred ratios locally by about \(2.38\%\) and \(1.08\%\), respectively. These are sensitivities. No assay precision is assumed.
+
+Since \(q\) is shared by the matched branches, the joint plateau is higher throughout their elevated overlap. At \(1.2\to0.12\) both changes are negative, yet \(-70.09\) nM exceeds \(-187.55\) nM. Without a known \(\rho\), starting pools and kinetic shapes the numerical inversion is unjustified.
+
+\newpage
 \topic{Paired constraints when soluble Detyr is missing}
 Consider two stationary conditions \(i=0,1\) with common exits within each condition. Retain the same kinetic shapes. Let \(G_i=G_Y(X_i)+G_D(Z_i)\), \(\theta_i=G_D(Z_i)/G_i\), \(U_i=u_i/a_i\), \(M_i=S_i\theta_i\). R007's \(\alpha_i\) is \(A_i\). Its saturation variable is denoted by \(\sigma_i\) here to distinguish it from the soluble fraction \(s_i=d_i/S_i\). Positive common-exit states require
 \[
@@ -266,7 +299,7 @@ Keep shared shapes, assay covariance and recovery in a joint uncertainty region.
 \doi{10.1073/pnas.2024055118}{STMN2-dependent resistance} and \doi{10.1093/jmcb/mjag008}{MATCAP regulation} were observed in separate settings. \doi{10.1038/s41467-026-75440-8}{MATCAP loss} can itself impair congression. The causal test still requires STMN2-intact versus deficient KP1-R6 cells at native versus selectively normalized MATCAP output under treatment, with scaffolding preserved. Both the mitotic error excess and viable-outgrowth deficit must narrow through improvement in deficient cells.
 
 \subt{Provenance and numerical checks}
-{\small \doi{10.1371/journal.pcbi.1010236}{Grignard et al.} established the kinetics and studied coupled rate changes. \doi{10.1016/j.cub.2023.10.068}{Tang et al.} modeled spatial heterogeneity. R009 and R007 supply the common-exit obstruction, enzyme route and paired fixed-rate bounds. The joint proposal was supplied for verification. The split mimic, finite-change separation and extension \eqref{sharp} go beyond those inputs. Priority remains open.
+{\small \doi{10.1371/journal.pcbi.1010236}{Grignard et al.} established the kinetics and studied coupled rate changes. \doi{10.1016/j.cub.2023.10.068}{Tang et al.} modeled spatial heterogeneity. R009 and R007 supply the common-exit obstruction, enzyme route and paired fixed-rate bounds. The joint proposal was supplied for verification. The split mimic, sign separation, plateau inversion and extension \eqref{sharp} go beyond those inputs. Priority remains open.
 
 Helix \texttt{e76c94c} supplies the \doi{10.5281/zenodo.6405774}{CDTP equations and constants}. Eleven independent-start integrations and twelve step checks agreed with the algebra within \(10^{-8}\ \uM\) using the same rate laws. Run \texttt{bash scripts/cx003.sh} for all tables and Fig.~1. The accompanying notes give solver settings, versions, checksums and limits.\par}
 \end{document}

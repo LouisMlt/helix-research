@@ -1,47 +1,34 @@
 # CX-003 research checkpoint
 
-Base `e76c94c790623c46cb79bc1fc3994c602c1c2caa` on research. Use only `cx003/compensation-discrimination`. Await scientific review before merge. The draft manuscript and private briefing materials are excluded. This work concerns kinetic predictions, with no new biological outcome analysis.
+**State** — Scientific analysis complete for independent review. The calculation is reproducible offline. The parent STMN2–MATCAP causal claim remains open. Work is isolated on `cx003/compensation-discrimination` in [Helix](https://github.com/LouisMlt/helix-research), based on `e76c94c790623c46cb79bc1fc3994c602c1c2caa`. Do not merge before scientific review. Preserve `research` and the frozen manuscript. Public material excludes the briefing files and raw data.
 
-## Progress
+## Completed
 
-- Read the original model and pinned results. Checked model deposit, empirical table headers and study designs. No useable direct test in the three specified studies.
-- Derived the common-rate boundary, a split-disassembly mimic, a sign counterexample and an onset diagnostic. Initial analytical calculations are in `src/compensation.py`. The paper in this directory is a working result until testing and review.
-- Examples at twice effective TCP with fixed TTL give the same restored polymer and bulk fractions for joint and split routes. Gross exchange differs by about threefold. An isolated TCP change should distinguish them through the early soluble Tyr response.
+- [Report](analysis.pdf) and [LaTeX](analysis.tex), [online paper](scientific-report.md), [Figure 1](../../results/cx003/compensation.pdf) and [all tables](../../results/cx003). The supplied joint proposal was verified independently by the flux-share calculation and numerically from the pinned laws.
+- [Sign theorem](sign-rule.md) for all strictly partial isolated decreases in the stated initial interval. Selective exits match all four joint pools and modification flux. The late soluble Tyr changes at $2\to1.6$ are $+36.82$ and $-35.10$ nM. Early sampling can reverse the interpretation.
+- [Single-plateau inversion](plateau.md) orders $J/q$ even when the changes have the same sign. The result requires known fractional step, starting concentrations and half-saturation constants. An absolute clock remains unidentified.
+- [Paired bounds](paired-activity.md) reproduce R007 and extend the linked-scale argument to measured joint exchange. [Measurement audit](measurement-audit.md) records why the three targeted studies do not test the prediction. No repeat RNA analysis, earlier simulation sweep or data fitting.
 
-## Resume
+## Resume in a fresh checkout
 
-From the repository root, use `python -c 'from src.compensation import *; print(BASE, LIMIT, compensate("split", 2))'` with the existing requirements. Next generate aggregate tables from the analytic functions, verify independently initialized ODE trajectories, quantify finite time bias, add focused tests, figure, report and minimal README links. Only rerun direct CX-003 checks and checksum checks of old evidence. Avoid repeating existing simulations or RNA analysis. No external data are required for the mathematical work.
+```bash
+git clone --branch cx003/compensation-discrimination --single-branch https://github.com/LouisMlt/helix-research.git
+cd helix-research
+git rev-parse HEAD
+sha256sum -c reports/cx003/SHA256SUMS
+bash scripts/cx003.sh --tex
+sha256sum -c reports/cx003/SHA256SUMS
+git status --short
+```
 
-To check applicability, restrict scope to Grignard S1 Data and Zenodo 6405774, Matson et al. PMC13779235 and Beccari et al. Zenodo 15346391. All three are near misses. Keep any external originals untracked. Work within 10 MB new transfers, 900 s CPU, one worker, under 2 GB target and zero extra cost. No new infrastructure. Update this checkpoint and push changes only to this feature branch.
+Use the [recorded environment and numerical checks](reproduction.md). Omit `--tex` to skip only PDF compilation. No external files are required for recalculation. The analysis uses the same cumulative resource allowance across sessions. Measured response bytes, solver tolerances and CPU estimates are in the notes. No further searches or repeat analyses are needed for this assignment.
 
-## Derivation checkpoint
+Relative to the base the changes are the README entry, `src/{compensation,compensation_figure,cx003,paired_bounds,plateau}.py`, `tests/test_compensation.py`, `scripts/cx003.sh`, `reports/cx003/` and `results/cx003/`. The feature branch includes the full cumulative diff. Inspect it using `git diff --stat e76c94c HEAD`. For an exported patch, check applicability against the pinned base using `git apply --check CX003.patch` in a clean checkout. Existing verification modes are unchanged.
 
-The main new result is now the all-amplitudes sign test in [sign-rule.md](sign-rule.md). This supersedes focus on a single onset measurement. The early response and final soluble Tyr have opposite signs for split exits. Show the finite-window limitation and test both sides of the lower boundary. Recreate with `from src.compensation import *` and `equilibrium(compensate("joint",2),1.6)`. The upper feasibility threshold and the lower discrimination threshold answer different questions. No claim of global priority or experimental evidence.
+## Open scientific questions
 
-## Numerical checkpoint
+1. Can the available soluble pools, kinetic shapes and effective TCP change be calibrated independently in matched on-drug resistant cells? The reference model is uncalibrated in that setting.
+2. Does the post-change plateau resolve the sign after allowing for shared measurement uncertainty, drift, sequestration and changes in other rates? If those assumptions fail, a disagreement need not identify the responsible mechanism.
+3. Is the change attributable to MATCAP and STMN2, and does selective normalization preferentially improve both mitotic fidelity and outgrowth in deficient cells? That causal comparison remains missing. No global mathematical priority claim is made.
 
-Six focused tests pass. Reproduce now with `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m src.cx003` and `python -m unittest discover -s tests -p test_compensation.py -v`. Eight TSV files are tracked in results/cx003. Eleven equilibrium checks from an independent starting mixture and twelve post-change comparisons pass. The 20% example at initial k = 2 gives +0.036822 and −0.035096 µM at the new steady states. In the split model the first detected return through zero occurs at 13.94 model seconds. Below the guaranteed interval, at k = 1.2, the joint response changes sign with the reduction size. These are model outputs only. Next finish the empirical source inventory, one integrated figure and report, and verify a clean reproduction.
-
-## Applicability checkpoint
-
-The eligibility check is complete. See [measurement-audit.md](measurement-audit.md) and [sources.tsv](sources.tsv) for URLs, sizes, digests, measured units, predeclared comparison and stopping reasons. The Beccari workbook was found and its labels checked. No table met the direct kinetic eligibility rule. No further searches or downloads required.
-
-## Figure checkpoint
-
-The integrated vector figure and a 300 dpi preview are committed. Run `bash scripts/cx003.sh` from the root to rebuild all nine numerical tables and three renderings offline. All seven focused tests passed including the complete sign boundary. The PDF has embedded fonts, and SVG labels are text. Next consolidate the scientific report, source parameters, numerical validation and remaining limitations. Confirm a clean reproduction before review.
-
-## Paired activity checkpoint
-
-Integrated the R007 handoff into [paired-activity.md](paired-activity.md). The common-exit interval and singleton were reproduced with a shared nuisance scale. The new sharp joint interval uses a single basal scale linked by the exchange fold. Eight tests pass. No private source text or draft was added. Next integrate the bounds into the figure, add the LaTeX manuscript source for this analysis, build and inspect the typeset PDF, finish reproducibility notes and verify the remote tip. Do not edit the earlier hypothesis manuscript.
-
-## Figure and R007
-
-Panel E now compares the fixed-assembly singleton, R007 interval and joint scaling interval. Its data come from the paired bounds table. Continue with the typeset report, numerical provenance and a clean reproduction.
-
-## Typeset report
-
-The standalone eight-page [report](analysis.pdf) and [LaTeX source](analysis.tex) are ready. The original paper is unchanged. Use `bash scripts/cx003.sh --tex` to include the PDF build. Complete the numerical provenance notes, content hashes and a clean source reproduction before handing off for scientific review.
-
-## Relative exchange result
-
-An additional analytical result in [plateau.md](plateau.md) resolves the ranking even for same-sign steps and recovers $J/q$ given a calibrated fractional TCP change, starting pools and kinetic shapes. All 12 existing step contrasts passed inverse recovery, nine focused tests passed including derivative checks. Incorporate the result into both report formats and complete the clean reproduction and checksums.
+For further authorized scientific work, continue from the remote tip. Record intermediate results and unresolved questions here, push incremental commits to this branch only and compare the remote head with local HEAD before ending. Do not force-push.

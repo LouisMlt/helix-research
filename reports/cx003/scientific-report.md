@@ -8,6 +8,8 @@
 
 This sign separation holds for **every strictly partial decrease** over a defined interval of the published proliferative model. At a starting detyrosination multiplier of 2, a 20% decrease gives **+36.82 versus −35.10 nM** from a shared 3.52424 µM starting pool. The split response initially rises before it falls. A single early measurement could therefore suggest the wrong mechanism.
 
+When the fractional change, initial pools and kinetic shapes are known, one late soluble Tyr concentration also identifies the initial ratio $J/q$ of gross exchange to modification flux. This ordering survives even when both responses have the same sign.
+
 **Evidence status.** These are model deductions. There are no new biological outcomes. Neither the size of the catalytic increase, the clock, nor either STMN2 mechanism has been established in resistant lung cells. The discriminating measurement is a soluble tubulin concentration, separate from spindle localization, mitotic fidelity and outgrowth.
 
 ![Four pools, the feasibility limits, sign boundary, modeled time course and paired activity constraints](../../results/cx003/compensation.png)
@@ -113,6 +115,14 @@ $$
 $$
 These are absolute rates in inverse minutes. At fixed $P,f$ their folds across states equal the exit multiplier folds without knowing the step amplitude. For a downward step both routes initially gain soluble Tyr. For split exits at $2\to1.6$ the predicted small early increase peaks at 0.706 nM around 8.42 model seconds and crosses zero near 13.94 seconds. The late signals are about 1% of the starting soluble Tyr pool, with opposite signs. The assumed fixed controls and a resolved new plateau matter more than sampling at a particular model time. If other rates adapt, a failed sign prediction is ambiguous.
 
+### How much exchange can one plateau identify?
+
+**A stronger ordering.** For any positive parameters of these rate laws, at the same four initial pools, half-saturation constants and fractional decrease $\rho=k'/k$, final soluble Tyr increases strictly with the initial ratio $J/q$. The matched branches share $q$, so the joint plateau is higher after every such decrease, even outside the opposite-sign interval. At $1.2\to0.12$ both changes are negative, yet the joint response is $-70.09$ nM and the split response is $-187.55$ nM.
+
+Set $\eta=q/A=S/(J/q)$ and $r=q'/q$. The final pool equations normalized by their initial values depend on $\rho,\eta,r$ and the half-saturation constants. They eliminate all maximal rates. Conservation fixes $r$ uniquely for each $0<\eta<y$. The [implicit derivative and inversion](plateau.md) show that a single exact plateau in the attainable range determines one $J/q$. The implied initial Detyr share of exit $(d+\eta)/S$ can then be checked against $\theta$. Absolute rates still require a clock.
+
+For the illustrated $2\to1.6$ change the two inferred ratios are 7.65326 and 2.55515. A 1 nM increase in the plateau changes them locally by about 2.38% and 1.08% respectively at fixed inputs. This is a sensitivity calculation. Uncertainty in the starting pools, fractional step and kinetic shapes must be included in any experimental estimate.
+
 ## 5. Experimental interpretation and boundary of the claim
 
 |Observation with interpretable uncertainty|Implication within the stated models|
@@ -126,7 +136,7 @@ A fair comparison requires matched, near-stationary resistant cells under mainta
 
 **Empirical gate.** [Grignard S1 Data](https://doi.org/10.1371/journal.pcbi.1010236.s006) contains intensity summaries without the necessary partition. [Beccari et al.](https://doi.org/10.5281/zenodo.15346391) provide accessible growth, extraction and nocodazole tables, but no joint exchange and modification measurement. [Matson et al.](https://doi.org/10.64898/2026.11.07.764673) report growth, catastrophe and relative partition in different assays. These observations challenge a universal sign for STMN2 effects. They do not calibrate resistant-cell fluxes. The [targeted file audit](measurement-audit.md) records the eligibility rule, file sizes, source limits and exclusions. No new biological table qualified for analysis.
 
-**Prior work and causality.** [Grignard](https://doi.org/10.1371/journal.pcbi.1010236) established the model and studied parameter co-variation. [Tang](https://doi.org/10.1016/j.cub.2023.10.068) showed how heterogeneous enzyme action and stabilization can shape spatial enrichment. The [previous Helix analysis](../scientific-report.md) demonstrated ambiguity of aggregate measurements. The R009 analysis already gave the common-exit obstruction, enzyme route and relative-rate reconstruction. The joint formula and its numerical example were supplied for verification. The R007 audit added the common-exit activity bound. The additional results here are the joint exchange bound, the bulk sign criterion, the split mimic and the finite-change discriminator. No claim of worldwide originality is made.
+**Prior work and causality.** [Grignard](https://doi.org/10.1371/journal.pcbi.1010236) established the model and studied parameter co-variation. [Tang](https://doi.org/10.1016/j.cub.2023.10.068) showed how heterogeneous enzyme action and stabilization can shape spatial enrichment. The [previous Helix analysis](../scientific-report.md) demonstrated ambiguity of aggregate measurements. The R009 analysis already gave the common-exit obstruction, enzyme route and relative-rate reconstruction. The joint formula and its numerical example were supplied for verification. The R007 audit added the common-exit activity bound. The additional results here are the joint exchange bound, the bulk sign criterion, the split mimic, the finite-change discriminator and the single-plateau inversion. No claim of worldwide originality is made.
 
 [STMN2-dependent resistance](https://doi.org/10.1073/pnas.2024055118) and [PRMT5-dependent MATCAP regulation](https://doi.org/10.1093/jmcb/mjag008) come from separate experimental contexts. [MATCAP loss can itself impair congression](https://doi.org/10.1038/s41467-026-75440-8). The missing causal comparison remains STMN2-intact versus deficient resistant KP1-R6 cells with native versus selectively normalized MATCAP output during maintained PRMT5 inhibition. Both the additional mitotic errors and the viable-outgrowth deficit must narrow through improvement in deficient cells. Corrected local catalysis without preferential recovery of both would challenge that joint claim. A kinetic sign by itself cannot establish rescue or clinical benefit.
 
