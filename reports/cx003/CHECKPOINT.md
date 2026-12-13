@@ -13,3 +13,7 @@ Base `e76c94c790623c46cb79bc1fc3994c602c1c2caa` on research. Use only `cx003/com
 From the repository root, use `python -c 'from src.compensation import *; print(BASE, LIMIT, compensate("split", 2))'` with the existing requirements. Next generate aggregate tables from the analytic functions, verify independently initialized ODE trajectories, quantify finite time bias, add focused tests, figure, report and minimal README links. Only rerun direct CX-003 checks and checksum checks of old evidence. Avoid repeating existing simulations or RNA analysis. No external data are required for the mathematical work.
 
 To check applicability, restrict scope to Grignard S1 Data and Zenodo 6405774, Matson et al. PMC13779235 and Beccari et al. Zenodo 15346391. All three are near misses. Keep any external originals untracked. Work within 10 MB new transfers, 900 s CPU, one worker, under 2 GB target and zero extra cost. No new infrastructure. Update this checkpoint and push changes only to this feature branch.
+
+## Derivation checkpoint
+
+The main new result is now the all-amplitudes sign test in [sign-rule.md](sign-rule.md). This supersedes focus on a single onset measurement. The early response and final soluble Tyr have opposite signs for split exits. Show the finite-window limitation and test both sides of the lower boundary. Recreate with `from src.compensation import *` and `equilibrium(compensate("joint",2),1.6)`. The upper feasibility threshold and the lower discrimination threshold answer different questions. No claim of global priority or experimental evidence.

@@ -192,3 +192,41 @@ def counterexample(k):
     u = (4.5-2*x)*(1+x)/(5*x)
     return dict(k=k, X_uM=x, Z_uM=x, y_uM=4.5-2*x-d, d_uM=d, u=u,
                 P_uM=2*x, f=.5, b=(x+d)/4.5)
+
+
+def equilibrium(s, k_after):
+    """Fixed controls after a k change. Parameterize the equilibrium by X."""
+    if not isfinite(k_after) or k_after < 0:
+        raise ValueError("Invalid post-change k")
+    A = s.a*P_RATE
+
+    def residual(X, return_state=False):
+        q = k_after*shapes(X, 0.)[2]
+        if q >= s.v*C["Vm2"]:
+            return np.inf
+        d = soluble(q, s.v)
+        g = (A*d + q)/s.uD
+        if g >= C["km1"]:
+            return np.inf
+        Z = C["mc1"]*g/(C["km1"]-g)
+        y = (s.uY*shapes(X, Z)[0]+q)/A
+        if return_state:
+            return np.array([y, d, Z, X])
+        return X+Z+y+d-T
+
+    root = brentq(residual, 0., T, xtol=2e-15)
+    return residual(root, True)
+
+
+def gamma(s, final=None):
+    """Dimensionless secant criterion. Equal start/end gives the tangent."""
+    _, d, Z, X = s.pools if final is None else final
+    Y, D = s.initial_response()
+    Y *= (C['mc2']+s.X)/(C['mc2']+X)
+    D *= (C['mc1']+s.Z)/(C['mc1']+Z)
+    W = s.v*C['Vm2']*C['Km2']/((C['Km2']+s.d)*(C['Km2']+d))
+    return Y/W + Y/D*(1 + s.a*P_RATE/W)
+
+
+X_ZERO = equilibrium(BASE, 0.)[3]
+K_SEPARATE = shapes(0., 0., X_ZERO-X0-Z0)[3]/L0
