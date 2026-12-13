@@ -9,6 +9,10 @@
 - [Single-plateau inversion](plateau.md) orders $J/q$ even when the changes have the same sign. The result requires known fractional step, starting concentrations and half-saturation constants. An absolute clock remains unidentified.
 - [Paired bounds](paired-activity.md) reproduce R007 and extend the linked-scale argument to measured joint exchange. [Measurement audit](measurement-audit.md) records why the three targeted studies do not test the prediction. No repeat RNA analysis, earlier simulation sweep or data fitting.
 
+## Clean reproduction on 13 December 2026
+
+A fresh local clone at `8c7bb27901e3dc6bd6ae9ce8fd466111aa38a069`, with new Matplotlib and TeX caches, rebuilt all ten tables, all three representations of the figure and the nine-page PDF byte for byte. All 36 file checksums passed before and after the build. Nine focused tests, the original nine-file checksum check and the original flux-conservation and drift-rejection tests passed. No tracked changes resulted. The build used 8.79 CPU seconds and peak child RSS of about 125 MiB. The binary patch applied in check-only mode against the pinned base. This confirms computational reproducibility in the same software environment. Empirical validation remains outstanding.
+
 ## Resume in a fresh checkout
 
 ```bash
