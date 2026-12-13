@@ -1,37 +1,40 @@
-# CX-005 · Provisional causal identification
+# CX-005 · Causal identification checkpoint
 
-Started from the verified default research branch at 5e578bfa293893bd4817f3987ea4cb9c7e06225e on 13 December 2026. Branch cx005/causal-identification was absent at the starting ref check. Preserve all prior evidence and keep therapeutic screen work separate. The brief's SHA-256 is 7cda3394bb1e978d2ece092641b3ad2a01e0616bc79f4fdc02e1a8027b30f593.
+**Evidence and calculations complete for review, 13 December 2026.** [Scientific report](scientific-report.md) · [Figure](../../results/cx005/evidence.pdf) · [Source ledger](access.tsv) · [Reproduction guide](reproduction.md) · [SHA-256 manifest](SHA256SUMS)
 
-**Target fixed before source screening.** Restrict to established resistant KP1-R6 cells under sustained, verified PRMT5 suppression. Compare native versus selectively normalized local MATCAP catalytic output at intact and deficient STMN2. Use an additive contrast on expected viable descendant count per starting cell at a common fixed follow-up, and separately the fraction of tracked first mitoses with a prespecified congression error. Report mitotic entry separately because survival and entry can change the risk set. Require absolute improvement in deficient cells as well as a positive differential outgrowth effect and a negative differential error effect. Taxane response is separate. Whole-gene deletion cannot stand in for selective normalization.
+## Scientific status
 
-**Next.** Check public intervention coverage, publication status, guide labels, comparator and usable effect estimates before any quantitative extraction. A missing target, hit-list omission, or inaccessible table is never a measured null. Do not rank genes or estimate the interaction from single-gene screens. Construct time-indexed causal alternatives and explicit nonidentification witnesses if the required joint intervention is absent. Preserve the 50 MB and 900 CPU second cumulative caps, no raw source redistribution or paid resources. Push provisional changes and verify the feature ref after each checkpoint.
+The proposed STMN2-dependent correction of mitotic errors and outgrowth remains unidentified. Two derived knockout clones support STMN2 dependence of the resistance phenotype in their native MATCAP setting. Two causal models agree on available interventions yet disagree on a selective correction in deficient cells. The DU145 counts and separate human MATCAP source measurements answer narrower questions. The countermodels are synthetic. Collateral paclitaxel sensitivity remains separate.
 
-## Provisional intervention inventory
+The key missing evidence is matched outgrowth and error data for both STMN2 states and both MATCAP policies in an established resistant background with equivalent PRMT5 suppression. The status of a public Fowler knockout RNA accession and candidate scores for the A549 and pancreatic screens remains unresolved. Those files alone would leave the joint contrast unidentified. See the report for scope, assumptions and falsification criteria.
 
-The H2171 EpiC annotated library in Supplementary Table 1 covers neither candidate. The DU145 annotation (GSE222018) covers STMN2 and KIAA0895L with six guides each. GSE222018 lists three processed guide-count tables (day 0, DMSO, EPZ015666), one sample per condition, no replicate dispersion. These are counts, not raw reads. Before extraction, fix the endpoint as the median within-guide log2 normalized drug/vehicle count ratio, with a one-count offset and median-of-ratios scaling in the style of the stated MAGeCK analysis. Show individual counts, direction concordance, library halves and depth-normalization sensitivity. Check non-targeting controls and a common essential marker against day zero. No inferential test of gene significance. The three samples cannot identify an interaction of the two genes. Do not mix the vehicle versus day-zero fitness comparison with the drug contrast.
+## Recover the work
 
-The public AACR records for the two Paralog tables are located. Confirm coverage from both files before using any score. The three pancreatic workbooks instead cover PDX characteristics, antibody panels and splicing. The Yang article and supplementary PDF and current GEO/Fowler metadata are available for intervention mapping. No target response has been inspected in the DU145 or Paralog data at this checkpoint.
+```bash
+git clone --branch cx005/causal-identification --single-branch https://github.com/LouisMlt/helix-research.git
+cd helix-research
+git rev-parse HEAD
+sha256sum -c reports/cx005/SHA256SUMS
+python3 -m unittest discover -s tests -p test_cx005.py -v
+```
 
-## Provisional quantitative results
+The tests use the published summaries and NumPy. To rebuild with the environment in the [guide](reproduction.md), run `bash scripts/cx005.sh --input DIRECTORY` on a verified cache, then check the manifest again. A new copy without the cache can use `bash scripts/cx005.sh --fetch` with 17.39 MB of source responses in a fresh budget. The original source budget has insufficient headroom for a second complete download. Keep any raw inputs outside the tracked tree. Source inventories are date-specific.
 
-Run python3 -m src.cx005 --fetch in a fresh scientific environment with openpyxl to reproduce the five tables. The targeted annotation and count files are digest checked. DU145 normalized median drug versus vehicle changes were +0.146 for STMN2 and −0.144 for KIAA0895L. Both fall inside the middle half of the 1,000 non-targeting controls. There is only one deposited count column per condition. No STMN2 or MATCAP1 intervention was found among the Paralog single or pair labels. Yang et al. source workbooks show robust CENP-E recruitment with an inactive MATCAP mutant and increased misalignment under two different condensation perturbations. These contrasts come from different contexts. Next complete the explicit causal models and test their agreement on measured contrasts, document source boundaries, produce the figure and verify a clean reproduction.
+## Recovery history
 
-## Provisional identification proof
+The branch was created after checking the remote for collisions, from the then-current public research commit `5e578bfa293893bd4817f3987ea4cb9c7e06225e`. Assignment SHA-256 `7cda3394bb1e978d2ece092641b3ad2a01e0616bc79f4fdc02e1a8027b30f593`. The chronology is recoverable from the remote branch.
 
-The finite witness in src/cx005_witness.py is synthetic and separate from the five measured-data summaries. Both models agree at native MATCAP output in both STMN2 conditions and even under intact-cell normalization. They disagree on normalization in deficient cells. All four targeted tests passed. The October 2026 Fowler revision exists in bioRxiv metadata, but publisher access to the revision failed. Neither targeted GEO nor BioProject searches identified a corresponding public knockout series. The TNG908 methods and supplement give no usable two-gene effect table. The current ledger records 41,365,947 new body bytes including capped responses, apart from cached Mueller records. No further source acquisition is needed for the identification proof.
+| Revision | Preserved evidence |
+|---|---|
+| `d38612f` | Target population, effect scale and four sign conditions before source screening |
+| `7a63043` | Intervention inventory and normalization specification before extracting the DU145 responses |
+| `8b4bdfe` | Reproducible coverage checks, relative guide effects and source workbook summaries |
+| `7259613` | Exact counterexample, tests and extended access ledger |
+| `43e8814` | Complete calculations, driver and three renderings of the original evidence figure |
+| `75987f4` | Source-level assessment and outcome definitions |
+| `817fd22` | Quantitative synthesis, causal models, selection diagram and criteria for falsification |
+| `41423caa2c5c86b06a7f1d87b9c426191a27a0bb` | Complete scientific files, tests and integrity manifest used for the clean replay |
 
-## Provisional quantitative figure and offline replay
+## Verification
 
-The original three-panel figure separates public DU145 counts, in vitro CENP-E recruitment and U2OS misalignment. It contains no synthetic outcomes. Run `bash scripts/cx005.sh --fetch` with the dependencies in environment/requirements-cx005.txt or supply the nine cached input files with `--input DIRECTORY`. All four tests passed and all six tables and three renderings reproduced byte for byte in a second offline run (4.05 CPU seconds, peak child RSS 125,916 KiB). The scientific report, source limitations, provenance guide and final archive check remain to be recorded.
-
-## Provisional source-level report
-
-The report records the intervention definitions, source classifications, target identity checks and access limits. The calculations and figure are pinned at 43e8814df311ae4fb4c7114e63b8dacece66d6d6. Remaining sections summarize results, derive identification limits, specify falsification criteria and record clean replay.
-
-## Provisional causal analysis and source synthesis
-
-The report now includes both structural models, the transport diagram, the nonidentification proof, measured results, limits and falsification criteria. The knockout derivative evidence is specific to the tested resistant background. A full joint intervention remains absent. Finish the reproducibility guide and hash manifest, then replay an isolated archive with verified inputs.
-
-## Provisional integrity check
-
-The reproduction guide, input map and SHA-256 manifest are complete. A fifth test checks that the units, sample sizes and descriptive results match the MATCAP source panel summaries. Replay the committed archive with the nine verified cache entries to complete the handoff.
+A fresh Git archive of the last scientific revision passed all 19 CX-005 digest checks before and after the offline rebuild. The five targeted tests passed. The driver took 3.59 CPU seconds with peak child resident memory of 125,868 KiB. All 24 tests on this branch passed in the full unit suite. Both prior result manifests were unchanged and passed their checks. No assets from the separate drug-response branch were imported. See the [transfer accounting](reproduction.md) for measured source bytes and the limits of cumulative CPU measurement.
