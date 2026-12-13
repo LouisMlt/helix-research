@@ -1,0 +1,15 @@
+# CX-003 research checkpoint
+
+Base `e76c94c790623c46cb79bc1fc3994c602c1c2caa` on research. Use only `cx003/compensation-discrimination`. Await scientific review before merge. The draft manuscript and private briefing materials are excluded. This work concerns kinetic predictions, with no new biological outcome analysis.
+
+## Progress
+
+- Read the original model and pinned results. Checked model deposit, empirical table headers and study designs. No useable direct test in the three specified studies.
+- Derived the common-rate boundary, a split-disassembly mimic, a sign counterexample and an onset diagnostic. Initial analytical calculations are in `src/compensation.py`. The paper in this directory is a working result until testing and review.
+- Examples at twice effective TCP with fixed TTL give the same restored polymer and bulk fractions for joint and split routes. Gross exchange differs by about threefold. An isolated TCP change should distinguish them through the early soluble Tyr response.
+
+## Resume
+
+From the repository root, use `python -c 'from src.compensation import *; print(BASE, LIMIT, compensate("split", 2))'` with the existing requirements. Next generate aggregate tables from the analytic functions, verify independently initialized ODE trajectories, quantify finite time bias, add focused tests, figure, report and minimal README links. Only rerun direct CX-003 checks and checksum checks of old evidence. Avoid repeating existing simulations or RNA analysis. No external data are required for the mathematical work.
+
+To check applicability, restrict scope to Grignard S1 Data and Zenodo 6405774, Matson et al. PMC13779235 and Beccari et al. Zenodo 15346391. All three are near misses. Keep any external originals untracked. Work within 10 MB new transfers, 900 s CPU, one worker, under 2 GB target and zero extra cost. No new infrastructure. Update this checkpoint and push changes only to this feature branch.
