@@ -11,3 +11,7 @@
 Recovered the Yue et al. source workbooks by digest-tracked archive ranges. Figs. 4C,E and 5B,D,F,H binding values are open. Inspected only sheet names, header text and dimensions for Figs. 2D,I, 3D, 4H and 6C. Their qualitative conclusions are published and known. Numeric product curves remain unopened for model evaluation. An initial paper-to-workbook discrepancy in 5D needs documenting. The Matson preprint and its three-page supplement provide plots, without event-level tables. The Fowler October revision PDF is accessible and says deposition is in progress. This supersedes the earlier access limitation for the main text. The new source ledger totals 19,500,469 measured bytes. Reused cached sources were checked against previous branch hashes.
 
 Next freeze the predictions, models and scoring before inspecting the product measurements. Keep separate the grouped pre-cleavage contrast, the effect of lattice state and the unmeasured transport to KP1-R6.
+
+## Frozen evaluation boundary
+
+The protocol fixes the common exposure hypothesis, proportional gap, time-bin scoring, curvature inequality, stress tests and comparators. No numerical product values inspected or fitted yet. Use Fig. 3D for the reference shapes. Reserve Fig. 4H and 6C for the main numerical checks and Fig. 2 for channel checks. Treat potential trace reuse explicitly. No threshold or prediction will be tuned to the held-out results.
