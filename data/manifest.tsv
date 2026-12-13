@@ -1,0 +1,7 @@
+file	bytes	sha256	url
+counts.gz	662408	665766a78b3f6e4a86dcb5e39e11951d763142ca8cf0da411da057fabf8582b4	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE157nnn/GSE157715/suppl/GSE157715_hmuller_intCt.txt.gz
+samples	37371	897b843ffba055208477d7dbccd7dd29d0fe04dd335097496482e25d1accef6f	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE157715&targ=gsm&form=text&view=full
+models.zip	2214	eddca476946dce55a5c5fcc01c2d32ed8f8fce047b0c9b7f368eeef281ccda78	https://zenodo.org/records/6405774/files/models.zip
+genes	16190182	51f3115cc97808ed666be28abd5fe2790e829965ae764bc157c19579bcee38aa	https://www.informatics.jax.org/downloads/reports/MRK_ENSEMBL.rpt
+tables.zip	172781	ebac5d7f8e579a3687b50545a5e43a836e3d41cfa66e49cc6fb61c2f522a45cd	https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8968030/supplementaryFiles?includeInlineImage=false
+human	1404	f260be41cee0f668bee8b4b2aeee57ff4eb30e012defbd5b6e9d9d0db213d924	https://rest.uniprot.org/uniprotkb/search?query=%28gene_exact%3AMATCAP1%20AND%20organism_id%3A9606%29&format=tsv&fields=accession,id,gene_names,sequence
