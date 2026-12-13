@@ -21,14 +21,17 @@ jobs:
           bash scripts/verify.sh --archive 2>&1 | tee build/check.log
           cp build/verification.json build/archive.json
       - uses: actions/setup-python@v5
-        if: github.event_name == 'pull_request'
         with:
           python-version: '3.12.14'
+      - name: Recompute CX-003 tests, tables and figure in isolation
+        run: |
+          set -o pipefail
+          python -m pip install -r environment/requirements.txt
+          bash scripts/verify.sh --cx003 2>&1 | tee -a build/check.log
       - name: Run the primary solver and test suite on pull requests
         if: github.event_name == 'pull_request'
         run: |
           set -o pipefail
-          python -m pip install -r environment/requirements.txt
           bash scripts/verify.sh 2>&1 | tee -a build/check.log
       - uses: actions/upload-artifact@v4
         if: always()
@@ -37,6 +40,7 @@ jobs:
           path: |
             build/check.log
             build/archive.json
+            build/cx003-verification.json
             build/verification.json
             build/commit
             build/environment.txt
