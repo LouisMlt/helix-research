@@ -37,3 +37,7 @@ The source-data figure distinguishes time bins, observed fluorescence, held-out 
 ## Provisional report and attribution
 
 The report records the measured molecular response, scoring and limitations, prior findings, and the directional test based on reversing exposure history. The remaining sections are the STMN2 application, competing mechanisms and reproducibility. Both original figures and all numerical tables are recoverable at a91474f9d476583fbe22178135e6db86bb585762.
+
+## Report synthesis
+
+The report now includes the finite-window proof, the STMN2 application and the competing passive-binding hypothesis. The observed protein and cellular effects do not calibrate a survival response. All numerical results are unchanged. Remaining deliverables are the editable short note, source replay guide and integrity verification of the full branch.

@@ -112,3 +112,121 @@ This is a sign test without a fitted clock. If lattice state changes only the co
 This prediction needs a retained cohort, verified state histories, equivalent integrated exposures across orders and no persistent change to the enzymes. Drug exchange alone cannot ensure those conditions. [Yue et al. 2023, Fig. 4](https://doi.org/10.1016/j.cub.2023.07.062) found higher VASH1/SVBP activity on GMPCPP microtubules without comparably higher binding. [CCP1 studies](https://doi.org/10.3390/biom13020357) show an alternative ΔC2 route in TTL-deficient HeLa cells. In the 2026 Yue study, Fig. 6D, CHL-1 cells lacking VASH1/2 showed little Taxol-induced detyrosination except at long blot exposure. These observations make the two-background simplification conditional. A positive or negative order effect could also reflect state-dependent turnover. A null result does not specify the enzyme.
 
 In addition, under matched histories the two-cut product obeys $1\le C(rz)/C(z)\le r^2$ for $r\ge1$. If *only one* hazard scales, the upper limit is $r$. Both follow by integrating the two waiting-time densities over the triangle of completion before exit. A product gain above $r$ would therefore discriminate against a one-step change when the actual acceleration is independently established. The Taxol/PelA binding ratio alone cannot set that ceiling.
+
+## 4. A quantitative prediction for STMN2-dependent renewal
+
+**Exploratory extension after the frozen comparison.** Consider the fraction of newly incorporated dimers that reach ΔC2 before first exit or the end of the observation, whichever comes first. This avoids counting a modified dimer repeatedly. A snapshot of polymer fluorescence samples the survivors and is a different observable.
+
+![Synthetic renewal intervals, a sufficient dominance bound, and the predicted reversal in the STMN2 difference in ΔC2 gains.](../../results/cx006/residence.png)
+
+**Figure 2. Conditional mathematics and synthetic examples only.** A shows how two complete resets can give short or long exposures depending on timing. B gives the sufficient threshold for any increasing product response under uniform incorporation. C compares two hypothetical renewal profiles weighted by approximate Matson Fig. 1H bar heights. The illustrative multiplier 3.80 uses a reported binding contrast as a scenario. Neither a catalytic multiplier nor a tumor response was measured here. [Vector PDF](../../results/cx006/residence.pdf) · [Editable SVG](../../results/cx006/residence.svg) · [Example values](../../results/cx006/synthetic_interaction.tsv)
+
+### What catastrophe measurements leave open
+
+For an independent exponential exit clock of rate $\lambda$ and constant cleavage hazards, the two-cut probability is $ab/[(a+\lambda)(b+\lambda)]$. This standard identity is the Laplace transform of two waiting times. At $a=b=1/T$, three residence laws with mean $T$ give different probabilities. Deterministic residence gives 0.264, exponential residence 0.250, and equal masses at $0.1T$ and $1.9T$ give 0.632. The short and long subpopulations change the response substantially even with the same mean. [Residence examples](../../results/cx006/synthetic_residence.tsv)
+
+Catastrophe initiates shrinkage at an end. Rescue can preserve much of the lattice. Incorporations at different depths therefore have different residence times. [Age-dependent tip dynamics](https://doi.org/10.1016/j.cub.2013.05.059), [stochastic enzyme and stability feedback](https://doi.org/10.1016/j.cub.2023.10.068) and a [2026 fibroblast turnover preprint](https://doi.org/10.64898/2026.09.10.750621) caution against reading age from detyrosination or assigning one exit hazard to a catastrophe histogram.
+
+A simpler physical consequence is immediate. Continuous growth at speed $v$ gives age $d/v$ at distance $d$ behind a stationary growth front in the tip frame, without flux, loss or exchange. Slower growth **increases** exposure at that distance. Yet for a random new incorporation during uninterrupted constant growth the birth time is uniform regardless of $v$. Slower growth alone cannot reduce the fraction modified in that cohort. It can reduce the total number of modified dimers. Buffering must specify which quantity matters.
+
+### A bound that does not require the exact reset times
+
+Suppose growth is continuous at constant incorporation flux, a reset removes all new lattice instantaneously, and growth restarts immediately. Let $n$ be the number of positive segments including the last one in a film of length $T$. Segment lengths are $w_j T$ with $\sum_j w_j=1$. For a uniformly sampled incorporation the time $A$ to exit or censoring satisfies
+
+$$
+\Pr(A/T>u\mid w)=\sum_j(w_j-u)_+,\qquad
+(1-nu)_+\le \Pr(A/T>u\mid w)\le (1-u)_+.
+$$
+
+Averaging and using convexity gives a sharp sufficient condition. If both hazards in a higher-activity group increase by factor $r$ relative to a reference observed for the same duration, then
+
+$$
+\boxed{r\ge\mathbb E[n_{\rm high}]\quad\Longrightarrow\quad
+\mathbb E[C(r A_{\rm high})]\ge\mathbb E[C(A_{\rm ref})].}
+$$
+
+The result holds for every increasing response, including total Tyr loss and ΔC2. The intermediate alone need not increase. The proof uses stochastic ordering and makes no exponential assumption. The high-activity lower bound also holds if some new lattice survives resets with no additional exits and births unchanged. The sign-reversal calculation below requires the stronger complete-reset assumption. Nonuniform incorporation, a paused period, hidden exits and preferential loss of particular tails require measured residence distributions. [Proof and sharpness](derivations.md)
+
+**Numerical feasibility, not a treated-cell estimate.** Matson Fig. 1H shows roughly $(36,45,17,2,0)\%$ and $(20,31,37,10,2)\%$ in categories of zero through four catastrophes for 0 and $2\,\mu\mathrm M$ STMN2 (reported Fisher $p=0.0013$). The plot labels percentages of events and shows three large points per category. Neither the main text nor the three-page supplement gives enough denominators or timing to reconstruct the individual risk sets. If these weights described films, with each counted event a full reset, the illustrative mean segment counts would be **1.85 and 2.43**. Allowing ±2 percentage points per bar while maintaining unit total gives 1.77–1.97 and 2.31–2.55. This is a reading-error scenario only.
+
+Yue Fig. 5F, using 2 nM mNeonGreen-MATCAP1 lysate on HeLa GDP microtubules stabilized in Taxol or PelA buffers, gives WT $666.70/175.56=3.798$ (70 and 71 microtubules). E281Q gives $626.90/203.27=3.084$ (51 and 58). Both pool two experiments. Let $r=3.798\,\eta$ where $\eta>0$ collects the unknown conversion from this WT binding contrast to a common catalytic speed multiplier in the target. For the second hypothetical profile, $\eta\ge 2.43/3.798=0.640$ would suffice, or 0.672 at the upper reading bound. If only one reaction scales, the common-multiplier theorem does not apply. If the two multipliers are known separately, their minimum supplies a conservative lower bound for ΔC2 by coupling the two waiting times.
+
+**No measured Taxol/PelA ordering in KP1-R6 follows.** The stabilization buffers were $10\,\mu\mathrm M$ Taxol and $1\,\mu\mathrm M$ PelA. The binding comparison did not match drug-site occupancy, exposure history, intracellular free drug, polymer mass, isotype composition or end dynamics in resistant cells. [Kellogg et al., Table S1](https://doi.org/10.1016/j.jmb.2017.01.001) found axial repeats of 81.5 Å for GDP, 81.8 and 82.3 Å with Taxol added after or before polymerization, and 81.0 Å with peloruside. The protocol matters. The 0.47 methylation ratio from GMPCPP cannot be multiplied into the Taxol/PelA contrast. A meaningful comparison would establish the local activity ratio under the actual methylation state and match, or resolve quantitatively, polymer history and subunit residence within each STMN2 state. Equal nominal doses cannot accomplish this.
+
+### When the STMN2 interaction must change sign
+
+Let $s=1$ denote more active STMN2 and $s=0$ less. Define $\bar n_s=\mathbb E_s[n]$ and $M_s=\mathbb E_s\sum_j w_j^3$. $M_s$ weights long uninterrupted intervals strongly. Let $G_s(x)$ be the per-incorporation ΔC2 fraction at baseline dimensionless exposure $x=aT$, with fixed $\rho=b/a>0$ and matched interval distributions across the two activity conditions within each $s$. Define
+
+$$
+J(x)=[G_1(rx)-G_1(x)]-[G_0(rx)-G_0(x)] .
+$$
+
+This compares molecular gains. The small-exposure probability for each intact tail is proportional to squared residence, whereas the high-exposure deficit is proportional to the number of recent restarts. More precisely,
+
+$$
+\begin{aligned}
+J(x)&=\frac{\rho(r^2-1)}6(M_1-M_0)x^2+O(x^3) &&(x\downarrow0),\\
+J(x)&=\frac{(1+1/\rho)(1-1/r)}{x}(\bar n_1-\bar n_0)+o(x^{-1}) &&(x\to\infty).
+\end{aligned}
+$$
+
+**If $M_1<M_0$ and $\bar n_1>\bar n_0$, the sign must change for every fixed $r>1$.** At low exposure short segments suppress the extra second cuts. At high exposure long-lived material is already almost fully converted, leaving the recently renewed population more room to respond. This statement concerns an increment. It does not imply a higher absolute ΔC2 level with STMN2. To vary $x$ while holding the laws fixed requires an activity change or a verified common rescaling of histories. Simply waiting longer can change the number and spacing of resets.
+
+For equally spaced intervals within each hypothetical film, $M$ decreases from 0.493 to 0.326. At $r=3.798$ and $\rho=1$ the calculated $J$ is −0.0611 at $x=1$ and +0.0582 at $x=10$, with a zero near $x=3.60$. Varying $\rho$ from 0.1 to 10 moves the bracketed zero from 18.71 to 1.87. These dimensionless values are synthetic. At the same counts, clustering all but one segment into 2%-of-window intervals raises the second profile's $M$ to 0.918. Against the evenly spaced first profile the low-exposure sign then reverses. Counts alone cannot establish the premise.
+
+For a fixed nonzero fraction of tails entering already in $D$, the leading ΔC2 response becomes linear. The molecular sign change is therefore most informative together with the starting-state, early-power and exposure-order tests. [Bound values](../../results/cx006/exposure_bounds.tsv) · [Sensitivity](../../results/cx006/bar_sensitivity.tsv) · [Timing counterexample](../../results/cx006/synthetic_partition.tsv) · [Crossings](../../results/cx006/synthetic_crossings.tsv)
+
+## 5. What can distinguish resistance mechanisms?
+
+### An independent physical alternative
+
+STMN2 may act through soluble-tubulin availability or recovery during a broader PRMT5-dependent change in cell state. A passive competitor can be bounded without estimating its affinity. Express concentrations in tubulin dimers, with total $T_{\rm all}=P+F+B(F)$, polymer $P$, free tubulin $F$, and reversibly bound tubulin $0\le B(F)\le 2S$ at STMN2 concentration $S$. Assume a fixed amount of protein and nondecreasing binding. For a common draw $\delta P>0$ into polymer from the same initial nonpolymer pool and free concentrations $F_0,F_1$ before and after,
+
+$$
+0\le F_0-F_1=\delta P-[B(F_0)-B(F_1)]\le\delta P.
+$$
+
+Thus passive binding **cannot amplify absolute free-tubulin loss** relative to an unbuffered pool under this matched draw. It can leave less free tubulin at the end and can amplify fractional loss. For illustrative two-dimer binding $B(F)=2SF^2/(K^2+F^2)$, fractional amplification occurs exactly when $F_0F_1>K^2$. For a synthetic draw from 10 to 7 concentration units with $S=2$ and $K=1$, free tubulin falls from 6.10 to 3.33. The loss is smaller than three units but about 45% of baseline versus 30% unbuffered. At $K=20$ the fractional loss falls to 29%. [Calculation](../../results/cx006/synthetic_buffer.tsv)
+
+This competitor naturally permits slower growth and a local reserve for recovery. The stimulation seen by Manna et al. excludes universal passive inhibition at fixed end conditions. Deng et al. also found drug-dependent STMN2 turnover, so a fixed reserve is a short-window restriction. Neither the passive reserve nor a spatial modification cost has an independently known map to viable outgrowth.
+
+| Question | MATCAP-dependent buffering | Independent STMN2 function | Distinguishing observation |
+|---|---|---|---|
+| Why might R6 tolerate continued suppression? | STMN2 could reduce damaging exposure or lower susceptibility to an abnormal spindle pattern. | A soluble reserve, altered end behavior or tolerance of other PRMT5 effects could support recovery. MATCAP chemistry can coexist as a passenger. | Does selective correction of a verified abnormality preferentially restore deficient-cell alignment **and** outgrowth? |
+| Why might R6 respond more strongly to paclitaxel? | A state-sensitive cleavage response could change the modification pattern. Its increment can change sign with exposure. | A smaller remaining free pool, altered recovery or drug-dependent STMN2 turnover could matter even with little MATCAP contribution. | Resolve the separate taxane response after matching suppression history, polymer change, occupancy and residence. Test whether a selective catalytic change removes the excess response while preserving recruitment. |
+| What would disfavor the restricted physical mechanism? | A reproducible order effect with matched uncut fraction challenges proportional hazards. Failure of the conditional timing reversal challenges the two-step renewal model. | A larger absolute loss at equal polymer draw challenges passive equilibrium binding, as does enhanced growth under fixed monotone end conditions. | Establish the arm-specific histories and local readouts before interpreting the sign. |
+
+Both explanations are permitted the measured tail chemistry and tubulin binding. Neither is assigned a fitted survival function. The measured-data comparisons are between restrictions on molecular responses with the same scale normalization. The competing tumor mechanisms have zero fitted survival parameters each and cannot be ranked by a likelihood, information criterion or number of curves reproduced. The comparisons exclude particular physical simplifications, leaving broader mechanisms viable.
+
+### Resistance and taxane sensitivity require separate causal tests
+
+For established resistant cells under equivalent verified PRMT5 suppression, let $\mu_Z(s,m)$ denote the interventional mean of endpoint $Z$ after setting STMN2 status $s$ and leaving MATCAP output native ($m=N$) or selectively normalizing an abnormal local catalytic component ($m=R$). Recruitment, scaffold function and other PRMT5 effects must remain comparable. With viable descendants per starting cell $Y_{\rm out}$ at fixed follow-up and congression-error risk $E$ at first tracked mitosis, define
+
+$$
+\Delta_Z(s)=\mu_Z(s,R)-\mu_Z(s,N),\qquad I_Z=\Delta_Z(0)-\Delta_Z(1).
+$$
+
+The [earlier causal prediction](https://github.com/LouisMlt/helix-research/blob/fd444c1e66f5d650150632cf8c47412bc999433a/reports/cx005/scientific-report.md) requires both $\Delta_{Y_{\rm out}}(0)>0$ and $I_{Y_{\rm out}}>0$, together with $\Delta_E(0)<0$ and $I_E<0$. A selective effect caused solely by injury to intact cells fails this prediction. Entry, competing death and unresolved tracks need their own denominators. Selection of resistant clones and changes during editing can bias comparisons. Even all four signs would not uniquely establish mediation. The molecular interaction $J$ uses a different outcome, orientation and intervention.
+
+The taxane observation was made separately. [Lopes et al., Figs. 6–7](https://doi.org/10.1083/jcb.202205092) found that increasing detyrosination through TTL depletion or suppressing MCAK sensitized HCT-116 and T-47D but did not significantly reverse OVCAR-4 resistance. This offers context-dependent precedent and a MATCAP-independent route. A universal scalar story in which STMN2 only lowers harmful modification, paclitaxel preserves that ordering and less modification always protects would predict protection under both drugs. It cannot explain opposite **absolute** sensitivity under those conditions. Vehicle-normalized dose responses alone do not ensure matched baseline outgrowth. An explanation for the collateral shift needs an altered ordering, another affected variable, differential susceptibility or a baseline effect. The computed sign reversal concerns gains and by itself supplies no proof of that causal bridge.
+
+### Scope, prior art and what would falsify the interpretation
+
+The local tail model applies to a retained cohort or measured exposure histories. [Grignard et al.](https://doi.org/10.1371/journal.pcbi.1010236) and [the Helix four-pool analysis](https://github.com/LouisMlt/helix-research/blob/5e578bfa293893bd4817f3987ea4cb9c7e06225e/reports/cx003/scientific-report.md) track an effective modification flux. They do not specify which enzyme was bound, the order of states experienced by a tail or the second cut. Returning soluble $D$ can be retyrosinated by TTL. [ΔC2 lacks the directly retyrosinatable terminus](https://doi.org/10.1242/jcs.107.6.1529), so reuse of old material, CCP processing and protein turnover matter for long windows. A continuing pool with one-way $C$ formation would require measured sources, dilution or loss to sustain a stationary composition. No stationary extrapolation was made.
+
+Strong spatial gradients, a finite enzyme pool, sequestration and feedback from modification to dynamics can couple the histories. Even under simple binding, occupied sites cannot exceed total enzyme or available sites. A lattice-specific dissociation constant or a peptide assay such as [Simon et al.](https://doi.org/10.1002/pro.70374) cannot recover the time integral of productive enzyme on mitotic microtubules. Matching average staining cannot ensure a common local distribution. A normal bulk average can conceal abnormal spindle-pole exposure.
+
+The most direct molecular challenges are failure of the scaled precleavage relation with calibrated channels and matched cohorts, unequal product yields under exposure-order reversal with equal cumulative common action, or absence of the predicted sign change across **demonstrably** low and high exposures when both interval inequalities hold. Selective normalization with verified preservation of scaffolding and precise failure of the required absolute and differential rescue would disfavor the proposed compensation in that resistant state. A lack of the requisite abnormality in spatially sensitive measurements would undermine its premise. Neither additional RNA nor complete MATCAP loss resolves these tests.
+
+Targeted Europe PMC searches covered MATCAP/TMCP1 tail processing, STMN2/SCG10, taxane and peloruside effects, detyrosination models and aging. The [ledger](access.tsv) includes search strings, dates and accessed records. No retrieved study reported the same held-out gap calculation or interval criteria for a differential STMN2 response. The underlying reaction laws, waiting-time methods and stochastic-order arguments are standard. This is a bounded literature assessment, with no claim of exhaustive priority.
+
+## 6. Reproduction and audit
+
+The original quantitative results were first pushed at [2fbc1e4](https://github.com/LouisMlt/helix-research/commit/2fbc1e4c070cc59c50582b61aaa3802d33ac1db2). The [calculation and figure revision](https://github.com/LouisMlt/helix-research/commit/a91474f9d476583fbe22178135e6db86bb585762) is `a91474f9d476583fbe22178135e6db86bb585762`. From the report branch in the [recorded environment](../../environment/requirements-cx006.txt), run
+
+```bash
+bash scripts/cx006.sh --fetch
+sha256sum -c reports/cx006/SHA256SUMS
+```
+
+The numeric replay needs 461,375 source-body bytes across 13 verified ZIP ranges. The [reproduction guide](reproduction.md) covers offline use, dependencies, checks and transfer accounting. The [research note](note.pdf) and [LaTeX source](note.tex) present the quantitative arguments separately. [Input processing](../../src/cx006_data.py) · [Frozen tests](../../src/cx006.py) · [Model](../../src/cx006_model.py) · [Stress tests](../../src/cx006_stress.py) · [Figures](../../src/cx006_figure.py) · [Verification](../../tests/test_cx006.py)
