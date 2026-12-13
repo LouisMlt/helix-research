@@ -1,0 +1,144 @@
+\documentclass[a4paper,11pt]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,tabularx,xcolor,microtype,fancyhdr}
+\usepackage[margin=21mm,top=22mm,bottom=22mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{102D40}
+\definecolor{blue}{HTML}{0068A4}
+\definecolor{sea}{HTML}{00766D}
+\definecolor{slate}{HTML}{496477}
+\definecolor{light}{HTML}{EDF5F7}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,
+ pdftitle={Two cuts on a tubulin tail},
+ pdfsubject={Conditional predictions for MATCAP1, STMN2 and microtubule renewal}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{blue}HELIX\quad\color{slate}Quantitative biology}
+\fancyhead[R]{\sffamily\small\color{slate}Molecular mechanisms\quad / \quad CX-006}
+\fancyfoot[L]{\sffamily\small\color{slate}Research note\quad / \quad 13 December 2026}
+\fancyfoot[R]{\sffamily\small\color{slate}Helix research\quad\textbf{\thepage}}
+\renewcommand{\headrule}{\color{blue}\hrule width\headwidth height .6pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\arraystretch}{1.15}
+\raggedbottom
+\newcommand{\topic}[1]{\par\pdfbookmark[1]{#1}{page\thepage}\noindent{\color{ink}\sffamily\bfseries\fontsize{19}{22}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\subt}[1]{\par\medskip{\sffamily\bfseries\color{blue}\large #1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\band}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\cc}{\ensuremath{\Delta\mathrm{C}2}}
+\newcommand{\ee}{\mathbb E}
+\newcommand{\Yue}{\doi{10.1038/s44318-026-00772-6}{Yue et al. (2026)}}
+\newcommand{\Matson}{\doi{10.64898/2026.11.07.764673}{Matson et al. (2026, preprint)}}
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{A test of substrate history}{overview}
+{\sffamily\bfseries\fontsize{26}{30}\selectfont Two cuts on a tubulin tail\par}
+{\sffamily\large\color{sea}When microtubule renewal can reverse the response to faster processing\par}
+\vspace{2mm}
+\band{\lead{Result.}The intermediate in one MATCAP1 assay predicted the shape of the product difference in a separate substrate comparison. Normalized error was 0.082 in prespecified 100-second bins. A second deduction gives conditions under which more frequent lattice renewal changes the sign of a molecular interaction. The required renewal histories have yet to be established in STMN2-dependent resistant cells.}
+
+\subt{A test that does not require the absolute reaction rates}
+MATCAP1 can process a tyrosinated $\alpha$-tubulin tail ($Y$) into an intermediate missing tyrosine ($D$), then remove glutamate to form \cc{} ($C$).
+\doi{10.1126/sciadv.adi7838}{Nicot et al. (2023)} and \Yue{} described this chemistry. The latter observed earlier \cc{} labeling after prior detyrosination. How large should the advantage be as the reaction proceeds?
+
+Consider a retained cohort. Allow heterogeneous exposure, with dimensionless activity $h(t)\ge0$ multiplying both reaction hazards $a,b>0$ in inverse seconds. Write $z=\int_0^t h(u)\,du$. Starting with intact tails,
+\[
+ Y'= -aY,\qquad D'=aY-bD,\qquad C'=bD,\qquad Y+D+C=1,
+\]
+where the prime denotes differentiation with respect to $z$. The solution gives $Y=e^{-az}$ and $D=a(e^{-az}-e^{-bz})/(b-a)$, with limit $az e^{-az}$ when $a=b$. If all tails instead begin in $D$, the final product is $Q=1-e^{-bz}$. Subtraction eliminates the two unknown exponentials,
+\[
+ \boxed{\quad Q(z)-C(z)=\frac{b}{a}D(z).\quad}
+\]
+Precleaving a fixed proportion $p$ scales this excess by $p$. Averaging over any matched distribution of exposure histories preserves the result if $b/a$ is common. Thus the intermediate provides a shape prediction for a \emph{different} measurement. The two channels need no shared absolute intensity scale. A change of gain between the two product arms can still bias their difference.
+
+\subt{What was held out}
+The source workbooks of \Yue{} supply simultaneous $D,C$ signals (Fig.~3D) and separate $C$ signals on intact and previously detyrosinated microtubules (Fig.~4H). We froze the test before inspecting their numerical values. The reported qualitative lag was known. Both experiments used 1\,nM Halo-MATCAP1 in lysate on Taxol-stabilized HeLa microtubules. Temporal shape is the target of the check. It cannot identify either turnover per bound enzyme or a tumor phenotype.
+
+\subt{One shape, three explanations}
+A persistent yield difference predicts an excess shaped like the downstream product. A constant excess production rate predicts a ramp. The sequential mechanism predicts the intermediate instead. We scored all three at a common final-bin scale, without fitting any reaction rate or selecting a time shift. This is a retrospective, within-paper check. The finite-window results on pages 4 and 5 are further deductions.
+
+\newpage
+\topic{A molecular check against deposited curves}
+\includegraphics[width=\linewidth]{../../results/cx006/substrate.pdf}
+
+{\small\lead{Figure 1.}Original reanalysis of \Yue{}, Figs.~3D, 4H, 5D and 6C. The reference time course covers 29 microtubules in three experiments. The test has 24 per condition across two experiments. We subtracted the first frame and used the final bin for scale. The error excludes that bin. Neither frame counts nor pooled tracks give an independent sample size for treatment effects.}
+
+\subt{Where the agreement breaks down}
+The primary root mean squared error of 0.082 compares with 0.169 for the ramp and 0.218 for the downstream product template. It remained 0.097 in 50-second bins, but rose to 0.276 with a single 5-second frame fixing scale. Decreasing the precleaved gain by 10\% gave 0.303 at the primary resolution. One intact-track omission gave 0.167. All 24 intact traces recur in the Fig.~2I MATCAP1 group after baseline subtraction, preventing independent confirmation from that panel.
+
+\newpage
+\topic{What changing the lattice can reveal}
+\subt{A bound on the intermediate}
+Binding alone cannot be equated to catalytic turnover. To test that stronger proxy, suppose a binding multiplier $r$ scales both effective reaction hazards without changing the distribution of underlying exposures. Then
+\[
+ \frac{D(rz)}r=az\int_0^1\exp\!\left[-rz\{au+b(1-u)\}\right]du.
+\]
+A positive mixture of decreasing exponentials is decreasing and log-convex, by H\"older's inequality. Both restrictions apply after averaging over matched exposures. Under low conversion the ratio is approximately constant.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Lattice state & Binding fold $r$ & $\Delta Y$ fold & Relative $\Delta Y / r$\\
+\midrule
+GDP vehicle &1.000&1.000&1.000\\
+GDP with Taxol &1.975&1.440&0.729\\
+GMPCPP vehicle &3.099&1.512&0.488\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The mean ratios from Figs.~5D and 6C of \Yue{} satisfy monotonicity. A symmetric factor of 1.009 on product means restores a small violation of log-convexity. Printed binding ratios of 2.1 and 3.4 give no violation. In contrast, the best common proportionality requires a factor of 1.432 using the deposited means. These are geometric discrepancies, without a sampling-error model. The binding snapshot and six-minute reaction differ in temperature and timing.
+
+\subt{A direction test for two successive regimes}
+Hold two regime durations fixed and reverse their order for a retained cohort. Let
+$K_i=\int_0^{t_i}e^{-a_i u-b_i(t_i-u)}du>0$.
+The uncut fraction is the same in both orders. The intermediate after a segment is $D_{\rm in}e^{-b_it_i}+Y_{\rm in}a_iK_i$. Applying the transformation twice and subtracting gives
+\[
+ \boxed{\quad C_{12}-C_{21}=Y_0(a_1b_2-a_2b_1)K_1K_2.\quad}
+\]
+\band{A common multiplier predicts zero order effect. If regime 2 preferentially accelerates the first cut it produces more \cc{} when encountered first. If it preferentially accelerates the second cut it produces more when encountered last.}
+An invariant background first-cut activity $v$ and second-cut activity $c$ with MATCAP1 contributions $m_1,m_2$ scaled by $r$ in regime 2 give a determinant $(r-1)(v m_2-c m_1)$. Invariance is itself uncertain. \doi{10.1016/j.cub.2023.07.062}{Yue et al. (2023)} found state-sensitive VASH1/SVBP activity despite similar binding. \doi{10.3390/biom13020357}{CCP1 can generate \cc{}}. Drug carry-over, turnover of the cohort or changes in free enzyme could also create apparent order effects.
+
+\subt{A separate ceiling on the final product}
+For $r\ge1$ the two-waiting-time density on $u+v\le t$ changes from $ab e^{-au-bv}$ to $r^2 ab e^{-r(au+bv)}$. Thus the gain factor for \cc{} is at most $r^2$. If only one hazard increases by $r$, the analogous ceiling is $r$. A product ratio above $r$ would challenge a one-hazard explanation given an independently verified speed change and matching of the residence distributions.
+
+\newpage
+\topic{How renewal competes with modification}
+\lead{A finite-window result.}Sample uniformly from new incorporations in a window of length $T$. Assume constant incorporation, immediate restart and complete removal at each reset. Let $w_jT$ be the $n$ positive intervals defined by resets and the end of observation. Given interval $j$, the residence $A$ to exit or censoring is uniform on $[0,w_jT]$. Its weight is $w_j$.
+\[
+ (1-nu)_+\ \le\ \Pr(A/T>u\mid w)=\sum_j(w_j-u)_+\ \le\ (1-u)_+,\qquad u\ge0.
+\]
+Averaging and applying Jensen gives a lower bound $(1-\bar n u)_+$, $\bar n=\ee n$. If the faster group has common relative activity $r\ge\bar n_{\rm fast}$, its scaled residence stochastically dominates the reference. Every increasing product response, including \cc{}, must then be at least as large. The intermediate alone need not increase.
+
+\includegraphics[width=\linewidth]{../../results/cx006/residence.pdf}
+
+{\small\lead{Figure 2.}Synthetic illustration of the bound and a differential response. The profiles use visual count weights from \Matson{}, Fig.~1H. The multiplier 3.80 uses the WT Taxol/PelA binding ratio in \Yue{}, Fig.~5F, as a scenario only. The assays use different substrates, drugs and biological contexts.}
+
+\newpage
+\topic{A conditional sign change for STMN2}
+Let $s=1$ indicate more active STMN2 and $s=0$ less. Define $\rho=b/a$, $x=aT$, $\bar n_s=\ee_s n$ and $M_s=\ee_s\sum_j w_j^3$. Let $F_\rho(x)$ be the two-cut probability with hazards $1,\rho$ at dimensionless exposure $x$. Keep the renewal distribution fixed within each $s$ across the activity change $r>1$. The molecular response per incorporation and the difference in gains are
+\[
+ G_s(x)=\ee_s\sum_j\int_0^{w_j} F_\rho(xu)\,du,\qquad
+ J(x)=G_1(rx)-G_1(x)-G_0(rx)+G_0(x).
+\]
+Since $F_\rho(t)\sim\rho t^2/2$ at small exposure, the leading term depends on cubed interval lengths. At large exposure the deficit per positive interval tends to $(1+1/\rho)/x$ because the integral of the unconverted fraction is the mean two-step waiting time. For finite mean count, dominated convergence gives
+\begin{align*}
+ J(x)&=\rho(r^2-1)(M_1-M_0)x^2/6+O(x^3) &&(x\downarrow0),\\
+ J(x)&=(1+1/\rho)(1-1/r)(\bar n_1-\bar n_0)/x+o(x^{-1}) &&(x\to\infty).
+\end{align*}
+\band{\lead{Prediction.}If $M_1<M_0$ and $\bar n_1>\bar n_0$, the sign must change. The gain is smaller at low exposure and larger near saturation. This concerns the \emph{increment} in product, with no necessary reversal in absolute product levels.}
+
+\subt{What the measurements still leave open}
+Treating the approximate 0 and 2\,$\mu$M STMN2 event bars as film weights would give $\bar n_0=1.85$ and $\bar n_1=2.43$. Equally spaced intervals would give $M_0=0.493$ and $M_1=0.326$. For $r=3.798$ and $\rho=1$, the illustrative crossing is $x=3.60$. Clustering events near one boundary can instead give $M_1=0.918$. The preprint reports catastrophe categories, without the required interval histories. A catastrophe can be followed by rescue. Neither the distribution of subunit exits nor a common catalytic acceleration is established.
+
+The illustrative higher-count profile would require a common catalytic multiplier of at least 2.43 for the timing-independent guarantee on page 4. That is about 64\% of the measured binding contrast, conditional on transporting it to this system. The fraction linking binding to productive action remains unknown.
+
+\subt{Competing explanations for a resistant cell}
+A passive soluble-tubulin buffer $B(F)$ at free concentration $F$ obeys $U=F+B(F)$. With $B$ nondecreasing, a fixed draw into polymer cannot amplify the absolute free-tubulin drop. It can lower the final free level. This mechanism can coexist with the tail chemistry. \doi{10.1073/pnas.2024055118}{Mueller et al. (2021)} established STMN2-dependent resistance and additional paclitaxel sensitivity in derived mouse clones. \doi{10.1093/jmcb/mjag008}{Yang et al. (2026)} linked PRMT5 to MATCAP methylation in separate systems. Neither observation establishes how much local modification determines cell fate.
+
+{\small\color{slate}\href{https://github.com/LouisMlt/helix-research/blob/cx006/mechanistic-causality/reports/cx006/scientific-report.md}{Full report and evidence ledger}\quad$\cdot$\quad\href{https://github.com/LouisMlt/helix-research/blob/cx006/mechanistic-causality/reports/cx006/reproduction.md}{Data provenance and reproduction}}
+\end{document}

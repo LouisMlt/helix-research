@@ -41,3 +41,7 @@ The report records the measured molecular response, scoring and limitations, pri
 ## Report synthesis
 
 The report now includes the finite-window proof, the STMN2 application and the competing passive-binding hypothesis. The observed protein and cellular effects do not calibrate a survival response. All numerical results are unchanged. Remaining deliverables are the editable short note, source replay guide and integrity verification of the full branch.
+
+## Quantitative research note
+
+The five-page mathematical note, LaTeX source and reproducible compilation script are available alongside the full report. The title is “Two cuts on a tubulin tail”. The two figures use original vector rendering. Use bash scripts/cx006-note.sh to rebuild after the numerical replay. Source and documentation verification remain.
