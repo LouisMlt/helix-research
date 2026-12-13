@@ -1,24 +1,11 @@
 """Four tubulin pools from Grignard's CDTP model, Zenodo 6405774."""
 import itertools
-import json
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from scipy.integrate import solve_ivp
 
-PARAMS = json.loads(Path("data/cdtp.json").read_text())
-
-
-def rates(time, state, tcp, turnover, ttl, assembly):
-    """Net fluxes in µM/min. Polymerase and depolymerase scales are shared."""
-    y, d, poly_d, poly_y = state
-    p = PARAMS
-    fy = assembly * p["kp2"] * y - turnover * p["km2"] * poly_y / (p["mc2"] + poly_y)
-    fd = assembly * p["kp1"] * d - turnover * p["km1"] * poly_d / (p["mc1"] + poly_d)
-    remove = tcp * p["k1"] * poly_y
-    restore = ttl * p["Vm2"] * d / (p["Km2"] + d)
-    return np.array([restore - fy, -fd - restore, fd + remove, fy - remove])
+from .model import rates
 
 
 def simulate(tcp=1, turnover=1, ttl=1, assembly=1):

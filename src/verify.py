@@ -7,7 +7,8 @@ from pathlib import Path
 
 import pandas as pd
 
-from .kinetics import PARAMS, simulate, sweep
+from .kinetics import simulate, sweep
+from .model import PARAMS
 from .proteomics import screen
 from .transcriptomics import analyze
 

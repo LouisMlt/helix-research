@@ -3,7 +3,8 @@ import unittest
 import numpy as np
 import pandas as pd
 
-from src.kinetics import rates, simulate
+from src.kinetics import simulate
+from src.model import rates
 from src.transcriptomics import GROUPS, PANEL, contrasts
 from src.verify import compare
 
@@ -11,7 +12,7 @@ from src.verify import compare
 class Checks(unittest.TestCase):
     def test_flux_conservation(self):
         for state in np.eye(4) * 5:
-            self.assertAlmostEqual(rates(0, state, 2, .5, 1, 2).sum(), 0)
+            self.assertAlmostEqual(sum(rates(0, state, 2, .5, 1, 2)), 0)
 
     def test_published_baseline(self):
         self.assertAlmostEqual(simulate().ratio.iloc[0], 10, delta=.001)
