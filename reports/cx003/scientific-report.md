@@ -2,6 +2,8 @@
 
 **CX-003 · Quantitative prediction for the STMN2–MATCAP hypothesis · 13 December 2026**
 
+[Typeset report (PDF)](analysis.pdf) · [LaTeX source](analysis.tex) · [Paired activity bounds](paired-activity.md)
+
 **Prediction.** Two mechanisms can restore the same polymer mass and detyrosination fraction, leaving even the two soluble pools identical. One accelerates assembly and both polymer exits together. The other slows the exit of tyrosinated subunits and speeds the exit of detyrosinated ones. After an isolated, sustained decrease in effective detyrosination, the first mechanism predicts **more soluble tyrosinated tubulin** at the new steady state and the second predicts **less**. The compensation settings must remain fixed during the change.
 
 This sign separation holds for **every strictly partial decrease** over a defined interval of the published proliferative model. At a starting detyrosination multiplier of 2, a 20% decrease gives **+36.82 versus −35.10 nM** from a shared 3.52424 µM starting pool. The split response initially rises before it falls. A single early measurement could therefore suggest the wrong mechanism.

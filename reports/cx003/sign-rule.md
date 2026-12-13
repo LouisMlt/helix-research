@@ -40,13 +40,13 @@ k \ge k_{\rm sep}=H(X_*-P)/L(X)
 $$
 at fixed $v=1$, this change is nonnegative, so all strictly partial decreases give a strictly positive change by secant monotonicity. Here $0<X_*-P<S\theta$, where $\theta=G_D/(G_Y+G_D)$. Below this boundary a sufficiently deep cut gives a negative change.
 
-**Split route.** With $a=v=1$ the initial $d$ indexes the matched states. Set $K=K_{m,\mathrm{TTL}}$, $W=H'(d)$. The tangent $Y$ is a positive constant times $p(S-d)-H(d)$ and $D$ is a positive constant times $pd+H(d)$. Thus $Y$ decreases and $D$ increases. Furthermore $Y/W$ decreases whenever
+**Split route.** With $a=v=1$ the initial $d$ indexes the matched states. Set $h=K_{m,\mathrm{TTL}}$, $W=H'(d)$. The tangent $Y$ is a positive constant times $p(S-d)-H(d)$ and $D$ is a positive constant times $pd+H(d)$. Thus $Y$ decreases and $D$ increases. Furthermore $Y/W$ decreases whenever
 
 $$
-M(d)=(p+W)(K+d)-2[p(S-d)-H(d)]>0 .
+N(d)=(p+W)(h+d)-2[p(S-d)-H(d)]>0 .
 $$
 
-This follows by differentiation since $W'/W=-2/(K+d)$. At the CDTP reference $M(d_0)=3.14856$ µM/min, and $M'=3p+W>0$. Hence $\Gamma=Y/W+Y/D+p(Y/W)/D$ decreases along the split family as $k$ rises. Its reference tangent value is 0.988823, already below one. Every partial decrease of $k$ therefore gives a negative late change in $y$ on the elevated split branch.
+This follows by differentiation since $W'/W=-2/(h+d)$. At the CDTP reference $N(d_0)=3.14856$ µM/min, and $N'=3p+W>0$. Hence $\Gamma=Y/W+Y/D+p(Y/W)/D$ decreases along the split family as $k$ rises. Its reference tangent value is 0.988823, already below one. Every partial decrease of $k$ therefore gives a negative late change in $y$ on the elevated split branch.
 
 **Intersection.** For these constants $X_*=1.37193394$ µM and $k_{\rm sep}=1.62751020$. The joint family ends first at $3.46629270$. The two predictions are opposite throughout $[1.62751020\ldots,3.46629270\ldots)$ for any partial reduction with compensation held fixed. This is a sufficient and sharp interval for the all-amplitudes contrast on the elevated branch. For example, at $k=2$ the joint limiting $\Gamma$ is 1.40304 and the split tangent is 0.55367. These are parameter-dependent statements. No threshold is inferred in lung cells.
 

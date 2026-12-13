@@ -1,0 +1,272 @@
+\documentclass[a4paper,11pt]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,tabularx,xcolor,microtype,fancyhdr}
+\usepackage[margin=21mm,top=22mm,bottom=22mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{142E43}
+\definecolor{blue}{HTML}{006694}
+\definecolor{slate}{HTML}{405D70}
+\definecolor{light}{HTML}{E8F4F7}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,
+ pdftitle={Equal tubulin pools can conceal opposite responses to lower detyrosination},
+ pdfsubject={Conditional predictions for STMN2 and MATCAP compensation}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{blue}HELIX\quad\color{slate}Quantitative biology}
+\fancyhead[R]{\sffamily\small\color{slate}STMN2 and MATCAP\quad / \quad CX-003}
+\fancyfoot[L]{\sffamily\small\color{slate}Model predictions \quad / \quad 13 December 2026}
+\fancyfoot[R]{\sffamily\small\color{slate}Helix research\quad\textbf{\thepage}}
+\renewcommand{\headrule}{\color{blue}\hrule width\headwidth height .6pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\arraystretch}{1.18}
+\raggedbottom
+\newcommand{\topic}[1]{\par\pdfbookmark[1]{#1}{page\thepage}\noindent{\color{ink}\sffamily\bfseries\fontsize{19}{22}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\subt}[1]{\par\medskip{\sffamily\bfseries\color{blue}\large #1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\uM}{\ensuremath{\mathrm{\mu M}}}
+\newcommand{\rate}{\ensuremath{\mathrm{\mu M\,min^{-1}}}}
+\newcommand{\ttl}{\mathrm{TTL}}
+\newcommand{\sep}{\mathrm{sep}}
+\newcommand{\tanG}{\Gamma_{\mathrm{tan}}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\band}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{Prediction}{prediction}
+{\sffamily\bfseries\fontsize{24}{27}\selectfont Equal tubulin pools can conceal opposite responses to lower detyrosination\par}
+\vspace{2mm}
+{\sffamily\large\color{blue}A conditional test for two mechanisms of STMN2 compensation\par}
+\medskip
+
+The STMN2--MATCAP hypothesis asks whether resistant cells can buffer a change in microtubule detyrosination. A restored polymer fraction could conceal faster exchange or a change in which subunits leave the polymer. In the four-pool model, even measuring all four stationary concentrations and the modification flux together can fail to tell these mechanisms apart.
+
+\band{\lead{Prediction} Start at a compensated steady state. Lower the effective detyrosination multiplier \(k\) alone and hold all other controls fixed. At the new plateau, soluble tyrosinated tubulin \(y\) \textbf{rises} under joint acceleration of assembly and disassembly and \textbf{falls} under selective changes in the two exit rates. At \(k=2\), reducing \(k\) by \(20\%\) yields
+\[
+  \Delta y_{\rm joint}=+36.82\ {\rm nM},\qquad
+  \Delta y_{\rm split}=-35.10\ {\rm nM}.
+\]
+Both start at \(3.52424\ \uM\). The effect in each arm is about \(1\%\). Both initially rise.}
+
+\subt{What a stationary measurement misses}
+For the published proliferative parameters, total tubulin \(T=5\ \uM\) and fixed tubulin tyrosine ligase (TTL), both mechanisms restore polymer concentration \(P\) and its detyrosinated fraction \(f\). The gross polymer exchange flux \(J\) distinguishes them before the step. The soluble response provides a second test when absolute exchange is unavailable.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+State before the step & \(P/T\) & \(f\) & Bulk Detyr & \(J\) (\rate) & \(P/J\) (min)\\
+\midrule
+Reference, \(k=1\) & 0.20158 & 0.24433 & 0.09091 & 3.8923 & 0.25895\\
+Joint, \(k=2\) & 0.20158 & 0.24433 & 0.14282 & 11.6582 & 0.08646\\
+Split exits, \(k=2\) & 0.20158 & 0.24433 & 0.14282 & 3.8923 & 0.25895\\
+Common exit only, \(k=2\) & 0.08550 & 0.24433 & 0.05565 & 4.4582 & 0.09590\\
+TTL only, \(k=1.2\) & 0.20158 & 0.24433 & 0.05966 & 3.8923 & 0.25895\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\lead{Domain} The opposite signs hold for every strictly partial decrease \(0<k'<k\) when the starting \(k\) lies in \([k_{\sep},k_J)\), approximately \([1.62751,3.46629)\). Below that interval the response can depend on the size of the decrease. The upper endpoint is a feasibility limit. TTL compensation alone is already impossible at \(k=2\).
+
+\lead{Evidence} All values are predictions from a conserved, well-mixed model. The targeted data check found no direct test of this contrast. Effective \(k\) can reflect MATCAP, VASH/SVBP or substrate accessibility. Assigning its change to MATCAP, assigning either route to STMN2 and establishing rescue during PRMT5 inhibition each require separate evidence.
+
+\newpage
+\pdfbookmark[1]{Figure 1}{fig}
+\noindent\IfFileExists{../../results/cx003/compensation.pdf}{\includegraphics[width=\linewidth]{../../results/cx003/compensation.pdf}}{\includegraphics[width=\linewidth]{compensation.pdf}}\par
+\smallskip
+{\small\lead{Figure 1. Distinguishing mechanisms at matched polymer composition.}
+Predictions use the proliferative CDTP constants at \(T=5\ \uM\).
+\textbf{A} Tubulin enters polymer by assembly and leaves by disassembly. TCP removes terminal Tyr from polymer. TTL replaces Tyr on soluble subunits.
+\textbf{B} Multipliers required to restore the detyrosinated fraction of polymer \(f\). Joint and TTL adjustments also restore mass. Dots mark the reference and feasible examples at \(k=2\). The logarithmic scale shows divergence near the dotted limits.
+\textbf{C} At equal starting pools the solid curve marks zero late change of soluble Tyr on the joint branch. Split exits predict a fall throughout. The horizontal edges are limiting amplitudes and the right edge is excluded.
+\textbf{D} After an isolated step, the split response changes sign. Times use the model clock.
+\textbf{E} Admissible activity ratios for common exits and invariant TTL. The first two rows use fixed assembly (R007). The third allows joint scaling at restored mass and a specified exchange fold. Circles exclude endpoints. Diamonds indicate examples. The ranges describe mathematical feasibility, with no sampling error model.\par}
+
+\newpage
+\topic{How much exchange does restoration require?}
+\lead{Model} Write \(y,d\) for soluble tyrosinated (Tyr) and detyrosinated (Detyr) tubulin, and \(X,Z\) for their polymer counterparts. Concentrations are in \(\uM\) of subunit equivalents. With fixed \(T\), define
+\[
+ P=X+Z,\quad S=T-P=y+d,\quad f=\frac{Z}{P},\quad m=\frac{P}{T},\quad b=\frac{d+Z}{T}.
+\]
+The two Detyr fractions \(f,b\) have different denominators. Use the positive CDTP laws of \doi{10.1371/journal.pcbi.1010236}{Grignard et al.} with common assembly coefficient \(A=ap\), polymer detyrosination \(kL(X)=k\lambda X\), exits \(u_YG_Y(X),u_DG_D(Z)\) and soluble retyrosination \(vH(d)\). Each of \(G_Y,G_D,H\) has form \(V_i x/(h_i+x)\). Controls \(a,u_Y,u_D,k,v\) multiply fixed rates. In particular \(\lambda\) denotes the code constant \texttt{k1}. At equilibrium,
+\begin{align}
+ q&=kL(X)=vH(d), & Ay&=u_YG_Y+q, & u_DG_D&=Ad+q,\label{balance}\\
+ J&=AS=u_YG_Y+u_DG_D, & \tau&=P/J .\nonumber
+\end{align}
+The mean time \(\tau\) spent in polymer per entering subunit follows from occupancy divided by throughput. A filament lifetime or growth velocity does not measure this quantity.
+
+\subt{Exact joint restoration}
+Fix interior \(P,f\), total \(T\) and \(v\). Put \(G=G_Y+G_D\), \(\theta=G_D/G\), \(s=d/S\). With common exits \(u_Y=u_D=u\), the net Detyr return per unit exchange is \(\theta-s\). Hence \(q=J(\theta-s)\) and
+\begin{equation}
+ d=H^{-1}(kL/v),\qquad J=\frac{kL}{\theta-d/S},\qquad
+ a=\frac{J}{pS},\qquad u=\frac{J}{G}.\label{joint}
+\end{equation}
+This recovers the supplied proposal \(u/a=R=pS/G\), \(a=q/(RG_D-pd)\) by a separate flux argument. Positive finite restoration is possible exactly when
+\begin{equation}
+ 0<k<k_J=\frac{vH(d_*)}{L(X)},\qquad d_*=S\theta .\label{cap}
+\end{equation}
+Indeed \(0<d_*<S\) and \(H(d_*)<V_{\ttl}\). The bound ensures invertibility, positive soluble Tyr and positive net return. Equation \eqref{joint} then uniquely satisfies all balances. As \(k\uparrow k_J\), \(J\sim S vH'(d_*)k_J/(k_J-k)\), \(\tau\to0\) and \(b\to(Z+d_*)/T\). No finite exchange at the upper limit can supply the positive \(q\).
+
+\subt{A lower bound that does not require the exit share}
+For two feasible joint states at fixed \(T,P,f,v\), let \(K=k_1/k_0>1\). Then \(d_1>d_0\) and \(b_1>b_0\). Since \((\theta-s_0)/(\theta-s_1)\) decreases with \(\theta\) and \(\theta<1\),
+\begin{equation}
+ \frac{a_1}{a_0}=\frac{u_1}{u_0}=\frac{J_1}{J_0}
+ = K\frac{\theta-s_0}{\theta-s_1}
+ > K\frac{1-s_0}{1-s_1}=K\frac{y_0}{y_1}>K.\label{cost}
+\end{equation}
+The residence time falls by the reciprocal factor. At \(k=2\) relative to reference, the lower bound is \(2.147\) and the model gives \(2.995223\). This requires a measured effective activity ratio, distinct from enzyme abundance.
+
+\newpage
+\topic{Which alternatives survive a pool measurement?}
+\lead{Reference} With all multipliers one, a scalar mass balance gives \(P=1.007918666\ \uM\), \(f=0.244331238\), \(d=0.208278541\ \uM\). Thus \(d_*=0.989460747\ \uM\) exceeds the reference \(d\) and a positive joint solution exists. Numerical examples use this reference unless indicated.
+
+\subt{TTL compensation at fixed exchange}
+At fixed \(a,u,T,f\), \(AS=uG(P)\) fixes \(P\) uniquely because entry decreases and exit increases with \(P\). The R009 enzyme route then requires
+\[
+ d=(uG_D-kL)/A,\qquad v=kL/H(d),\qquad k<k_E=uG_D/L=1.266619668.
+\]
+Raising \(k\) lowers \(d,b\) and raises \(v\) without changing \(J,\tau\). At the upper limit the substrate vanishes and the required \(v\) diverges.
+
+\subt{Common exit alone at fixed assembly and TTL}
+For fixed \(f,T\), \(X=(1-f)P\) and \(Z=fP\). Write \(M(P)=(T-P)\theta(P)=d+vH(d)/A\). R007 established unique compensation for every positive \(k\). To see the direction along this path, \(P\theta'/\theta\) is \(1-\theta\) times the difference of the Detyr and Tyr exit elasticities, both in \((0,1)\). Hence \(PM'/M<1\). Since \(dq/dM=AvH'/(A+vH')\) decreases with \(d\), \(q(M)\) is increasing and concave through zero. It follows that \(q(M(P))/P\), proportional to \(k\), decreases strictly with \(P\). Raising \(k\) lowers \(P,\tau\) and raises \(u\). For bulk Detyr,
+\begin{equation}
+ T\frac{db}{dP}=f-\frac{\theta-(T-P)\theta'}{1+vH'(d)/A}.\label{bulk}
+\end{equation}
+At CDTP for \(k\ge1\), \(\theta'>0\), \(\theta\le0.24786\) and \(f[1+H'(T)/p]>0.321\). Thus \(b\) falls along with \(P\). This sign depends on the kinetic constants.
+
+\lead{Counterexample} In the same units choose \(T=4.5\), \(f=1/2\), \(A=v=1\), \(L=0.4X\), \(G_Y=X/(1+X)\), \(G_D=4Z/(1+Z)\), \(H=d/(2.4+d)\). Now \(\theta=0.8>f[1+H'(d)]\) throughout. As \(k\) doubles from one, \(P\) falls from \(2\) to \(1.18826\ \uM\) while \(b\) rises from \(0.57778\) to \(0.61516\).
+
+\subt{Selective exits can match all four joint pools}
+At fixed \(a=v=1\), use the same \(P,f,k\) as for joint restoration. Equation \eqref{balance} fixes the same \(d,y,q\). The two required exit multipliers are
+\begin{equation}
+ u_Y=\frac{p(S-d)-q}{G_Y},\qquad u_D=\frac{pd+q}{G_D}.\label{split}
+\end{equation}
+The first falls, the second rises. The positive branch ends at \(p(S-d)=H(d)\), giving \(k_S=3.705690221>k_J\). At \(k=2\), \((u_Y,u_D)=(0.65339,2.05183)\). Joint and split states share \(d=0.467842\ \uM\) and \(q=1.523305\ \rate\). Split exchange remains \(pS\). An absolute \(J\) distinguishes these two alternatives. With all five controls free, changing \(q\), \(v\) and both exits together can still preserve \(J\) and every pool.
+
+\newpage
+\topic{A sign test for every partial decrease}
+Start at either matched equilibrium. Hold \(a,u_Y,u_D,v,T\) fixed as \(k\) drops to \(k'\in(0,k)\). No restoration is imposed after this change. Write \(\Delta\) for the new steady value minus the old.
+
+\lead{Direction of flux} At fixed \(k\), reconstruct \(X=q/(k\lambda)\), \(d=H^{-1}(q/v)\), \(Z=G_D^{-1}((Ad+q)/u_D)\), \(y=(u_YG_Y(X)+q)/A\). Their sum increases from zero to infinity up to the first inverse singularity. For the same \(q\), lowering \(k\) would raise \(X,y\). Fixed total therefore requires \(\Delta q<0\), hence \(\Delta d,\Delta Z<0\). Also \(\Delta X>0\), since otherwise all pools would be nonincreasing with some decreasing.
+
+\lead{Exact finite changes} Let \(Y,D,W\) be the positive secant slopes of \(u_YG_Y,u_DG_D,vH\) between the respective substrate values. Use derivatives at coincidence. Subtracting \eqref{balance} gives
+\[
+ \Delta d=\frac{\Delta q}{W},\qquad \Delta Z=\frac{1+A/W}{D}\Delta q,\qquad
+ A\Delta y=Y\Delta X+\Delta q.
+\]
+Eliminating \(\Delta X\) by conservation gives a dimensionless sign criterion,
+\begin{equation}
+ \boxed{(A+Y)\Delta y=(1-\Gamma)\Delta q,\qquad
+ \Gamma=\frac{Y}{W}+\frac{Y}{D}\left(1+\frac{A}{W}\right).}\label{sign}
+\end{equation}
+Thus \(\Gamma>1\) predicts a rise in soluble Tyr. For \(V_i x/(h_i+x)\) each secant is \(V_i h_i/[(h_i+x)(h_i+x')]\), including its multiplier in \(V_i\). For successively larger reductions, \(Y\) falls and \(D,W\) rise. Consequently \(\Gamma\) decreases strictly from the tangent value toward the zero-TCP limit.
+
+\subt{Bracketing the sign without a parameter sweep}
+\lead{Joint route} Here \(a=u\). As \(k'\downarrow0\), \(d',Z'\to0\) and \(X'\to X_*\) where \(p(T-X_*)=G_Y(X_*)\), independent of \(a\). Hence \(\Delta y\to d-(X_*-P)\). A nonnegative limit guarantees a strictly positive change at every interior amplitude by \eqref{sign}. A negative limit gives a negative response for sufficiently deep decreases.
+
+\lead{Split route} At the tangent with \(v=a=1\), \(W=H'(d)\), \(Y\propto p(S-d)-H(d)\) and \(D\propto pd+H(d)\) by \eqref{split}. Along the matched path \(Y\) decreases and \(D\) increases. Write \(h=h_{\ttl}\). Differentiating \(Y/W\) gives a negative sign when
+\[
+ N(d)=(p+W)(h+d)-2[p(S-d)-H(d)]>0.
+\]
+Here \(N(d_0)=3.14856\ \rate\) and \(N'=3p+W>0\). Thus the split tangent \(\Gamma=Y/W+Y/D+p(Y/W)/D\) decreases from \(0.988823<1\). Every partial decrease gives \(\Delta y<0\) for these elevated states.
+
+\band{\lead{Sharp intersection for the reference shapes} With \(v=1\), \(X_*=1.371933944\ \uM\) and \(0<X_*-P<d_*\), the all-amplitude contrast is equivalent to
+\[
+ k_{\sep}=\frac{H(X_*-P)}{L(X)}\le k<k_J
+ \quad\Longleftrightarrow\quad
+ \frac{X_*-X}{T}\le b<\frac{Z+d_*}{T}.
+\]
+The starting bulk interval is approximately \([12.206\%,24.715\%)\). Its endpoints require the matched pools and calibrated shapes.}
+
+\newpage
+\topic{Paired constraints when soluble Detyr is missing}
+Consider two stationary conditions \(i=0,1\) with common exits within each condition. Retain the same kinetic shapes. Let \(G_i=G_Y(X_i)+G_D(Z_i)\), \(\theta_i=G_D(Z_i)/G_i\), \(U_i=u_i/a_i\), \(M_i=S_i\theta_i\). R007's \(\alpha_i\) is \(A_i\). Its saturation variable is denoted by \(\sigma_i\) here to distinguish it from the soluble fraction \(s_i=d_i/S_i\). Positive common-exit states require
+\[
+ 0<d_i<M_i
+ \quad\Longleftrightarrow\quad
+ f_i m_i<b_i<f_i m_i+(1-m_i)\theta_i.
+\]
+Put \(V=V_{\ttl}\), \(h=h_{\ttl}\), \(C_i=v_i V/A_i\) and \(\sigma_i=q_i/(v_i V)\). Then
+\begin{equation}
+ M_i=C_i\sigma_i+h\frac{\sigma_i}{1-\sigma_i},\qquad
+ \sigma_C(M)=\frac{2M}{C+h+M+\sqrt{(C+h+M)^2-4CM}}.\label{root}
+\end{equation}
+
+\subt{R007 result with fixed assembly and TTL}
+A single unknown \(C>0\) applies to both states. With \(\Phi(M)=M/(h+M)\), the audit gives
+\begin{equation}
+ K=\frac{k_1}{k_0}=\frac{X_0}{X_1}\frac{\sigma_C(M_1)}{\sigma_C(M_0)},\qquad
+ \frac{U_1}{U_0}=\frac{S_1G_0}{S_0G_1}.\label{ratio}
+\end{equation}
+For unequal \(M_i\), the sharp interval lies strictly between
+\[
+ \frac{X_0}{X_1}\frac{M_1}{M_0}\qquad\text{and}\qquad
+ \frac{X_0}{X_1}\frac{\Phi(M_1)}{\Phi(M_0)}.
+\]
+At equal \(T,P,f\), \(K=1\). The lower-mass exit-only example instead gives \(1.993115<K<2.104524\) with \(K=2\) at \(C=V/p\). If only \(C\) is shared, the right side for \(K\) identifies the fold in \(k/v\). Also \(q_1/q_0=KX_1/X_0\), so flux and activity folds can differ.
+
+\subt{Extension to joint scaling at measured exchange fold}
+At equal \(T,P,f\) with shared \(v\), suppose \(g=J_1/J_0=a_1/a_0=u_1/u_0>1\) is measured. The scale changes in a constrained way, \(C_0=C\), \(C_1=C/g\). At the common \(M,X\),
+\begin{equation}
+ K(C)=\frac{\sigma_{C/g}(M)}{\sigma_C(M)},\qquad \boxed{1<K<g}.\label{sharp}
+\end{equation}
+For sharpness let \(E(C)=-\partial\log\sigma_C/\partial\log C=C/[C+h/(1-\sigma_C)^2]\). As \(\sigma_C\) falls, \(E\) rises strictly. Thus \(d\log K/d\log C=E(C)-E(C/g)>0\). At zero, both saturations tend to \(\Phi(M)\). At infinity \(C\sigma_C\to M\). The limiting ratios are \(1,g\), so every interior ratio occurs once. For any such \(C\), choose \(A_0>0\), \(A_1=gA_0\), shared \(v=CA_0/V\), \(u_i=A_i S/G\), \(d_i=h\sigma_i/(1-\sigma_i)\) and \(k_i=vV\sigma_i/L(X)\). These realize both states.
+
+In the illustration \(g=2.995223\). Independent soluble measurements can narrow this interval via \eqref{cost}. Neither common-exit bound applies to split exits. No interval here quantifies experimental precision.
+
+\newpage
+\topic{When timing changes the interpretation}
+\lead{Convergence} The stationary comparison is dynamically accessible for fixed positive controls. In the state order \((y,d,Z,X)\), write \(F_Y=Ay-u_YG_Y(X)\), \(F_D=Ad-u_DG_D(Z)\), \(Q=kL(X)\), \(W_0=vH(d)\). The model evolves as
+\[
+ (\dot y,\dot d,\dot Z,\dot X)=(W_0-F_Y,-F_D-W_0,F_D+Q,F_Y-Q).
+\]
+The concentration simplex is compact and forward invariant. The Jacobian has zero column sums and nonnegative off-diagonal entries. The fixed reaction graph is strongly connected with edge derivatives bounded away from zero on this simplex. Subtract the equilibrium and integrate the Jacobian on the segment from it to the trajectory. The difference obeys a linear equation with those same bounds.
+
+Over a fixed positive time the transition matrix is column stochastic with all entries bounded below by some \(\epsilon>0\). To see positivity, add a fixed diagonal shift making the generators nonnegative. For each ordered pair retain one positive path term in the iterated time integral, then undo the shift. Subtracting \(\epsilon\) from every matrix entry leaves its action on zero-sum differences unchanged and reduces every column sum to \(1-4\epsilon\). Repeated intervals contract the 1-norm. The equilibrium attracts every trajectory at that total. The \(k'=0\) endpoint is used only as a limit.
+
+\subt{A change of sign can occur before equilibrium}
+At a pure step let \(B=d+Z\) and \(w=\dot B(0^+)=(k'-k)L(X)<0\). Then \(\dot Z=w=-\dot X\) and \(\dot y=\dot d=0\). Differentiating gives
+\[
+ -\frac{\ddot y(0^+)}{w}=u_Y G'_Y(X),\qquad
+ \frac{\ddot d(0^+)}{w}=u_D G'_D(Z).
+\]
+The slope ratio \(\delta\dot Z/\delta\dot P\) used by R007 for isolated exit or assembly changes is undefined here. Instead the two curvatures, normalized as above, give rates in \(\mathrm{min}^{-1}\) and their folds at matched \(X,Z\) recover the exit folds. For a downward step both routes initially gain soluble Tyr. On the split branch this response must reverse. For \(2\to1.6\) the split response reaches \(+0.706\) nM at \(8.42\) model seconds and crosses zero near \(13.94\) seconds. Neither time is calibrated in resistant cells.
+
+\subt{Where amplitude matters}
+On the joint path with \(g_Y=G'_Y(X)\), \(g_D=G'_D(Z)\), the tangent value is
+\[
+ \tanG=g_Y/g_D+u(g_Y+p g_Y/g_D)/H'(d).
+\]
+It increases strictly with starting \(k\) and reaches one at \(k=1.01276053\). For smaller elevations both responses fall. Between this value and \(k_{\sep}\) the tangent and limiting values straddle one. Monotonicity then gives a unique interior zero, the curve in Fig.~1C. At \(k=1.2\) it occurs at a \(43.33\%\) decrease. The joint response is \(+3.91\) nM for a \(20\%\) decrease and \(-70.09\) nM for a \(90\%\) decrease. No sign rule based on the infinitesimal response alone covers both cases.
+
+\newpage
+\topic{What could establish discrimination in cells?}
+\lead{Conditions} Compare matched, near-stationary resistant cultures during sustained PRMT5 inhibition. Independently establish higher effective activity and the stated rate restrictions. Calibrate available tubulin, partition, modification and exchange. Resolve stage and spindle localization. Define restoration by equivalence margins justified by assay precision and independent biological replication.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.415\linewidth}X@{}}
+\toprule
+\textbf{Observed pattern if resolved} & \textbf{Implication under the specified restrictions}\\
+\midrule
+Restored \(f\), lower \(P\), shorter \(\tau\) & Compatible with common exit alone. Other changes could also lower mass.\\
+Same \(T,P,f\), lower \(b\) & Compatible with feasible TTL adjustment. Contradicts both fixed-TTL matched routes.\\
+Same \(T,P,f\), higher \(b\), unchanged \(J\) & Contradicts joint acceleration. Selective exits remain possible.\\
+Matched starting pools in the sign interval, verified isolated partial decrease & A late increase in \(y\) excludes split exits. A decrease excludes joint scaling. An unresolved sign is inconclusive.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Keep shared shapes, assay covariance and recovery in a joint uncertainty region. Test whether any admissible pair and linked \(C_i\) fit the independent activity measurement. Overlap of separate ranges does not prove feasibility. In a drifting common-exit system the right side for \(M\) in \eqref{root} needs the additive term \((\dot B+\theta\dot P-\dot Z)/A\). A flat bulk signal alone is insufficient. Sequestration, unequal assembly constants, irreversible \(\Delta\mathrm{C}2\), spatial heterogeneity and feedback can invalidate this test.
+
+\subt{What the accessible measurements establish}
+\doi{10.1371/journal.pcbi.1010236.s006}{Grignard S1 Data} gives fluorescence descriptors without absolute partition or simultaneous exchange. \doi{10.5281/zenodo.15346391}{Beccari et al.} report neuronal EB3 growth, extraction and drug-induced loss. The \doi{10.64898/2026.11.07.764673}{Matson et al. preprint} reports growth, catastrophe and relative partition in separate assays. None identified a calibrated joint test. No biological outcomes were analyzed. Accessible headers, file checks and uninspected supplements are detailed in the accompanying measurement audit.
+
+\doi{10.1073/pnas.2024055118}{STMN2-dependent resistance} and \doi{10.1093/jmcb/mjag008}{MATCAP regulation} were observed in separate settings. \doi{10.1038/s41467-026-75440-8}{MATCAP loss} can itself impair congression. The causal test still requires STMN2-intact versus deficient KP1-R6 cells at native versus selectively normalized MATCAP output under treatment, with scaffolding preserved. Both the mitotic error excess and viable-outgrowth deficit must narrow through improvement in deficient cells.
+
+\subt{Provenance and numerical checks}
+{\small \doi{10.1371/journal.pcbi.1010236}{Grignard et al.} established the kinetics and studied coupled rate changes. \doi{10.1016/j.cub.2023.10.068}{Tang et al.} modeled spatial heterogeneity. R009 and R007 supply the common-exit obstruction, enzyme route and paired fixed-rate bounds. The joint proposal was supplied for verification. The split mimic, finite-change separation and extension \eqref{sharp} go beyond those inputs. Priority remains open.
+
+Helix \texttt{e76c94c} supplies the \doi{10.5281/zenodo.6405774}{CDTP equations and constants}. Eleven independent-start integrations and twelve step checks agreed with the algebra within \(10^{-8}\ \uM\) using the same rate laws. Run \texttt{bash scripts/cx003.sh} for all tables and Fig.~1. The accompanying notes give solver settings, versions, checksums and limits.\par}
+\end{document}

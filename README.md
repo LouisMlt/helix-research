@@ -19,7 +19,7 @@ The model gives a reason to measure turnover. Doubling detyrosination raised the
 
 **CX-003 model prediction.** The CX-002 RNA measurements above establish off-drug expression. The new calculation asks how to distinguish two mechanisms that restore the same polymer mass and composition. With the published model constants and a doubled initial detyrosination multiplier, a sustained 20% reduction raises soluble tyrosinated tubulin by 36.8 nM under joint acceleration and lowers it by 35.1 nM under selective exit changes. These are calculated late responses. No matched resistant-cell test establishes either mechanism or an STMN2-dependent rescue.
 
-[Quantitative report](reports/cx003/scientific-report.md) · [Figure](results/cx003/compensation.pdf) · [Sign proof](reports/cx003/sign-rule.md) · [Measurement limits](reports/cx003/measurement-audit.md)
+[Report (PDF)](reports/cx003/analysis.pdf) · [Quantitative report and supplements](reports/cx003/scientific-report.md) · [Figure](results/cx003/compensation.pdf) · [Sign proof](reports/cx003/sign-rule.md) · [Measurement limits](reports/cx003/measurement-audit.md)
 
 Reproduce the extension offline with `bash scripts/cx003.sh` in the scientific environment below.
 

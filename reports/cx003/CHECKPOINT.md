@@ -37,3 +37,7 @@ Integrated the R007 handoff into [paired-activity.md](paired-activity.md). The c
 ## Figure and R007
 
 Panel E now compares the fixed-assembly singleton, R007 interval and joint scaling interval. Its data come from the paired bounds table. Continue with the typeset report, numerical provenance and a clean reproduction.
+
+## Typeset report
+
+The standalone eight-page [report](analysis.pdf) and [LaTeX source](analysis.tex) are ready. The original paper is unchanged. Use `bash scripts/cx003.sh --tex` to include the PDF build. Complete the numerical provenance notes, content hashes and a clean source reproduction before handing off for scientific review.
