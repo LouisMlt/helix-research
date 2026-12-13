@@ -5,3 +5,9 @@
 **Question.** Which explanations for STMN2-dependent resistance or collateral taxane response survive independent molecular measurements? Seek a quantitative prediction at the level supported by the evidence. Treat Mueller's two known outcomes as separate retrospective constraints. Preserve the distinctions between enzyme recruitment and catalysis, between catastrophe and subunit residence, and between a molecular shift and a survival benefit.
 
 **Resume.** Inspect the primary binding, modification and STMN2 sources and record experimental units. Separate calibration from checks and push the model and scoring rules before fitting. No fitting or new scientific transfers yet. Keep raw source files outside Git. Limits are 50 MB of new source transfer and 900 CPU seconds. Record new progress and check the remote ref at each stage.
+
+## Provisional evidence boundary
+
+Recovered the Yue et al. source workbooks by digest-tracked archive ranges. Figs. 4C,E and 5B,D,F,H binding values are open. Inspected only sheet names, header text and dimensions for Figs. 2D,I, 3D, 4H and 6C. Their qualitative conclusions are published and known. Numeric product curves remain unopened for model evaluation. An initial paper-to-workbook discrepancy in 5D needs documenting. The Matson preprint and its three-page supplement provide plots, without event-level tables. The Fowler October revision PDF is accessible and says deposition is in progress. This supersedes the earlier access limitation for the main text. The new source ledger totals 19,500,469 measured bytes. Reused cached sources were checked against previous branch hashes.
+
+Next freeze the predictions, models and scoring before inspecting the product measurements. Keep separate the grouped pre-cleavage contrast, the effect of lattice state and the unmeasured transport to KP1-R6.
