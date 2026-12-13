@@ -45,3 +45,7 @@ The report now includes the finite-window proof, the STMN2 application and the c
 ## Quantitative research note
 
 The five-page mathematical note, LaTeX source and reproducible compilation script are available alongside the full report. The title is “Two cuts on a tubulin tail”. The two figures use original vector rendering. Use bash scripts/cx006-note.sh to rebuild after the numerical replay. Source and documentation verification remain.
+
+## Provisional release audit
+
+Reproduction guide and integrity manifest added. A fresh copy of the remote branch will be verified using the digest-checked range cache. Tests and document rendering are local. This feature branch does not trigger the research push workflow.
