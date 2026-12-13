@@ -6,6 +6,7 @@ from itertools import product
 import numpy as np
 from scipy.integrate import quad
 from scipy.linalg import expm
+from scipy.optimize import brentq
 
 from .cx006 import bins, normalized, rms
 from .cx006_data import OUT, TIMES, table
@@ -101,6 +102,43 @@ def numerical_checks():
     table("numerical_checks", rows)
 
 
+def alternative_flux(pool, sites, kd):
+    """Free concentration after passive two-dimer capture, illustrative lumped equilibrium."""
+    if min(pool, sites) < 0 or kd <= 0:
+        raise ValueError("Invalid pool, binding capacity or half-saturation")
+    def balance(f):
+        return f + 2*sites*f*f/(kd*kd+f*f) - pool
+    return brentq(balance, 0., pool)
+
+
+def partitions(r):
+    # A reset at the end of the window can consume a count with almost no lost exposure.
+    from .cx006_model import segmented_c
+    early, late = [], []
+    for short in (None, .02):
+        w = [np.full(n, 1/n) if short is None else
+             np.array([1-(n-1)*short] + [short]*(n-1)) for n in N]
+        for j, p in enumerate(PROFILES):
+            label = "even" if short is None else "clustered"
+            early.append(dict(status="synthetic", profile_uM=2*j, schedule=label,
+                              mean_segments=p@N, cubic=p@np.array([sum(v**3) for v in w])))
+            for x in (.1, 1., 5., 1000.):
+                increase = [segmented_c(x*r, v)-segmented_c(x, v) for v in w]
+                late.append(dict(status="synthetic", profile_uM=2*j, schedule=label,
+                                 aT=x, C_increment=p@np.array(increase)))
+    table("synthetic_partition", early)
+    table("synthetic_increments", late)
+    # Free pool = total minus polymer minus sequestered dimers. Same polymer draw in both arms.
+    rows = []
+    for sites, kd in product((0., 2.), (1., 5., 20.)):
+        f0 = alternative_flux(10., sites, kd)
+        f1 = alternative_flux(7., sites, kd)
+        rows.append(dict(status="synthetic", sites=sites, half_saturation=kd, initial_pool=10,
+                         withdrawal=3, free_before=f0, free_after=f1, free_loss=f0-f1,
+                         fractional_loss=1-f1/f0))
+    table("synthetic_buffer", rows)
+
+
 def main():
     # Measured 5F WT intensity ratio only parameterizes a conditional illustration.
     levels = [float(v["mean"]) for v in read("endpoints") if v["panel"] == "5F"]
@@ -108,6 +146,7 @@ def main():
     table("exposure_bounds", bounds(r))
     table("synthetic_interaction", examples(r))
     table("synthetic_order", stress_examples())
+    partitions(r)
     robustness(r)
     numerical_checks()
 

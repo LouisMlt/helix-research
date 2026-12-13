@@ -25,3 +25,7 @@ Next derive the exact scope of these tests and the time-order discriminator, che
 ## Provisional deductions and stress tests
 
 The frozen results are unchanged. See derivations.md for the prediction about reversing the exposure order. A further exploratory bound uses actual renewal intervals without converting counts into a dissociation rate. It predicts under stated conditions that the STMN2 difference in ΔC2 response switches sign between low and high exposure. The approximate Matson bars are illustrative inputs only. The Fig. 4H shape match is sensitive to group-specific gain and to one of the intact traces. Run `bash scripts/cx006.sh --input DIRECTORY` or `--fetch` with a fresh allowance. Next verify by independent computations, plot the real observations separately from illustrative consequences and complete the report.
+
+## Provisional checks and MATCAP-independent buffer
+
+Added the passive soluble-tubulin competitor. It predicts that a fixed draw into polymer cannot amplify the absolute free-tubulin drop, yet the fractional depletion can increase. Uneven reset timing can reverse the low-exposure ordering inferred from evenly spaced events. Eleven targeted tests pass including the matrix exponential, exact rational age envelopes, arbitrary initial mixtures, effect bounds, counts, prior score reconstruction and overlap. Run the same driver. No new external transfers.

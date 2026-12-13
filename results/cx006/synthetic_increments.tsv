@@ -1,0 +1,17 @@
+status	profile_uM	schedule	aT	C_increment
+synthetic	0	even	0.1	0.009312061425
+synthetic	0	even	1	0.2692538028
+synthetic	0	even	5	0.3904046066
+synthetic	0	even	1000	0.002725702365
+synthetic	2	even	0.1	0.006253475258
+synthetic	2	even	1	0.2081046177
+synthetic	2	even	5	0.420865145
+synthetic	2	even	1000	0.00358024689
+synthetic	0	clustered	0.1	0.01751290719
+synthetic	0	clustered	1	0.3932752888
+synthetic	0	clustered	5	0.2848160234
+synthetic	0	clustered	1000	0.002725702326
+synthetic	2	clustered	0.1	0.01694537144
+synthetic	2	clustered	1	0.3859894701
+synthetic	2	clustered	5	0.2844981717
+synthetic	2	clustered	1000	0.003580246825

@@ -1,0 +1,7 @@
+status	sites	half_saturation	initial_pool	withdrawal	free_before	free_after	free_loss	fractional_loss
+synthetic	0	1	10	3	10	7	3	0.3
+synthetic	0	5	10	3	10	7	3	0.3
+synthetic	0	20	10	3	10	7	3	0.3
+synthetic	2	1	10	3	6.104533278	3.330746086	2.773787191	0.4543815334
+synthetic	2	5	10	3	7.281676444	5	2.281676444	0.3133449366
+synthetic	2	20	10	3	9.290108709	6.606482231	2.683626478	0.2888692223

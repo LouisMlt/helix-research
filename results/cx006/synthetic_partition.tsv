@@ -1,0 +1,5 @@
+status	profile_uM	schedule	mean_segments	cubic
+synthetic	0	even	1.85	0.4926388889
+synthetic	2	even	2.43	0.3256611111
+synthetic	0	clustered	1.85	0.95056
+synthetic	2	clustered	2.43	0.91776544

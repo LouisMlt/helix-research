@@ -121,3 +121,23 @@ $$
 Thus $M_1<M_0$ and $\bar n_1>\bar n_0$ force a sign reversal somewhere at positive $x$ for every $r>1$ and finite $\rho>0$. No unique crossing is asserted. The first condition is measurable from intervals and cannot generally be inferred from counts. Many events clustered near the boundary leave $M$ close to one. The second requires actual removals for the equality, since nonremoving catastrophes need not create new residence intervals.
 
 **Limits of specificity.** A one-hit cumulative product has a linear rather than quadratic low-exposure law and can also show a sign change. Pre-existing $D$ adds $p(1-e^{-bt})$ to the mixture with weight $1-p$ on the two-cut term. Even a small primed fraction changes the leading power. Direct conversion, processivity without a resolvable intermediate, product loss and heterogeneous state-dependent hazards require separate tests. Time reversal, the substrate-history check and the early power law probe different parts of the hypothesis.
+
+## 4. A constrained MATCAP-independent competitor
+
+**Exploratory deduction.** Use tubulin-dimer concentration units. Let $T_{\rm all}=P+F+B(F)$ with polymer $P$, free tubulin $F$, and reversibly sequestered dimers $B$. The accessible nonpolymer pool is $U=F+B(F)$. Compare STMN2-deficient $B=0$ and intact $0\le B\le 2S$ at fixed STMN2 capacity $S$. Other unchanged buffers, if present, must be accounted for separately. The ceiling represents two binding sites per STMN2. This is a deliberately restricted quasi-equilibrium model of the local pool. It has no MATCAP requirement.
+
+For the same polymer draw $\delta P>0$ from equal initial $U$, let $F_0,F_1$ be free levels before and after the draw. A nondecreasing binding curve implies
+
+$$
+0\le F_0-F_1=\delta P-[B(F_0)-B(F_1)]\le\delta P.
+$$
+
+Thus a **larger absolute** free-tubulin loss cannot follow from passive sequestration alone. But $F_1$ may still be lower with STMN2, and the fractional loss can be greater. For positive free levels the latter occurs precisely when
+
+$$
+\frac{B(F_1)}{F_1}>\frac{B(F_0)}{F_0}.
+$$
+
+With a concerted two-dimer equilibrium $B(F)=2SF^2/(K^2+F^2)$ this reduces to $F_0F_1>K^2$ for $S>0$. This particular curve is illustrative. The absolute bound needs no choice of affinity. Synthesis, drug-induced STMN2 degradation, incomplete equilibration and changed polymer draw all break the simple comparison. If growth were a monotone function of $F$ alone at fixed pool and end conditions, increasing this passive binder could not speed growth. Reported SCG10 enhancement of plus-end growth in a different regime warns against assuming such universality.
+
+A complementary prediction concerns spatial residence. Under steady uninterrupted addition at speed $v>0$ with no end loss, severing, flow or exchange, a tail at distance $d$ behind the tip has age $d/v$. A slower front raises the exposure there at fixed chemistry, even though it produces fewer new dimers. With constant growth throughout a common film, birth time conditional on a randomly sampled new incorporation is uniform for **any** constant $v$. Slower growth alone leaves the per-incorporation product fraction unchanged. The distinction between a fixed distance, a fixed age and a total amount per filament is essential.
