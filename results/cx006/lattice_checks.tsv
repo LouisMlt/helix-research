@@ -1,0 +1,9 @@
+version	constraint	min_log_radius	required_factor	pass_0	pass_5	pass_10	pass_20
+workbook	order	0	1	1	1	1	1
+workbook	convex	0.008671391066	1.008709096	0	1	1	1
+workbook	linear	0.3587677972	1.43156435	0	0	0	0
+workbook	invariant	0.2068133547	1.229753023	0	0	0	0
+article	order	0	1	1	1	1	1
+article	convex	0	1	1	1	1	1
+article	linear	0.4050743611	1.499413994	0	0	0	0
+article	invariant	0.2068133547	1.229753023	0	0	0	0

@@ -15,3 +15,9 @@ Next freeze the predictions, models and scoring before inspecting the product me
 ## Frozen evaluation boundary
 
 The protocol fixes the common exposure hypothesis, proportional gap, time-bin scoring, curvature inequality, stress tests and comparators. No numerical product values inspected or fitted yet. Use Fig. 3D for the reference shapes. Reserve Fig. 4H and 6C for the main numerical checks and Fig. 2 for channel checks. Treat potential trace reuse explicitly. No threshold or prediction will be tuned to the held-out results.
+
+## Provisional numerical results after freeze fa2643734b0f3db20da7a883f5f7a68ab807b9f9
+
+Run `python3 -m src.cx006 --fetch` with environment/requirements-cx006.txt or `--input DIRECTORY` for the verified ranges. The Fig. 3D ΔY shape predicted the normalized independent-panel Fig. 4H excess with 0.0818 RMSE at 100 s bins, versus 0.2183 for a downstream yield change and 0.1688 for a ramp. This preference persists at 50 s and reverses at 5 s with single-frame normalization. The excess is positive at 99 of 100 frames after 100 s. All 24 untreated Fig. 4H traces occur among the 37 Fig. 2I MATCAP traces after baseline subtraction. These panels cannot be counted twice. The linear occupancy proxy needs a 1.432-fold symmetric tolerance across conditions. The curvature check narrowly fails on deposited binding means (factor 1.009) and passes on the printed ratios. No statistical rejection is inferred.
+
+Next derive the exact scope of these tests and the time-order discriminator, check stability against measurement gain and incomplete cleavage, audit the STMN2 transport argument, create figures and verify the full evidence from a clean archive. Subsequent extensions are exploratory.
