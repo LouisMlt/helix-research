@@ -27,3 +27,7 @@ The original three-panel figure separates public DU145 counts, in vitro CENP-E r
 ## Provisional source-level report
 
 The report records the intervention definitions, source classifications, target identity checks and access limits. The calculations and figure are pinned at 43e8814df311ae4fb4c7114e63b8dacece66d6d6. Remaining sections summarize results, derive identification limits, specify falsification criteria and record clean replay.
+
+## Provisional causal analysis and source synthesis
+
+The report now includes both structural models, the transport diagram, the nonidentification proof, measured results, limits and falsification criteria. The knockout derivative evidence is specific to the tested resistant background. A full joint intervention remains absent. Finish the reproducibility guide and hash manifest, then replay an isolated archive with verified inputs.
