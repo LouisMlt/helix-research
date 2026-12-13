@@ -1,0 +1,95 @@
+"""CX-003 tests use only the analytic branches and new challenges."""
+import unittest
+
+import numpy as np
+
+from src.compensation import (BASE, C, D0, F0, GY, K_SEPARATE, LIMIT, P_RATE,
+                              Y0, compensate, counterexample, equilibrium, gamma,
+                              onset, verify_ode)
+from src.cx003 import crossing, step_check
+
+
+class Compensation(unittest.TestCase):
+    def test_return_to_reference(self):
+        for name in LIMIT:
+            s = compensate(name, 1)
+            np.testing.assert_allclose(s.pools, BASE.pools, atol=1e-12, rtol=0)
+            np.testing.assert_allclose([s.a, s.uY, s.uD, s.v], 1, atol=1e-12, rtol=0)
+
+    def test_boundaries(self):
+        for name, end in LIMIT.items():
+            with self.assertRaises(ValueError):
+                compensate(name, 0)
+            if np.isfinite(end):
+                for k in [end, end+.001]:
+                    with self.assertRaises(ValueError):
+                        compensate(name, k)
+                left = compensate(name, end*(1-1e-6))
+                self.assertGreater(min(*left.pools, left.uY, left.uD), 0)
+                if name == 'split':
+                    self.assertLess(left.uY, .00001)
+                else:
+                    self.assertGreater(max(left.a, left.v), 1e4)
+        with self.assertRaises(ValueError):
+            compensate("enzyme", 2)
+
+    def test_distinct_routes(self):
+        for k in (1.1, 1.2, 2, 3.4):
+            j, s, u = (compensate(name, k) for name in ('joint', 'split', 'disassembly'))
+            for z in (j, s, u):
+                self.assertAlmostEqual(z.observables()['f'], F0, places=12)
+                np.testing.assert_allclose(z.rhs(0, z.pools), 0., atol=1e-11)
+            np.testing.assert_allclose(j.pools, s.pools, atol=1e-12)
+            self.assertGreater(j.J/BASE.J, k*Y0/j.pools[0])
+            self.assertAlmostEqual(s.J, BASE.J)
+            self.assertTrue(s.uY < 1 < k < s.uD)
+            self.assertLess(u.observables()['P_uM'], BASE.observables()['P_uM'])
+            self.assertLess(u.observables()['b'], BASE.observables()['b'])
+        e = compensate('enzyme', 1.2)
+        self.assertTrue(e.v > e.k and e.d < D0)
+        self.assertAlmostEqual(e.J, BASE.J)
+
+    def test_sign_threshold_and_secants(self):
+        self.assertLess(gamma(BASE), 1.)
+        w = C['Vm2']*C['Km2']/(C['Km2']+D0)**2
+        self.assertGreater((P_RATE+w)*(C['Km2']+D0)-2*GY, 0)
+        self.assertTrue(1 < K_SEPARATE < LIMIT['joint'] < LIMIT['split'])
+        s = compensate("joint", K_SEPARATE)
+        self.assertAlmostEqual(gamma(s, equilibrium(s, 0)), 1., places=12)
+        for route, sign in (('joint', 1), ('split', -1)):
+            for k in (K_SEPARATE, 2., 3.4):
+                s = compensate(route, k)
+                last = gamma(s)
+                for remaining in (.999, .8, .1, .001):
+                    end = equilibrium(s, k*remaining)
+                    self.assertTrue(gamma(s, end) < last)
+                    self.assertGreater(sign*(end[0]-s.pools[0]), 0)
+                    last = gamma(s, end)
+                    Y = s.initial_response()[0]*(C['mc2']+s.X)/(C['mc2']+end[3])
+                    dq = C["k1"]*k*(remaining*end[3]-s.X)
+                    self.assertAlmostEqual((s.a*P_RATE+Y)*(end[0]-s.pools[0]),
+                                           (1-last)*dq, places=10)
+        low = compensate("joint", 1.2)
+        self.assertTrue(equilibrium(low, .96)[0] > low.pools[0] > equilibrium(low, .12)[0])
+
+    def test_ode_and_onset(self):
+        for name in ('split', 'joint'):
+            s = compensate(name, 2.)
+            self.assertLess(verify_ode(s)['final_error_uM'], 1e-8)
+            self.assertLess(step_check(s, .2)['error_uM'], 1e-8)
+            for step in (-.2, .1):
+                obs, dev = onset(s, [.001, .01], step)
+                np.testing.assert_allclose(obs[:, 0], s.initial_response(), rtol=.0002)
+                self.assertLess(dev[0, 0]*step, 0)
+        event = crossing()
+        self.assertTrue(0 < event['split_peak_s'] < event['split_crossing_s'] < 20)
+
+    def test_counterexample(self):
+        rows = [counterexample(k) for k in (1., 2.)]
+        self.assertLess(rows[0]['b'], rows[1]['b'])
+        for r in rows:
+            x, d, y, k, u = (r[key] for key in ['X_uM', 'd_uM', 'y_uM', 'k', 'u'])
+            self.assertAlmostEqual(2*x+d+y, 4.5)
+            self.assertAlmostEqual(y-u*x/(1+x), .4*k*x)
+            self.assertAlmostEqual(4*u*x/(1+x)-d, d/(2.4+d))
+            self.assertAlmostEqual(d/(2.4+d), .4*k*x)
