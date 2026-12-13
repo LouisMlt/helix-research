@@ -25,3 +25,7 @@ Six focused tests pass. Reproduce now with `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREA
 ## Applicability checkpoint
 
 The eligibility check is complete. See [measurement-audit.md](measurement-audit.md) and [sources.tsv](sources.tsv) for URLs, sizes, digests, measured units, predeclared comparison and stopping reasons. The Beccari workbook was found and its labels checked. No table met the direct kinetic eligibility rule. No further searches or downloads required.
+
+## Figure checkpoint
+
+The integrated vector figure and a 300 dpi preview are committed. Run `bash scripts/cx003.sh` from the root to rebuild all nine numerical tables and three renderings offline. All seven focused tests passed including the complete sign boundary. The PDF has embedded fonts, and SVG labels are text. Next consolidate the scientific report, source parameters, numerical validation and remaining limitations. Confirm a clean reproduction before review.

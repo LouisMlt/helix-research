@@ -93,3 +93,16 @@ class Compensation(unittest.TestCase):
             self.assertAlmostEqual(y-u*x/(1+x), .4*k*x)
             self.assertAlmostEqual(4*u*x/(1+x)-d, d/(2.4+d))
             self.assertAlmostEqual(d/(2.4+d), .4*k*x)
+
+    def test_amplitude_boundary(self):
+        from src.cx003 import sign_boundary
+        rows = list(sign_boundary())
+        self.assertEqual((rows[0]['reduction'], rows[-1]['reduction']), (0., 1.))
+        for row in rows:
+            s = compensate('joint', row['k'])
+            final = equilibrium(s, row['k_final'])
+            self.assertAlmostEqual(gamma(s, final), 1., places=10)
+            self.assertAlmostEqual(s.pools[0], final[0], places=10)
+            split = compensate('split', row['k'])
+            if row['reduction'] > 0.:
+                self.assertLess(equilibrium(split, row['k_final'])[0], split.pools[0])

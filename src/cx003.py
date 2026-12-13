@@ -91,6 +91,20 @@ def crossing():
     return dict(split_peak_s=60*peak, split_peak_uM=sol.sol(peak)[0], split_crossing_s=60*zero)
 
 
+def sign_boundary():
+    """Trace Gamma=1, including its tangent and zero-TCP endpoints. No grid search."""
+    start = brentq(lambda k: gamma(compensate("joint", k)) - 1., 1., K_SEPARATE)
+    for k in np.unique(np.r_[np.linspace(start, K_SEPARATE, 101), 1.2]):
+        s = compensate("joint", k)
+        if k == start:
+            f = 0.
+        elif k == K_SEPARATE:
+            f = 1.
+        else:
+            f = brentq(lambda z: gamma(s, equilibrium(s, k*(1-z))) - 1., 0., 1.)
+        yield dict(k=k, reduction=f, k_final=k*(1-f))
+
+
 def main():
     OUT.mkdir(exist_ok=True, parents=True)
     reference = BASE.observables()
@@ -120,6 +134,7 @@ def main():
                           for name in ("joint", "split") for k in (1.2, K_SEPARATE, 2.)
                           for f in (.2, .9)))
     write("timecourse", transients())
+    write("sign_boundary", sign_boundary())
 
 
 if __name__ == "__main__":

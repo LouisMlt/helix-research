@@ -13,7 +13,7 @@ $$
 
 where $L(X)=\lambda X$. The total rises strictly from zero to infinity with $q$ up to the first inverse singularity. For fixed $q$ a lower $k$ would increase $X,y$ and hence the total. The new $q'$ must therefore fall. Both $d,Z$ fall and $X$ must rise, since if it did not, $y$ would also fall, violating conservation.
 
-Define $Y,D,W$ as the positive secant slopes of $u_YG_Y,u_DG_D,vH$ between the initial and final concentrations of their own substrates. At coincident endpoints take derivatives. $Δ$ means final minus initial. Subtraction gives
+Define $Y,D,W$ as the positive secant slopes of $u_YG_Y,u_DG_D,vH$ between the initial and final concentrations of their own substrates. At coincident endpoints take derivatives. $\Delta$ means final minus initial. Subtraction gives
 
 $$
 \Delta d=\Delta q/W,\quad
@@ -55,3 +55,11 @@ This follows by differentiation since $W'/W=-2/(K+d)$. At the CDTP reference $M(
 The final state attracts the initial state for positive fixed controls. The concentration simplex is forward invariant by mass balance and nonnegative inward flux at any empty pool. On it the Jacobian has zero column sums and nonnegative off-diagonals on a fixed strongly connected reaction graph. Each edge derivative is bounded away from zero on this compact simplex for the positive controls. The difference of any trajectory from equilibrium solves the linear equation with the Jacobian averaged on the segment between them. Its transition over one fixed positive time is column stochastic with all entries uniformly positive. To see the lower bound, add a fixed diagonal shift to make the matrices nonnegative, retain a path term in the iterated integral for each ordered pair, then undo the shift. Subtracting the uniform entry lower bound from every entry leaves its action on zero-sum differences unchanged and reduces every column sum below one. This contracts their 1-norm on repeated intervals. Zero TCP is only an algebraic limit here.
 
 Immediately after a downward step $w=\dot B(0^+)<0$ and $\ddot y(0^+)=-Y_{\rm tangent}w>0$ for both routes. Hence on the split route the initially positive change must reverse sign at least once. The result gives no universal crossing time or guarantee of monotonicity for the joint route.
+
+## Constructing the sign boundary in the figure
+
+On the joint path write $g_Y=G_Y'(X)$ and $g_D=G_D'(Z)$ at the common polymer state. The tangent criterion becomes
+$$
+\Gamma_{\mathrm{tan}}=g_Y/g_D+u (g_Y+p g_Y/g_D)/H'(d).
+$$
+It increases strictly with starting $k$ because $u,d$ increase and $H'$ decreases. It reaches one at $k=1.01276053$. For smaller elevations both responses are negative for every partial decrease. Between this value and $k_{\rm sep}$ the tangent exceeds one but the zero-TCP limit is below one. Continuity and strict secant monotonicity give one interior zero of the joint response at each such starting $k$. The curve was solved by bracketing that zero in the fractional decrease. At $k=1.2$ the crossover is a 43.33% reduction. At this starting value reducing by 20% gives +3.91 nM, while reducing by 90% gives −70.09 nM. These cases are a counterexample to extrapolating the sign separation to all increases in effective TCP.
