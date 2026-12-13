@@ -17,24 +17,33 @@ The model gives a reason to measure turnover. Doubling detyrosination raised the
 
 ## Verify a commit
 
-Use Linux with Python 3.12.14, Git, Bash, curl and GNU coreutils.
+[![Archive checks](https://github.com/LouisMlt/helix-research/actions/workflows/verify.yml/badge.svg?branch=research)](https://github.com/LouisMlt/helix-research/actions/workflows/verify.yml) · [Run a reproduction](https://github.com/LouisMlt/helix-research/actions/workflows/reproduce.yml)
+
+From a Git checkout on Linux, choose one command. The first two need only Python 3.12, Git, Bash, curl and GNU coreutils.
+
+|Command|What it verifies|Inputs|
+|---|---|---|
+|`bash scripts/verify.sh --archive`|Checksums, reported RNA effects and headline tables, both baseline times and 27 sensitivity scenarios|Committed files only|
+|`bash scripts/verify.sh --counts`|Archive checks plus recalculation of all 100 RNA summaries, including median-ratio sensitivity|GEO counts (662,408 bytes), committed gene map and library labels in the matrix|
+|`bash scripts/verify.sh`|Unit tests, primary solver baseline and 27 scenarios, expression consistency, figure rendering|Scientific environment below|
+|`bash scripts/verify.sh --full`|Full RNA analysis including metadata and gene mapping, deposited model parameters, 729 scenarios, supplement screen and five reference tables|Scientific environment and [six inputs](data/manifest.tsv) (~17 MB)|
+
+The first two modes use a separate fixed-step RK4 integrator (0.01 min) with the same flux equations as the primary SciPy LSODA solver. Agreement checks numerical consistency. The counts mode uses the published ID map and does not independently verify assignment of treatments or gene symbols.
+
+For the scientific environment use Python 3.12.14 and install dependencies once.
 
 ```bash
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r environment/requirements.txt
-bash scripts/verify.sh
-```
-
-The [quick check](.github/workflows/verify.yml) runs on pull requests. After setup it works offline. It tests mass balance, the published tenfold baseline, 27 sensitivity scenarios, library normalization, table consistency and checksum integrity.
-
-```bash
 bash scripts/verify.sh --full
 ```
 
-[Full reproduction](.github/workflows/reproduce.yml) runs manually or on published releases. It verifies six inputs (~17 MB), repeats the analyses and compares five tables against the [reference check](reports/verification.json). Numeric tolerances are 1e-7 relative and 1e-9 absolute. Source rows and labels must match. A failed download or changed input blocks verification. Check the [manifest](data/manifest.tsv) before interpreting a failure.
+[Verification](.github/workflows/verify.yml) audits each push to research, manual run and pull request. Pull requests also run the scientific tests. [Reproduction](.github/workflows/reproduce.yml) offers **counts** and **full** on manual dispatch. Published releases run **full**. Check the scope in each run before citing it.
 
-Fresh logs, compact tables and the full 729-scenario sweep remain in build/ or commit-labelled CI artifacts. Raw inputs stay outside Git and CI artifacts. Review any change in the reference results alongside the code that produced it. A passing run establishes computational agreement only.
+[Reference verification](reports/verification.json) records the five tables checked locally. Numeric tolerances are 1e-7 relative and 1e-9 absolute. Source rows and labels must match. A failed download or changed input blocks that reproduction. See [data provenance](data/README.md) for recovery.
+
+Each run writes evidence to build/ and CI uploads selected files tagged by commit. Raw inputs stay outside Git and CI artifacts. Review any change in the reference results alongside the code that produced it. A passing run establishes computational agreement only.
 
 ## Reuse
 

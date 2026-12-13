@@ -1,6 +1,15 @@
 name: reproduce
 on:
   workflow_dispatch:
+    inputs:
+      scope:
+        description: "Counts uses only the GEO matrix. Full also installs dependencies and reads all six inputs."
+        type: choice
+        required: true
+        default: counts
+        options:
+          - counts
+          - full
   release:
     types: [published]
 permissions:
@@ -9,22 +18,27 @@ jobs:
   check:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    env:
+      SCOPE: ${{ github.event_name == 'release' && 'full' || inputs.scope }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - uses: actions/setup-python@v5
+        if: env.SCOPE == 'full'
         with:
           python-version: '3.12.14'
       - run: python -m pip install -r environment/requirements.txt
-      - run: |
+        if: env.SCOPE == 'full'
+      - name: Reproduce selected evidence
+        run: |
           set -o pipefail
           mkdir -p build
-          bash scripts/verify.sh --full 2>&1 | tee build/check.log
+          bash scripts/verify.sh "--$SCOPE" 2>&1 | tee build/check.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: reproduce-${{ github.sha }}
+          name: reproduce-${{ env.SCOPE }}-${{ github.sha }}
           path: |
             build/check.log
             build/verification.json

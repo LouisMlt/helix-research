@@ -1,5 +1,7 @@
 name: verify
 on:
+  push:
+    branches: [research]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -12,23 +14,31 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12.14'
-      - run: python -m pip install -r environment/requirements.txt
-      - run: |
+      - name: Audit the committed evidence with standard Python
+        run: |
           set -o pipefail
           mkdir -p build
-          bash scripts/verify.sh  2>&1 | tee build/check.log
+          bash scripts/verify.sh --archive 2>&1 | tee build/check.log
+          cp build/verification.json build/archive.json
+      - uses: actions/setup-python@v5
+        if: github.event_name == 'pull_request'
+        with:
+          python-version: '3.12.14'
+      - name: Run the primary solver and test suite on pull requests
+        if: github.event_name == 'pull_request'
+        run: |
+          set -o pipefail
+          python -m pip install -r environment/requirements.txt
+          bash scripts/verify.sh 2>&1 | tee -a build/check.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: verify-${{ github.sha }}
           path: |
             build/check.log
+            build/archive.json
             build/verification.json
             build/commit
             build/environment.txt
             build/results/
             build/summary.svg
-            build/sweep.tsv
