@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "Please cite this repository and the commit used for verification."
+title: "STMN2 and MATCAP in PRMT5 inhibitor resistance"
+authors:
+  - name: "Helix Research contributors"
+repository-code: "https://github.com/LouisMlt/helix-research"
+type: software
