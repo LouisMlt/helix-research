@@ -1,3 +1,5 @@
+> **Historical record.** The text below records the CX-003 review checkpoint at [76b160f](https://github.com/LouisMlt/helix-research/tree/76b160f42749b4ec25c511a271e92acffd82c6bf). The analysis has since been integrated into the public research branch. For the current verification commands use the [reproduction guide](../../docs/reproduction.md).
+
 # CX-003 research checkpoint
 
 **State** — Scientific analysis complete for independent review. The calculation is reproducible offline. The parent STMN2–MATCAP causal claim remains open. Work is isolated on `cx003/compensation-discrimination` in [Helix](https://github.com/LouisMlt/helix-research), based on `e76c94c790623c46cb79bc1fc3994c602c1c2caa`. Do not merge before scientific review. Preserve `research` and the frozen manuscript. Public material excludes the briefing files and raw data.

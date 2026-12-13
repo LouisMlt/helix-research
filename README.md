@@ -1,58 +1,55 @@
-# STMN2 and MATCAP in PRMT5 inhibitor resistance
+# Helix · Mechanisms of PRMT5 inhibitor resistance
 
-**Does STMN2 help resistant lung cancer cells tolerate altered spindle detyrosination?** Three resistant mouse cell derivatives expressed much more Stmn2 and modestly more Matcap1 than parental cells. These measurements were made off drug. Whether MATCAP mediates resistance during treatment remains open.
+**Can resistant cells restore the same microtubule composition by different routes?** In a four-pool model, two mechanisms produce identical tubulin concentrations. A small change in detyrosination reveals the difference. One mechanism increases the amount of soluble tyrosinated tubulin at the new steady state. The other decreases it.
+
+[Research paper (PDF)](reports/cx003/analysis.pdf) · [LaTeX source](reports/cx003/analysis.tex) · [Read online](reports/cx003/scientific-report.md) · [Numerical results](results/cx003/) · [Reproduce the study](docs/reproduction.md)
+
+## A prediction from the model
+
+Microtubules continually exchange tubulin subunits with a soluble pool. An enzyme can remove the terminal tyrosine from a subunit in a microtubule. A second enzyme, TTL, can restore it after the subunit returns to solution. A snapshot of these four pools can conceal how quickly the subunits move between them.
+
+[![Five panels show the four tubulin pools, compensation limits, the region of opposite responses, a transient reversal and the activity ratios consistent with three measurement designs.](results/cx003/compensation.png)](results/cx003/compensation.pdf)
+
+**Figure 1 · Calculated responses in the published proliferative-cell model.** [Vector PDF](results/cx003/compensation.pdf) · [Editable SVG](results/cx003/compensation.svg) · [Data behind the figure](results/cx003/) · [Full caption](reports/cx003/scientific-report.md)
+
+- **A–B · How can composition recover?** On the *joint* route, assembly and both forms of disassembly accelerate together. On the *split* route, tyrosinated subunits leave the polymer more slowly and detyrosinated subunits leave faster. Both routes can restore polymer mass and composition. Adjusting TTL alone reaches a limit at a much smaller increase in detyrosination.
+- **C–D · Which measurement distinguishes them?** Start with twice the reference effective detyrosination rate per substrate and lower it by 20% while holding all other rates fixed. From the same $3.524\,\mu\mathrm M$ soluble tyrosinated pool, the predicted late changes are **$+36.82\,\mathrm{nM}$ for joint acceleration** and **$-35.10\,\mathrm{nM}$ for split exits**. Both initially rise. An early observation can therefore give the wrong answer.
+- **E · What if the soluble pools are unavailable?** Two stationary measurements can bound the change in effective activity. The answer depends on whether assembly stayed fixed or accelerated with disassembly. Open circles are mathematical limits. There are no experimental error bars.
+
+The starting multiplier $k$ represents total effective detyrosination. Several enzymes and changes in substrate accessibility can contribute. The numerical interval and time scale come from the [Grignard et al. model](https://doi.org/10.1371/journal.pcbi.1010236) and remain uncalibrated in resistant lung cancer cells.
+
+### What the mathematics adds
+
+|Question|Deduction and assumptions|Inspect|
+|---|---|---|
+|Can every stationary pool and the modification flux agree?|Yes. At $k=2$ the two routes still differ almost threefold in gross polymer exchange.|[Matched states](results/cx003/matched.tsv) · [Derivation](reports/cx003/scientific-report.md)|
+|Is the sign contrast specific to a 20% decrease?|For the reference shapes it holds for every strictly partial decrease starting in $[k_{\rm sep},k_J)$, approximately $[1.628,3.466)$. Below this interval the size of the change can matter.|[Sign proof](reports/cx003/sign-rule.md) · [Boundary](results/cx003/sign_boundary.tsv)|
+|Can a single late response estimate exchange?|Given the initial pools, kinetic shapes and fractional change, it identifies the ratio of exchange to modification flux $J/q$. An absolute time scale still requires another measurement.|[Proof and sensitivity](reports/cx003/plateau.md) · [Numerical checks](results/cx003/step_checks.tsv)|
+|How tightly can activity be bounded?|For matched polymer pools and total tubulin, common exits, fixed TTL and an exchange fold $g>1$, the effective activity fold satisfies $1<K<g$.|[Paired bounds](reports/cx003/paired-activity.md) · [Examples](results/cx003/paired_bounds.tsv)|
+
+## What was measured in resistant cells?
+
+In [GSE157715](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE157715), three mouse lung cancer derivatives selected for resistance to EPZ015666 had much higher *Stmn2* RNA and modestly higher *Matcap1* RNA than the parental vehicle group. **The resistant derivatives were profiled off drug.** Only the parental drug group received EPZ015666 during profiling.
 
 |Mean RNA counts per million|Vehicle|Drug|R3|R6|R7|
 |---|---:|---:|---:|---:|---:|
 |Stmn2|2.48|7.51|194.34|129.93|122.98|
 |Matcap1|14.64|16.28|21.50|17.13|18.69|
 
-Each mean summarizes three libraries. Biological independence is unresolved, so comparisons are descriptive. Drug denotes parental cells exposed to EPZ015666. R3, R6 and R7 received vehicle.
+Each mean summarizes three libraries. Their biological independence is unresolved. The transcripts establish an expression pattern. They cannot establish protein activity, spindle location or an effect on tubulin exchange.
 
-![Observed RNA contrasts and simulated detyrosination at three turnover rates](results/figures/summary.svg)
+[RNA and kinetic report](reports/scientific-report.md) · [Observed RNA panel](results/expression.tsv) · [Earlier figure](results/figures/summary.svg) · [Model baseline](results/model_baseline.tsv) · [Sensitivity analysis](results/sensitivity.tsv) · [Protein evidence screen](results/supplements.tsv) · [Data provenance](data/README.md)
 
-The model gives a reason to measure turnover. Doubling detyrosination raised the simulated detyrosinated polymer fraction from 24% to 41%. Halving disassembly alone raised it to 44%. Similar observations can therefore arise through different mechanisms.
+## What would establish the biological hypothesis?
 
-[Scientific report](reports/scientific-report.md) · [RNA panel](results/expression.tsv) · [Baseline](results/model_baseline.tsv) · [Sensitivity](results/sensitivity.tsv) · [Protein screen](results/supplements.tsv) · [Sources](data/README.md)
+**STMN2 and MATCAP.** One hypothesis is that STMN2 helps resistant cells tolerate altered spindle detyrosination during PRMT5 inhibition. Testing it requires attributing the catalytic change to MATCAP and separating its other functions. Under sustained treatment, selectively normalizing that activity would need to reduce mitotic errors **and** improve viable outgrowth preferentially in STMN2-deficient cells. A kinetic response alone cannot establish rescue. The [measurement audit](reports/cx003/measurement-audit.md) explains why existing imaging and neuronal measurements leave this question open.
 
-## Can equal tubulin pools hide unequal exchange?
+**Therapeutic response.** Whether selection for resistance creates sensitivity to a second drug is a separate empirical question. It requires drug-response measurements in matched selected and control populations. Neither a transcript shift nor the kinetic sign test establishes a therapeutic vulnerability, durable response or patient benefit.
 
-**CX-003 model prediction.** The CX-002 RNA measurements above establish off-drug expression. The new calculation asks how to distinguish two mechanisms that restore the same polymer mass and composition. With the published model constants and a doubled initial detyrosination multiplier, a sustained 20% reduction raises soluble tyrosinated tubulin by 36.8 nM under joint acceleration and lowers it by 35.1 nM under selective exit changes. These are calculated late responses. No matched resistant-cell test establishes either mechanism or an STMN2-dependent rescue.
+## Reproducibility and citation
 
-[Report (PDF)](reports/cx003/analysis.pdf) · [Quantitative report and supplements](reports/cx003/scientific-report.md) · [Figure](results/cx003/compensation.pdf) · [Sign proof](reports/cx003/sign-rule.md) · [Measurement limits](reports/cx003/measurement-audit.md)
+[![Verify archived evidence and CX-003 calculations](https://github.com/LouisMlt/helix-research/actions/workflows/verify.yml/badge.svg?branch=research)](https://github.com/LouisMlt/helix-research/actions/workflows/verify.yml)
 
-Reproduce the extension offline with `bash scripts/cx003.sh` in the scientific environment below.
+[Verification guide](docs/reproduction.md) · [CX-003 methods and tolerances](reports/cx003/reproduction.md) · [Source files and access limits](reports/cx003/sources.tsv) · [Citation](CITATION.cff)
 
-## Verify a commit
-
-[![Archive checks](https://github.com/LouisMlt/helix-research/actions/workflows/verify.yml/badge.svg?branch=research)](https://github.com/LouisMlt/helix-research/actions/workflows/verify.yml) · [Run a reproduction](https://github.com/LouisMlt/helix-research/actions/workflows/reproduce.yml)
-
-From a Git checkout on Linux, choose one command. The first two need only Python 3.12, Git, Bash, curl and GNU coreutils.
-
-|Command|What it verifies|Inputs|
-|---|---|---|
-|`bash scripts/verify.sh --archive`|Checksums, reported RNA effects and headline tables, both baseline times and 27 sensitivity scenarios|Committed files only|
-|`bash scripts/verify.sh --counts`|Archive checks plus recalculation of all 100 RNA summaries, including median-ratio sensitivity|GEO counts (662,408 bytes), committed gene map and library labels in the matrix|
-|`bash scripts/verify.sh`|Unit tests, primary solver baseline and 27 scenarios, expression consistency, figure rendering|Scientific environment below|
-|`bash scripts/verify.sh --full`|Full RNA analysis including metadata and gene mapping, deposited model parameters, 729 scenarios, supplement screen and five reference tables|Scientific environment and [six inputs](data/manifest.tsv) (~17 MB)|
-
-The first two modes use a separate fixed-step RK4 integrator (0.01 min) with the same flux equations as the primary SciPy LSODA solver. Agreement checks numerical consistency. The counts mode uses the published ID map and does not independently verify assignment of treatments or gene symbols.
-
-For the scientific environment use Python 3.12.14 and install dependencies once.
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r environment/requirements.txt
-bash scripts/verify.sh --full
-```
-
-[Verification](.github/workflows/verify.yml) audits each push to research, manual run and pull request. Pull requests also run the scientific tests. [Reproduction](.github/workflows/reproduce.yml) offers **counts** and **full** on manual dispatch. Published releases run **full**. Check the scope in each run before citing it.
-
-[Reference verification](reports/verification.json) records the five tables checked locally. Numeric tolerances are 1e-7 relative and 1e-9 absolute. Source rows and labels must match. A failed download or changed input blocks that reproduction. See [data provenance](data/README.md) for recovery.
-
-Each run writes evidence to build/ and CI uploads selected files tagged by commit. Raw inputs stay outside Git and CI artifacts. Review any change in the reference results alongside the code that produced it. A passing run establishes computational agreement only.
-
-## Reuse
-
-Original software is licensed under [Apache 2.0](LICENSE). Original writing, aggregate results and figures are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Third-party materials retain their own terms. Cite the [repository](CITATION.cff) and exact commit used.
+Cite the exact commit used. Original software is licensed under [Apache 2.0](LICENSE). Original writing, aggregate results and figures are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Third-party materials retain their own terms.
