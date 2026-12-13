@@ -1,0 +1,13 @@
+key	date	method	http	curl	body	headers	request	sha256	url
+fu0	2026-12-13	GET	0	7	0	0	0	NA	https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13510389/fullTextXML
+fu	2026-12-13	GET	200	0	133261	464	125	dc1fdaab8d4e1493a289684d3f5e9c87ca25e52e4592a78e37425ea52a0c89e4	https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13510389/fullTextXML
+deposit	2026-12-13	-65536	206	0	65536	557	159	b91108cba0f089d2460268409d01c3dd0d171083061b9bf1bc63a1532b1ff3ea	https://pmc-oa-opendata.s3.amazonaws.com/PMC13510389.1/biomolecules-16-01198-s001.zip
+pmcarticle	2026-12-13	GET	200	0	241617	874	103	fa0d8d16766aa9c9644daa71280095fc26ea1267aab16025dbbbf8992d2b21f7	https://pmc.ncbi.nlm.nih.gov/articles/PMC13510389/
+table	2026-12-13	23716956-27170183	206	0	3453228	559	170	cc2925634fd5efd8d5466bc880b98c77ad9bb90707d6fe744aebeea6eb6bde05	https://pmc-oa-opendata.s3.amazonaws.com/PMC13510389.1/biomolecules-16-01198-s001.zip
+pal	2026-12-13	GET	200	0	5638	898	134	9e0a26edb5fb44d71e9206ae1a26ec322c2fdcb689d55104f6bc23c2a9c0eb9f	https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/palbociclib/synonyms/JSON
+mouse	2026-12-13	GET	200	0	244770	873	102	b7429dcb596390f3a0839871f95ad96ed77ca5bbd4d580bef419ee0116b4723f	https://pmc.ncbi.nlm.nih.gov/articles/PMC8403834/
+mstat	2026-12-13	GET	404	0	309	331	132	f4fba61b74d631d0c21cd7131e4c71c646005d554d5bcd1dc0245e768e06bb67	https://pmc-oa-opendata.s3.amazonaws.com/PMC8403834.1/pnas.2024055118.sd02.xlsx
+mappendix	2026-12-13	GET	404	0	308	331	131	b2a2bf344411865535c7d4dbc4e3ae52c447fa24e1ddd140b134cde68966d991	https://pmc-oa-opendata.s3.amazonaws.com/PMC8403834.1/pnas.2024055118.sapp.pdf
+mstatpmc	2026-12-13	GET	200	0	1816	713	137	2bd07b29401bd1cdf7f1650ad0142e0c2f53ed99c12c96cfcfc519b9bd37caf8	https://pmc.ncbi.nlm.nih.gov/articles/instance/8403834/bin/pnas.2024055118.sd02.xlsx
+mstatpnas	2026-12-13	GET	403	0	6040	1969	144	91a8d8db7763c6753a3d251bf3ef111dffc878b8cb660ecee002ed003e6f83f7	https://www.pnas.org/doi/suppl/10.1073/pnas.2024055118/suppl_file/pnas.2024055118.sd02.xlsx
+mlist	2026-12-13	-65536	200	0	296	464	177	374424db1fe43a72d398ddd80eee1b34c43f48205ddd2a99a858a05557b99660	https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8403834/supplementaryFiles?includeInlineImage=false
