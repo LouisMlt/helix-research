@@ -33,3 +33,7 @@ Added the passive soluble-tubulin competitor. It predicts that a fixed draw into
 ## Provisional figures
 
 The source-data figure distinguishes time bins, observed fluorescence, held-out score and binding readouts. The second figure is entirely synthetic or analytical and labels the activity multiplier as an assumption. Both PDFs were rendered for visual inspection. The driver now recreates PDF, SVG and PNG formats. The report, short mathematical note, reproduction instructions and archive validation remain to be recorded.
+
+## Provisional report and attribution
+
+The report records the measured molecular response, scoring and limitations, prior findings, and the directional test based on reversing exposure history. The remaining sections are the STMN2 application, competing mechanisms and reproducibility. Both original figures and all numerical tables are recoverable at a91474f9d476583fbe22178135e6db86bb585762.
