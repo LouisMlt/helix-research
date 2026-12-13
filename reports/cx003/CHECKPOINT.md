@@ -21,3 +21,7 @@ The main new result is now the all-amplitudes sign test in [sign-rule.md](sign-r
 ## Numerical checkpoint
 
 Six focused tests pass. Reproduce now with `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m src.cx003` and `python -m unittest discover -s tests -p test_compensation.py -v`. Eight TSV files are tracked in results/cx003. Eleven equilibrium checks from an independent starting mixture and twelve post-change comparisons pass. The 20% example at initial k = 2 gives +0.036822 and −0.035096 µM at the new steady states. In the split model the first detected return through zero occurs at 13.94 model seconds. Below the guaranteed interval, at k = 1.2, the joint response changes sign with the reduction size. These are model outputs only. Next finish the empirical source inventory, one integrated figure and report, and verify a clean reproduction.
+
+## Applicability checkpoint
+
+The eligibility check is complete. See [measurement-audit.md](measurement-audit.md) and [sources.tsv](sources.tsv) for URLs, sizes, digests, measured units, predeclared comparison and stopping reasons. The Beccari workbook was found and its labels checked. No table met the direct kinetic eligibility rule. No further searches or downloads required.
