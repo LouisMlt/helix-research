@@ -19,3 +19,7 @@ Run python3 -m src.cx005 --fetch in a fresh scientific environment with openpyxl
 ## Provisional identification proof
 
 The finite witness in src/cx005_witness.py is synthetic and separate from the five measured-data summaries. Both models agree at native MATCAP output in both STMN2 conditions and even under intact-cell normalization. They disagree on normalization in deficient cells. All four targeted tests passed. The October 2026 Fowler revision exists in bioRxiv metadata, but publisher access to the revision failed. Neither targeted GEO nor BioProject searches identified a corresponding public knockout series. The TNG908 methods and supplement give no usable two-gene effect table. The current ledger records 41,365,947 new body bytes including capped responses, apart from cached Mueller records. No further source acquisition is needed for the identification proof.
+
+## Provisional quantitative figure and offline replay
+
+The original three-panel figure separates public DU145 counts, in vitro CENP-E recruitment and U2OS misalignment. It contains no synthetic outcomes. Run `bash scripts/cx005.sh --fetch` with the dependencies in environment/requirements-cx005.txt or supply the nine cached input files with `--input DIRECTORY`. All four tests passed and all six tables and three renderings reproduced byte for byte in a second offline run (4.05 CPU seconds, peak child RSS 125,916 KiB). The scientific report, source limitations, provenance guide and final archive check remain to be recorded.

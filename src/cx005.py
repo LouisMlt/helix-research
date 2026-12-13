@@ -13,7 +13,6 @@ import zlib
 from pathlib import Path
 
 import numpy as np
-from openpyxl import load_workbook
 
 OUT = Path("results/cx005")
 DEFAULT = Path("build/raw/cx005")
@@ -55,6 +54,7 @@ def write(name, rows):
 
 
 def coverage(folder):
+    from openpyxl import load_workbook
     archive = io.BytesIO((folder/'prbook').read_bytes()+(folder/'prtail').read_bytes())
     with zipfile.ZipFile(archive) as z:
         data = z.read('Supplementary Tables.xlsx')
@@ -143,6 +143,7 @@ def du145(folder):
 
 
 def member(folder, key, index):
+    from openpyxl import load_workbook
     with zipfile.ZipFile(folder/'ctail') as z:
         record = z.infolist()[index]
     raw = (folder/key).read_bytes()
