@@ -49,11 +49,11 @@ def cartoon(fig):
         arrow((x-6,83), (x-6,37))
         arrow((x+6,37), (x+6,83))
         ax.text(x-12, 60, "a", ha='right', va='center', fontstyle='italic', size=9)
-        ax.text(x+12, 60, "uY" if x<100 else "uD", va='center', size=8.2, color=GRAY)
+        ax.text(x+12, 60, r"$u_Y$" if x<100 else r"$u_D$", va='center', size=8.2, color=GRAY)
     arrow((160,94),(60,94),GREEN)
     arrow((70,26),(150,26),VIOLET)
-    ax.text(110,100,"TTL  ·  v",ha='center',weight='bold',color=GREEN)
-    ax.text(110,33,"TCP  ·  k",ha='center',weight='bold',color=VIOLET)
+    ax.text(110,100,"TTL  ·  $v$",ha='center',weight='bold',color=GREEN)
+    ax.text(110,33,"TCP  ·  $k$",ha='center',weight='bold',color=VIOLET)
     ax.text(110,60,"Assembly ↓\nExit ↑",va='center',ha='center',size=7.6)
     fig.text(.245,.584,"STMN2 effects on assembly and exit are hypothetical.\nEffective TCP can include MATCAP and VASH.",
              ha='center', va='top', size=7.35, color=GRAY, linespacing=1.36)
@@ -70,7 +70,7 @@ def costs(fig, lim):
             at2=group.loc[group.k == 2, key].iloc[0]
             ax.scatter(2, at2, color=color, s=15, zorder=5, edgecolors="white", linewidths=.5)
     ax.set(yscale='log',xlim=(.95,3.66), ylim=(.73,38000),
-           xlabel='Effective TCP multiplier k', ylabel="Required multiplier (log scale)")
+           xlabel='Effective TCP multiplier $k$', ylabel="Required multiplier (log scale)")
     ax.set_xticks([1,1.5,2,2.5,3,3.5],["1","1.5","2","2.5","3","3.5"])
     ax.set_yticks([1,10,100,1000,10000],['1','10','100','1,000','10,000'])
     ax.minorticks_off()
@@ -79,11 +79,11 @@ def costs(fig, lim):
         ax.text(x+offset,6600,f'{x:.3f}',color=color,ha=ha,va='center',size=7.3)
         ax.plot(x,26000,marker='^',ms=4,color=color,clip_on=False)
     ax.scatter(1,1,s=14,color=INK,zorder=6)
-    ax.text(1.38,360,"TTL only   v",color=GREEN,fontsize=7.6,weight='bold')
-    ax.text(2.04,49,"Joint   a = u",color=BLUE,fontsize=7.6,weight='bold')
-    ax.text(2.16,1.01,"Exit only   u",color=VIOLET,fontsize=7.6,weight='bold')
+    ax.text(1.38,360,"TTL only   $v$",color=GREEN,fontsize=7.6,weight='bold')
+    ax.text(2.04,49,"Joint   $a=u$",color=BLUE,fontsize=7.6,weight='bold')
+    ax.text(2.16,1.01,"Exit only   $u$",color=VIOLET,fontsize=7.6,weight='bold')
     ax.axvline(2,color=GRAY,lw=.6,ls=':',alpha=.7)
-    ax.annotate("k = 2",(2,1500),xytext=(4,0),textcoords="offset points",size=7,color=GRAY)
+    ax.annotate("$k=2$",(2,1500),xytext=(4,0),textcoords="offset points",size=7,color=GRAY)
     ax.annotate('',xy=(1.26,198),xytext=(1.55,263),
                 arrowprops=dict(arrowstyle='-',lw=.7,color=GREEN))
     ax.annotate('',xy=(3.13,18),xytext=(2.84,44),
@@ -94,8 +94,8 @@ def regions(fig, lim):
     boundary = table("sign_boundary")
     ax = axes(fig,[.105,.171,.36,.25])
     ax.grid(False)
-    ax.set(xlim=(1,lim.k_joint),ylim=(0,100),xlabel="Starting effective TCP multiplier k",
-           ylabel="Sustained reduction in k (%)")
+    ax.set(xlim=(1,lim.k_joint),ylim=(0,100),xlabel="Starting effective TCP multiplier $k$",
+           ylabel="Sustained reduction in $k$ (%)")
     ax.set_xticks([1,1.628,2,2.5,3,lim.k_joint],['1','1.628','2','2.5','3','3.466'])
     ax.set_facecolor('#E3F2F6')
     ax.fill_betweenx(100*boundary.reduction,1,boundary.k,color='#F9E7DC')
@@ -130,6 +130,44 @@ def timing(fig, lim):
                 arrowprops=dict(arrowstyle='-',lw=.7,color=GRAY),va='center')
 
 
+def paired_panel(fig):
+    # Keep the first four panels at their original print scale.
+    scale = 7.2 / 8.72
+    fig.set_size_inches(7.55, 8.72)
+    for ax in fig.axes:
+        x, y, w, h = ax.get_position(original=True).bounds
+        ax.set_position([x, 1-scale*(1-y), w, h*scale])
+    for text in fig.texts:
+        x, y = text.get_position()
+        text.set_position((x, 1-scale*(1-y)))
+
+    panel(fig, .037, .172, 'E', 'Allowed activity ratios under different measurement constraints')
+    ax = axes(fig, [.457,.081,.485,.077])
+    ax.grid(False)
+    ax.set(xlim=(.95,3.05),ylim=(-.5,2.5),yticks=[],xticks=[1,1.5,2,2.5,3])
+    ax.set_xticklabels(['1', '1.5', '2', '2.5', '3'])
+    ax.spines['left'].set_visible(False)
+    ax.axvline(2,color=GRAY,lw=.7,ls=':',alpha=.75)
+    data = table('paired_bounds')
+    labels = ['Fixed assembly, restored mass', 'Fixed assembly, lower mass', 'Joint, measured exchange']
+    for i, row in data.iterrows():
+        y = 2-i
+        lower, upper = row.lower_K, row.upper_K
+        color = [GRAY,VIOLET,BLUE][i]
+        interval = ('$K = 1$' if i == 0 else
+                    f'$\\,({lower:.3f}, {upper:.3f})$' if i == 1 else f'$(1, {upper:.3f})$')
+        ax.text(-.865,y,labels[i],transform=ax.get_yaxis_transform(),va='center',size=7.25)
+        ax.text(-.045,y,interval,transform=ax.get_yaxis_transform(),ha='right',va='center',
+                size=7.3,color=color)
+        if lower != upper:
+            ax.plot([lower,upper],[y,y],color=color,lw=1.6,marker='o',ms=4.2,mfc='white',mew=.95)
+        # Raise the example marker to resolve K = 2 from the lower limit 1.993.
+        marker_y = y + .38 if lower != upper else y
+        ax.scatter(row.reconstructed_K,marker_y,marker='D',s=9,color=INK,zorder=4)
+    fig.text(.037,.013,r'All rows restore $f$ with fixed TTL.   ○  Excluded limit     ◆  CDTP example',size=7.2,color=GRAY)
+    fig.text(.705,.031,r'Effective activity ratio $K = k_1/k_0$',size=8,ha='center')
+
+
 def main():
     mpl.rcParams.update({"font.family":"DejaVu Sans", "font.size":8., "axes.labelsize":8.,
                          "axes.spines.right":False,"axes.spines.top":False,"axes.linewidth":.65,
@@ -144,7 +182,7 @@ def main():
     panel(fig,.037,.877,'A','Four pools and their fluxes')
     panel(fig,.515,.877,'B','Restoring polymer composition')
     panel(fig,.037,.45,'C','Sign of the late soluble Tyr change')
-    panel(fig,.515,.45,'D','A step from k = 2 to 1.6')
+    panel(fig,.515,.45,'D','A step from $k=2$ to $1.6$')
     lim=table('limits').iloc[0]
     cartoon(fig)
     costs(fig,lim)
@@ -152,7 +190,7 @@ def main():
     timing(fig,lim)
     j=table('matched').query("route=='joint' and k==2").iloc[0]
     s=table('matched').query("route=='split' and k==2").iloc[0]
-    fig.text(.037,.513,f"Starting at k = 2     |     Both routes have {j.m:.1%} polymer, {j.f:.1%} Detyr in polymer and {j.b:.1%} bulk Detyr.",
+    fig.text(.037,.513,f"Starting at $k=2$     |     Both routes have {j.m:.1%} polymer, {j.f:.1%} Detyr in polymer and {j.b:.1%} bulk Detyr.",
              weight="bold",size=8.05)
     fig.text(.037,.487,f"Gross exchange relative to reference      Joint  {j.J_uM_min/s.J_uM_min:.3f}×       /       Split  1.000×",
              color=GRAY,size=8.05)
@@ -160,6 +198,7 @@ def main():
              color=INK,size=7.6)
     fig.text(.037,.043,"C–D     Each compensated state starts at fixed polymer mass and composition. Only effective TCP then changes.",
              color=GRAY,size=7.5)
+    paired_panel(fig)
     for ext,meta in [('svg',dict(Date=None)),('pdf',dict(CreationDate=None)),('png',{})]:
         fig.savefig(OUT/('compensation.'+ext),dpi=300,metadata=meta)
     # Matplotlib splits SVG paths with trailing spaces. Keep diffs stable.

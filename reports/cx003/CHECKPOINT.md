@@ -33,3 +33,7 @@ The integrated vector figure and a 300 dpi preview are committed. Run `bash scri
 ## Paired activity checkpoint
 
 Integrated the R007 handoff into [paired-activity.md](paired-activity.md). The common-exit interval and singleton were reproduced with a shared nuisance scale. The new sharp joint interval uses a single basal scale linked by the exchange fold. Eight tests pass. No private source text or draft was added. Next integrate the bounds into the figure, add the LaTeX manuscript source for this analysis, build and inspect the typeset PDF, finish reproducibility notes and verify the remote tip. Do not edit the earlier hypothesis manuscript.
+
+## Figure and R007
+
+Panel E now compares the fixed-assembly singleton, R007 interval and joint scaling interval. Its data come from the paired bounds table. Continue with the typeset report, numerical provenance and a clean reproduction.
