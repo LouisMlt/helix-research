@@ -41,3 +41,7 @@ Panel E now compares the fixed-assembly singleton, R007 interval and joint scali
 ## Typeset report
 
 The standalone eight-page [report](analysis.pdf) and [LaTeX source](analysis.tex) are ready. The original paper is unchanged. Use `bash scripts/cx003.sh --tex` to include the PDF build. Complete the numerical provenance notes, content hashes and a clean source reproduction before handing off for scientific review.
+
+## Relative exchange result
+
+An additional analytical result in [plateau.md](plateau.md) resolves the ranking even for same-sign steps and recovers $J/q$ given a calibrated fractional TCP change, starting pools and kinetic shapes. All 12 existing step contrasts passed inverse recovery, nine focused tests passed including derivative checks. Incorporate the result into both report formats and complete the clean reproduction and checksums.

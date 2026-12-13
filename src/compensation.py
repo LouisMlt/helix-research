@@ -180,7 +180,7 @@ def onset(s, seconds, fractional_step=-.2):
 
 
 def counterexample(k):
-    """Positive alternative MM constants in report section 4. Fixed f = 1/2."""
+    """Positive alternative MM constants in report section 3. Fixed f = 1/2."""
     def error(x):
         q = .4*k*x
         if q >= 1:

@@ -8,6 +8,7 @@ from scipy.integrate import solve_ivp
 from scipy.optimize import brentq
 
 from .paired_bounds import paired_examples
+from .plateau import infer_exchange, plateau
 from .compensation import (BASE, C, D0, D_STAR, GY, K_SEPARATE, LIMIT, P_RATE, T,
                            THETA, X_ZERO, compensate, counterexample, equilibrium,
                            gamma, onset, verify_ode)
@@ -62,7 +63,18 @@ def step_check(s, fraction):
     mass = max(abs(sol.y.sum(axis=0)-T))
     if max(err, mass) > 1e-8:
         raise ArithmeticError((err, mass))
+    half = C["mc2"], C["mc1"], C["Km2"]
+    recovered = infer_exchange(s.pools, half, 1-fraction, sol.y[0, -1])
+    target = s.J / s.observables()["q_uM_min"]
+    eta = sum(s.pools[:2])/recovered
+    _, slope = plateau(s.pools, half, 1-fraction, eta, with_slope=True)
+    if abs(recovered/target - 1.) > 1e-8 or not slope < 0:
+        raise ArithmeticError((recovered, target))
     return dict(route=s.route, k=s.k, reduction=fraction, error_uM=err, mass_error_uM=mass,
+                J_over_q=target, inferred_J_over_q=recovered,
+                relative_error=abs(recovered/target - 1.), d_log_ratio_per_uM=-1/(eta*slope),
+                lower_y_uM=plateau(s.pools, half, 1-fraction, s.pools[0]),
+                upper_y_uM=plateau(s.pools, half, 1-fraction, 0.),
                 analytical_dy_uM=end[0]-s.pools[0], numerical_dy_uM=sol.y[0, -1]-s.pools[0])
 
 
@@ -121,7 +133,7 @@ def main():
                           k_joint=LIMIT['joint'], k_split=LIMIT['split'], k_enzyme=LIMIT['enzyme'],
                           k_separate=K_SEPARATE, b_separate=(X_ZERO-BASE.X)/T,
                           b_joint_limit=(D_STAR+BASE.Z)/T,
-                          M0_uM_min=(P_RATE+vprime)*(C['Km2']+D0)-2*GY,
+                          N0_uM_min=(P_RATE+vprime)*(C['Km2']+D0)-2*GY,
                           Gamma0=gamma(BASE), Gamma_joint_zero=gamma(joint, equilibrium(joint, 0)),
                           Gamma_split_tangent=gamma(split), **crossing())])
     states = [BASE] + [compensate(name, k) for k in (1.2, 2.) for name in LIMIT if k < LIMIT[name]]

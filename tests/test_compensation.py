@@ -109,6 +109,37 @@ class Compensation(unittest.TestCase):
             if row['reduction'] > 0.:
                 self.assertLess(equilibrium(split, row['k_final'])[0], split.pools[0])
 
+    def test_exchange_order_and_recovery(self):
+        from src.plateau import infer_exchange, plateau
+        half = C['mc2'], C['mc1'], C['Km2']
+        for k, rho in [(1.2, .1), (2., .8)]:
+            j, s = (compensate(name, k) for name in ('joint', 'split'))
+            yj, ys = (equilibrium(st, k*rho)[0] for st in (j, s))
+            self.assertLess(ys, yj)
+            self.assertEqual(yj > j.pools[0], k == 2.)
+            for st, after in ((j, yj), (s, ys)):
+                got = infer_exchange(st.pools, half, rho, after)
+                eta = sum(st.pools[:2])/got
+                _, slope = plateau(st.pools, half, rho, eta, with_slope=True)
+                def value(t):
+                    return plateau(st.pools, half, rho, t)
+                diff = (value(eta+1e-5) - value(eta-1e-5))/2e-5
+                self.assertLess(slope, 0)
+                self.assertAlmostEqual(slope, diff, places=8)
+                self.assertAlmostEqual(got, st.J/st.observables()['q_uM_min'], places=10)
+        # Different shapes and concentrations, independent of the CDTP calibration.
+        pools, half = (.9, 1.6, 1., 1.), (1., 1., 2.4)
+        low, middle, high = (plateau(pools, half, .75, t) for t in (.9, .4, 0.))
+        self.assertLess(low, middle)
+        self.assertLess(middle, high)
+        self.assertAlmostEqual(infer_exchange(pools, half, .75, middle), 2.5/.4, places=10)
+        for endpoint in (low, high):
+            with self.assertRaises(ValueError):
+                infer_exchange(pools, half, .75, endpoint)
+        for rho in [0., 1., 1.5]:
+            with self.assertRaises(ValueError):
+                plateau(pools, half, rho, .4)
+
     def test_paired_interval(self):
         from src.paired_bounds import paired_examples, paired_K, saturation
         same, exit_pair, joint = list(paired_examples())
