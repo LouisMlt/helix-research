@@ -47,3 +47,25 @@ class Evidence(unittest.TestCase):
             self.assertEqual(sum(v<0 for v in vals),int(summary[label]['negative']))
         self.assertEqual(int(summary['non_targeting']['n']),1000)
         self.assertEqual(sum(int(r['either_target']) for r in read('coverage')),0)
+
+    def test_matcap_experimental_units(self):
+        with (OUT / 'matcap.tsv').open() as f:
+            rows = list(csv.DictReader(f, delimiter='\t'))
+        by_panel = {p: [r for r in rows if r['panel'] == p] for p in ('2i', '6b', '6f')}
+        self.assertEqual(len(rows), 10)
+        for p, unit, sizes in [('2i', 'microtubule', [15]*4),
+                               ('6b', 'experiment_percent', [3]*3),
+                               ('6f', 'cell', [15, 18, 16])]:
+            self.assertEqual({r['unit'] for r in by_panel[p]}, {unit})
+            self.assertEqual([int(r['n']) for r in by_panel[p]], sizes)
+        # Compare with the report. The U2OS denominator is experiments per group.
+        self.assertEqual([r['group'] for r in by_panel['6b']],
+                         ['GFP-MATCAPWT', 'GFP-MATCAPΔIDR', 'GFP-MATCAP8A'])
+        np.testing.assert_allclose([float(r['mean']) for r in by_panel['6b']],
+                                   [23.9, 48, 37.9])
+        np.testing.assert_allclose([float(r['sd']) for r in by_panel['6b']],
+                                   [3.483, 3.996, 3.119], atol=0.0005)
+        self.assertEqual([r['group'] for r in by_panel['2i']],
+                         ['CENP-E', 'MATCAPWT', 'MATCAPΔIDR', 'MATCAPE281Q'])
+        np.testing.assert_allclose([float(r['mean']) for r in by_panel['2i']],
+                                   [0.408, 0.969, 0.471, 2.555], atol=0.0005)

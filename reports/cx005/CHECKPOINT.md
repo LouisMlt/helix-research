@@ -31,3 +31,7 @@ The report records the intervention definitions, source classifications, target 
 ## Provisional causal analysis and source synthesis
 
 The report now includes both structural models, the transport diagram, the nonidentification proof, measured results, limits and falsification criteria. The knockout derivative evidence is specific to the tested resistant background. A full joint intervention remains absent. Finish the reproducibility guide and hash manifest, then replay an isolated archive with verified inputs.
+
+## Provisional integrity check
+
+The reproduction guide, input map and SHA-256 manifest are complete. A fifth test checks that the units, sample sizes and descriptive results match the MATCAP source panel summaries. Replay the committed archive with the nine verified cache entries to complete the handoff.
