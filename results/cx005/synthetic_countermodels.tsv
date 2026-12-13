@@ -1,0 +1,9 @@
+status	model	STMN2_intact	MATCAP	Y	error_risk	separate_taxane_score
+synthetic_proof_only	A	0	native	4	0.3	0
+synthetic_proof_only	A	0	normalized	8	0.1	0
+synthetic_proof_only	A	1	native	8	0.1	1
+synthetic_proof_only	A	1	normalized	8	0.1	1
+synthetic_proof_only	B	0	native	4	0.3	0
+synthetic_proof_only	B	0	normalized	4	0.3	0
+synthetic_proof_only	B	1	native	8	0.1	1
+synthetic_proof_only	B	1	normalized	8	0.1	1
