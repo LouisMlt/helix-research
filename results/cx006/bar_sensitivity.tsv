@@ -1,0 +1,5 @@
+status	profile_uM	functional	lower	upper
+sensitivity	0	segments	1.77	1.97
+sensitivity	0	cubic	0.4696888889	0.5141666667
+sensitivity	2	segments	2.31	2.55
+sensitivity	2	cubic	0.3027111111	0.3486111111

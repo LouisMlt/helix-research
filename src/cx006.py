@@ -103,7 +103,7 @@ def lattice(ep):
     table("lattice_checks", checks)
 
 
-def main():
+def run():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fetch", action="store_true")
     parser.add_argument("--input", type=Path, default=DEFAULT)
@@ -112,7 +112,8 @@ def main():
     overlap(tr)
     comparisons(tr)
     lattice(ep)
+    return tr
 
 
 if __name__ == "__main__":
-    main()
+    run()

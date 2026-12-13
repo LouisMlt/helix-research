@@ -1,0 +1,3 @@
+status	profile_uM	mean_segments	binding_ratio	relative_factor_needed	min_cubic	low_limit_floor	slow_limit_threshold
+conditional	0	1.85	3.797607494	0.4871488175	0.4926388889	7.104750699	1.42474012
+conditional	2	2.43	3.797607494	0.6398765549	0.3256611111	4.696626797	1.752334655

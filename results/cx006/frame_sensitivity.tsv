@@ -1,0 +1,4 @@
+status	curve	rmse_5_to_500	rmse_5_to_600
+exploratory	D	0.2122955548	0.2382941312
+exploratory	C	0.2998244445	0.3059020424
+exploratory	ramp	0.262538802	0.2734123265
