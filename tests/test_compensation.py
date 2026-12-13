@@ -4,7 +4,7 @@ import unittest
 import numpy as np
 
 from src.compensation import (BASE, C, D0, F0, GY, K_SEPARATE, LIMIT, P_RATE,
-                              Y0, compensate, counterexample, equilibrium, gamma,
+                              T, X_ZERO, Y0, compensate, counterexample, equilibrium, gamma,
                               onset, verify_ode)
 from src.cx003 import crossing, step_check
 
@@ -56,6 +56,8 @@ class Compensation(unittest.TestCase):
         self.assertTrue(1 < K_SEPARATE < LIMIT['joint'] < LIMIT['split'])
         s = compensate("joint", K_SEPARATE)
         self.assertAlmostEqual(gamma(s, equilibrium(s, 0)), 1., places=12)
+        self.assertAlmostEqual(s.observables()['b'], (X_ZERO-s.X)/T, places=12)
+        self.assertAlmostEqual(equilibrium(s, 0)[0], s.pools[0], places=12)
         for route, sign in (('joint', 1), ('split', -1)):
             for k in (K_SEPARATE, 2., 3.4):
                 s = compensate(route, k)
@@ -106,3 +108,26 @@ class Compensation(unittest.TestCase):
             split = compensate('split', row['k'])
             if row['reduction'] > 0.:
                 self.assertLess(equilibrium(split, row['k_final'])[0], split.pools[0])
+
+    def test_paired_interval(self):
+        from src.paired_bounds import paired_examples, paired_K, saturation
+        same, exit_pair, joint = list(paired_examples())
+        self.assertEqual((same['lower_K'], same['upper_K']), (1., 1.))
+        # R007 central arithmetic is used as a rounded cross-check only.
+        self.assertAlmostEqual(exit_pair['lower_K'], 1.9931149688, places=7)
+        self.assertAlmostEqual(exit_pair['upper_K'], 2.1045235371, places=7)
+        for row in (exit_pair, joint):
+            self.assertAlmostEqual(row['reconstructed_K'], 2., places=11)
+            c, g = row['C0_uM'], row['a_fold']
+            m0, m1 = row["M0_uM"], row["M1_uM"]
+            for m, ci in [(m0, c), (m1, c/g)]:
+                sigma = saturation(m, ci)
+                self.assertAlmostEqual(m, ci*sigma+C['Km2']*sigma/(1-sigma), places=11)
+            pair = [paired_K(m0, m1, row['X0_over_X1'], x, g)
+                    for x in (1e-10, c, 1e10)]
+            self.assertAlmostEqual(min(pair), row['lower_K'], places=7)
+            self.assertAlmostEqual(max(pair), row['upper_K'], places=7)
+            self.assertTrue(row['lower_K'] < pair[1] < row['upper_K'])
+        self.assertAlmostEqual(joint['upper_K'], joint['a_fold'], places=12)
+        # Incorrectly imposing unchanged assembly on restored pools forces K=1.
+        self.assertEqual(paired_K(m0, m1, 1, c), 1.)

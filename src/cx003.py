@@ -7,6 +7,7 @@ import numpy as np
 from scipy.integrate import solve_ivp
 from scipy.optimize import brentq
 
+from .paired_bounds import paired_examples
 from .compensation import (BASE, C, D0, D_STAR, GY, K_SEPARATE, LIMIT, P_RATE, T,
                            THETA, X_ZERO, compensate, counterexample, equilibrium,
                            gamma, onset, verify_ode)
@@ -118,7 +119,9 @@ def main():
     joint, split = (compensate(name, 2.) for name in ('joint', 'split'))
     write("limits", [dict(theta=THETA, d_star_uM=D_STAR, X_zero_uM=X_ZERO,
                           k_joint=LIMIT['joint'], k_split=LIMIT['split'], k_enzyme=LIMIT['enzyme'],
-                          k_separate=K_SEPARATE, M0_uM_min=(P_RATE+vprime)*(C['Km2']+D0)-2*GY,
+                          k_separate=K_SEPARATE, b_separate=(X_ZERO-BASE.X)/T,
+                          b_joint_limit=(D_STAR+BASE.Z)/T,
+                          M0_uM_min=(P_RATE+vprime)*(C['Km2']+D0)-2*GY,
                           Gamma0=gamma(BASE), Gamma_joint_zero=gamma(joint, equilibrium(joint, 0)),
                           Gamma_split_tangent=gamma(split), **crossing())])
     states = [BASE] + [compensate(name, k) for k in (1.2, 2.) for name in LIMIT if k < LIMIT[name]]
@@ -135,6 +138,7 @@ def main():
                           for f in (.2, .9)))
     write("timecourse", transients())
     write("sign_boundary", sign_boundary())
+    write("paired_bounds", paired_examples())
 
 
 if __name__ == "__main__":

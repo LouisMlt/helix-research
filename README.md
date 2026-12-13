@@ -15,6 +15,14 @@ The model gives a reason to measure turnover. Doubling detyrosination raised the
 
 [Scientific report](reports/scientific-report.md) · [RNA panel](results/expression.tsv) · [Baseline](results/model_baseline.tsv) · [Sensitivity](results/sensitivity.tsv) · [Protein screen](results/supplements.tsv) · [Sources](data/README.md)
 
+## Can equal tubulin pools hide unequal exchange?
+
+**CX-003 model prediction.** The CX-002 RNA measurements above establish off-drug expression. The new calculation asks how to distinguish two mechanisms that restore the same polymer mass and composition. With the published model constants and a doubled initial detyrosination multiplier, a sustained 20% reduction raises soluble tyrosinated tubulin by 36.8 nM under joint acceleration and lowers it by 35.1 nM under selective exit changes. These are calculated late responses. No matched resistant-cell test establishes either mechanism or an STMN2-dependent rescue.
+
+[Quantitative report](reports/cx003/scientific-report.md) · [Figure](results/cx003/compensation.pdf) · [Sign proof](reports/cx003/sign-rule.md) · [Measurement limits](reports/cx003/measurement-audit.md)
+
+Reproduce the extension offline with `bash scripts/cx003.sh` in the scientific environment below.
+
 ## Verify a commit
 
 [![Archive checks](https://github.com/LouisMlt/helix-research/actions/workflows/verify.yml/badge.svg?branch=research)](https://github.com/LouisMlt/helix-research/actions/workflows/verify.yml) · [Run a reproduction](https://github.com/LouisMlt/helix-research/actions/workflows/reproduce.yml)
