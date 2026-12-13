@@ -1,0 +1,56 @@
+# Can STMN2 buffer a harmful MATCAP signal in resistant lung cancer cells?
+
+**Helix · CX-005 · Public intervention evidence and causal identification · 13 December 2026**
+
+**The proposed rescue remains unidentified.** In established murine KP1-R6 cells, the strongest evidence concerns the loss of acquired EPZ015666 resistance after *Stmn2* deletion under native MATCAP regulation. Separate experiments link PRMT5 to MATCAP methylation and chromosome alignment in human cells. None of the verified sources measures how restoring abnormal MATCAP catalytic output toward a reference changes outgrowth and mitotic errors in resistant cells with and without STMN2. Both a compensatory mechanism and an independent STMN2 function can explain the observed contrasts.
+
+**What this analysis adds.** Both targets are present in a public prostate screen. Their individual guide responses have mixed signs and fall centrally among control guides by median effect. A second analysis of published source measurements shows substantial CENP-E recruitment by catalytically inactive MATCAP. Removing the entire protein would therefore change at least one function that catalytic normalization might preserve. Neither result establishes the sign of a selective rescue in resistant lung cells. Recovery of tumor-cell growth would be mechanistic evidence with no implied benefit to a patient.
+
+![Three evidence panels. DU145 target guide effects overlap controls. Inactive MATCAP retains CENP-E recruitment in vitro. Two other MATCAP variants increase U2OS misalignment.](../../results/cx005/evidence.png)
+
+**Figure 1. Three different experimental questions.** **A** shows relative representation of individual guides after 21 days in DU145. Vertical marks show gene medians. Shading is the interquartile range of non-targeting guides. **B** summarizes CENP-E fluorescence normalized to microtubule signal in vitro. **C** shows mean chromosome misalignment across three U2OS experiments. Whiskers represent one sample standard deviation across pooled microtubules in B and experiment-level percentages in C. Neither is a confidence interval. Panels B and C examine different mutants. No panel contains a synthetic observation. [Vector PDF](../../results/cx005/evidence.pdf) · [SVG](../../results/cx005/evidence.svg) · [Guide effects](../../results/cx005/guide_effects.tsv) · [MATCAP summaries](../../results/cx005/matcap.tsv)
+
+## 1. What would count as compensation?
+
+The hypothesis is that, during continued PRMT5 inhibition, STMN2 buffers a harmful excess or abnormal **spatial distribution** of MATCAP-generated spindle detyrosination. It requires no direct binding of STMN2 to MATCAP. The target population $\mathcal{K}$ comprises matched, already resistant KP1-R6 cells. Fix sustained, verified PRMT5 suppression at $P=p^\star$. Let $S=1$ denote intact STMN2 and $S=0$ its loss after selection. $M=N$ leaves MATCAP regulation native to that arm. $M=R$ is a common, prespecified policy moving abnormal local catalytic output partway toward a reference while preserving scaffolding. Native output may itself vary with $S$.
+
+Use viable descendants per starting cell at a fixed follow-up $\tau$ for $Y$. Define $E$ as the risk of a prespecified congression error among first tracked mitoses by a common observation horizon. The contrast is additive on each of these scales. Define the following means and differences for $Z\in\{Y,E\}$.
+
+$$
+\begin{aligned}
+\mu_Z(s,m) &= \mathbb{E}\!\left[ Z \mid \mathrm{do}(S=s,M=m,P=p^\star),\,\mathcal{K}\right],\\
+\Delta_Z(s)&=\mu_Z(s,R)-\mu_Z(s,N),\\
+I_Z&=\Delta_Z(0)-\Delta_Z(1).
+\end{aligned}
+$$
+
+The joint prediction is
+
+$$
+\Delta_Y(0)>0,\qquad I_Y>0,\qquad
+\Delta_E(0)<0,\qquad I_E<0.
+$$
+
+The absolute contrasts protect against a misleading interaction. For example, a loss of two descendants in the intact arm and no change in deficient cells would give $I_Y=2$ with no rescue. Error risk has a changing denominator if death or failure to enter mitosis differs between arms. Also report entry, competing death and unresolved tracks per starting cell. A lower error fraction among selected entrants alone could reflect loss of vulnerable cells. A separate taxane response addresses collateral sensitivity.
+
+## 2. Which interventions exist?
+
+Evidence classes refer to the target above. A **partial causal test** intervenes on one link in its own system. **Indirect** evidence measures an adjacent process or a different outcome. **Missing coverage** requires checking the target roster. **Unavailable** means that the necessary data could not be verified. **Directly identifying sources found in this review — zero.** The [access ledger](access.tsv) gives exact URLs, access dates, byte ranges, response status and digests, including failed attempts. This was a targeted search.
+
+| Source and evidence class | Condition, experimental unit and evidence | Limitation for compensation |
+|---|---|---|
+| [Mueller et al., PNAS, Fig. 4E–G](https://pmc.ncbi.nlm.nih.gov/articles/PMC8403834/) · **Partial causal test** | Murine KP1-R6 and two derived *Stmn2* deletion clones. Five-day EPZ015666 viability relative to vehicle and separate four-day paclitaxel response. Both clones lost acquired resistance and the extra taxane sensitivity. | The clones share one resistant parent. No MATCAP assignment, linked error endpoint or independent tumor replication. The day-12 parental knockout comparison concerns acquisition. |
+| [GSE157715](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE157715) · **Indirect** | Fifteen RNA libraries, three each for parental vehicle and drug and resistant R3, R6 and R7 **off drug**. Library independence within lineage is uncertain. | No joint perturbation. Prior Helix RNA analysis was left unchanged. |
+| [Yang et al., J. Mol. Cell Biol., Figs. 1, 3, 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC13811285/) · **Partial causal test** | Human cell and biochemical assays of PRMT5, methylation, microtubule association, spindle detyrosination and chromosome congression. U2OS comparisons pool cells across three experiments. | No resistant KP background or STMN2 arm. The methylation-site substitution changes the protein. |
+| [Yang et al., Nature Communications, Figs. 2 and 6](https://pmc.ncbi.nlm.nih.gov/articles/PMC13522474/) · **Partial causal test** | In vitro microtubules and U2OS replacement experiments separate recruitment, condensation and chromosome alignment. Three experiments per reported comparison. | No matched PRMT5 suppression or STMN2 comparison. Different functions are perturbed in different panels. |
+| [Fowler et al., preprint v1, Fig. S4c](https://pmc.ncbi.nlm.nih.gov/articles/PMC12889434/) · **Indirect**, processed RNA **unavailable** | KP Late-R1, parental cells, two previously described *Stmn2* knockout clones and two *Sox11* knockout clones. RNA state remained similar to resistant cells in the *Stmn2* clones. | Same group and reused derivatives. Similarity does not establish equivalence, catalytic activity or independent replication. |
+| [H2171 EpiC screen, Tables S1–S2](https://pmc.ncbi.nlm.nih.gov/articles/PMC6547413/) · **Missing coverage** | Day 18, EPZ015666 versus vehicle, three count columns per arm with independence unresolved. The targeted library reports 1,016 genes. Of 12,214 annotation rows with 1,118 distinct labels including controls, neither target appears. | Ten PRMT1 and ten **SMN2** entries confirm that a near spelling match would be misleading. |
+| [PRJNA917317](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA917317) · [GSE222018](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE222018) · **Indirect** | DU145 prostate loss-of-function screen. Day zero and day 21 vehicle or EPZ015666, one deposited count column per condition. Six guides per candidate. | Relative population fitness, single perturbations, no established resistant lung background or catalytic measurement. |
+| [TNG908 study, Fig. 6A](https://pmc.ncbi.nlm.nih.gov/articles/PMC11832951/) · **Unavailable** | MTAP-null A549 clone, Calabrese-based CRISPR activation, TNG-0240105 versus DMSO over 14 days. MAT2A and WDR77 are named hits. Independent screen replication unclear. | Article and both supplement PDFs gave no verifiable target-level table or guide identities for the candidates. Activation, genotype and inhibitor differ. |
+| [Paralog v2, LU99 and SW1573](https://pmc.ncbi.nlm.nih.gov/articles/PMC13014710/) · **Missing coverage** | LU99 with MRTX9768 in duplicate and SW1573 with MRTX1719 in a single replicate versus vehicle, 21–25 days. The paper describes 4,547 single genes and 7,644 pairs. Checked [Table 2](https://figshare.com/articles/dataset/30125715) and [Table 3](https://figshare.com/articles/dataset/30125712), 12,196 and 165,448 data rows. | Neither target nor their pair occurred in the deposited labels. The row counts include assay labels and are not counts of independent comparisons. |
+| [Pancreatic screen](https://pmc.ncbi.nlm.nih.gov/articles/PMC12717533/) · **Unavailable** | MIA PaCa-2, custom library of about 1,000 genes, five guides per gene, two weeks of BMS-986504 versus vehicle in triplicate cultures and a separate xenograft comparison with five animals per arm. | AACR S1–S3 records cover xenograft characteristics, antibodies and splicing. Candidate coverage and processed screen scores remain unknown. |
+| [BioGRID ORCS](https://orcs.thebiogrid.org/Gene/653319) and targeted pair searches · **Indirect** | The KIAA0895L index aggregates hits across screens. No specific matched joint intervention could be verified from this record or the PubMed, GEO and Europe PMC searches. | Index counts and standard single-gene dependencies cannot supply a joint contrast. This search cannot exclude unindexed data. |
+
+**Identity checks.** Reviewed UniProt entries [Q68EN5](https://www.uniprot.org/uniprotkb/Q68EN5/entry) and [Q93045](https://www.uniprot.org/uniprotkb/Q93045/entry) map human MATCAP1, KIAA0895L and MATCAP to Gene 653319 and STMN2, SCG10 and SCGN10 to Gene 11075. The reviewed mouse entries are Q810A5 (*Matcap1*, 74356) and P55821 (*Stmn2*, 20257). Ensembl calls each relationship one-to-one. Orthology supplies a name mapping, with no guarantee of identical effects. The [coverage audit](../../results/cx005/coverage.tsv) excludes partial matches such as MATCAP2 and SMN2.
+
+**Access boundaries.** Mueller's data links for S1 and S2 returned HTML preparation pages. The tested public object for S2 returned 404 and the publisher returned 403. The article establishes direction. Exact clone-level effects and uncertainty were not recovered. S1 concerns differential expression. The [Fowler version record](https://api.biorxiv.org/details/biorxiv/10.64898/2026.01.30.702866) lists a 10 October 2026 revision under the title *PRMT5 inhibition induces a histone methylation switch that drives chromatin plasticity, drug resistance, and metastatic progression*. The accessible 2 February version promises deposition or access by request. The revision HTML and XML returned 403. Searches by title, authors, drug, cell labels and genes in GEO and BioProject did not verify a corresponding public knockout series. PRJNA662553 concerns earlier work. The revision's deposition status therefore remains unknown. No authors were contacted.

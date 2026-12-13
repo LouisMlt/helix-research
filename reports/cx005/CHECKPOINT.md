@@ -23,3 +23,7 @@ The finite witness in src/cx005_witness.py is synthetic and separate from the fi
 ## Provisional quantitative figure and offline replay
 
 The original three-panel figure separates public DU145 counts, in vitro CENP-E recruitment and U2OS misalignment. It contains no synthetic outcomes. Run `bash scripts/cx005.sh --fetch` with the dependencies in environment/requirements-cx005.txt or supply the nine cached input files with `--input DIRECTORY`. All four tests passed and all six tables and three renderings reproduced byte for byte in a second offline run (4.05 CPU seconds, peak child RSS 125,916 KiB). The scientific report, source limitations, provenance guide and final archive check remain to be recorded.
+
+## Provisional source-level report
+
+The report records the intervention definitions, source classifications, target identity checks and access limits. The calculations and figure are pinned at 43e8814df311ae4fb4c7114e63b8dacece66d6d6. Remaining sections summarize results, derive identification limits, specify falsification criteria and record clean replay.
