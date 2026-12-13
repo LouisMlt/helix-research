@@ -9,3 +9,4 @@ cx006_stress.sensitivity(traces)
 cx006_stress.main()
 PY
 python3 -m unittest discover -s tests -p test_cx006.py -v
+python3 -m src.cx006_figure

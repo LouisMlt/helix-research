@@ -29,3 +29,7 @@ The frozen results are unchanged. See derivations.md for the prediction about re
 ## Provisional checks and MATCAP-independent buffer
 
 Added the passive soluble-tubulin competitor. It predicts that a fixed draw into polymer cannot amplify the absolute free-tubulin drop, yet the fractional depletion can increase. Uneven reset timing can reverse the low-exposure ordering inferred from evenly spaced events. Eleven targeted tests pass including the matrix exponential, exact rational age envelopes, arbitrary initial mixtures, effect bounds, counts, prior score reconstruction and overlap. Run the same driver. No new external transfers.
+
+## Provisional figures
+
+The source-data figure distinguishes time bins, observed fluorescence, held-out score and binding readouts. The second figure is entirely synthetic or analytical and labels the activity multiplier as an assumption. Both PDFs were rendered for visual inspection. The driver now recreates PDF, SVG and PNG formats. The report, short mathematical note, reproduction instructions and archive validation remain to be recorded.
