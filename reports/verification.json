@@ -1,0 +1,12 @@
+{
+  "verified": [
+    "model_baseline.tsv",
+    "sensitivity.tsv",
+    "expression.tsv",
+    "identifiers.tsv",
+    "supplements.tsv"
+  ],
+  "full": true,
+  "rtol": 1e-07,
+  "atol": 1e-09
+}
