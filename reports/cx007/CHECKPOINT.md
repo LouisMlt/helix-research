@@ -29,3 +29,7 @@ Run `python3 -m src.cx007_score --fetch` after the PEtab calibration. Paclitaxel
 ## Exploratory order test after verified 2f947ce
 
 [Derivation](ordering.md) and calculations via `python3 -m src.cx007_filter --fetch`. Shared concavity fails on reported pooled summaries, even with arbitrary positive temporal weighting. Shared steep activation survives. The independent dose series supplies a conditional separating observation. Next read Fig. 3 protein ratios and derive a sharp physical restriction before testing Fig. 1 controls. Source search for closest work continuing, below 5 MB.
+
+## Turnover analysis after verified a7cb96e
+
+Run `python3 -m src.cx007_turnover --fetch`. [Proof and caveats](loss.md). Both PTX arms exceed a common four-hour ceiling at central readings but ±0.02 restores feasibility. Control and mutant tensions limit specificity. All Fig. 3 curves compatible inside approximate SD boxes. Before opening the Fig. 1 numerical controls, supplement the frozen RMSE comparison with the same shape check for each complete Fig. 1 CHX-only trajectory at 1, 2 and 4 h. No test on incomplete interventions. See the [original protocol](protocol.md). New control image still unexamined. Source transfers below 6 MB, under 120 CPU seconds.
