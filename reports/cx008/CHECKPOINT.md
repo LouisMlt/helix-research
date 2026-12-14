@@ -33,3 +33,9 @@ Masked reduction verified at `830e0c0`. Run `python -m src.cx008_inherit /path/t
 ## B predictions locked
 
 A verified at `5812290`. Run `python -m src.cx008_select /path/to/cache`. Eight calibrated models and three analytical baselines. Initial PEtab lint refused a numeric-start condition ID. Prefixed all IDs before fitting, no numerical changes. All eight final calibrations passed. Lowest working loss for at least two misaligned chromosomes predicts 49.09% with eribulin in Cal51 and 60.92% with paclitaxel in MDA-MB-231. The measured early-pole predictor instead gives 18.02% and 49.36%. [All predictions](../../results/cx008/combination_predictions.tsv). No reserved numerical outcomes opened. After verifying this push, score both tests without refitting. Metered transfers unchanged and CPU below 35 seconds.
+
+## First scoring
+
+Numerical predictions verified remotely at `d98d83b` before opening reserved outcomes. Run `python -m src.cx008_score /path/to/cache`. [A scores](../../results/cx008/inheritance_scores.tsv) favor early and anaphase mixtures on arm means but deletion is sensitive. [B scores](../../results/cx008/combination_scores.tsv) put ≥2 and one-loss within 2 pp of one another, MAE 2.21 and 2.63 pp vs additive 12.83 pp. Large between-movie ranges. No clinically calibrated prediction. B is conditional on measured inputs.
+
+Next challenge the two laws in a separately sealed shorter Cal51 paclitaxel block (Scribano 6O, numerical outcomes still unseen). Explore structural restrictions and alternatives, review prior art, quantify reuse and heterogeneity, illustrate and verify. No new transfers, under 35 CPU seconds.

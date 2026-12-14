@@ -1,0 +1,4 @@
+block	movies	observed	low	high	increment	min_increment	max_increment
+Cal51_vin	3	0.254	0.23	0.278	0.131	0.105	0.157
+Cal51_eri	3	0.4833333333	0.29	0.62	0.31	0.09	0.48
+231_pac	4	0.5725	0.46	0.68	0.175	0.04	0.31
