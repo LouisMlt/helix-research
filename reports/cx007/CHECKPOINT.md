@@ -69,3 +69,7 @@ The [report](scientific-report.md) now includes the frozen eight-way comparison,
 ## LaTeX companion after verified af67c01
 
 Five-page [research note](note.pdf) built with `bash scripts/cx007-note.sh` and inspected visually. No overfull boxes. Includes all three figures, central proofs, calibration and principal failure cases. All new scientific scripts are tested. Next audit manifest, links and numerical files from a new checkout of the remote, then compare branch heads.
+
+## Audit after verified a040150
+
+[Search and source audit](provenance.md) separates primary data, bibliographic evidence and failures. The CX-007 manifest covers the scientific content, including code, tests, figures and the editable research note, excluding the moving checkpoint and manifest itself. Next clone the new remote revision, move generated results aside, replay offline against the verified five source files, compare SHA-256 values and inspect Actions before recording final status.
