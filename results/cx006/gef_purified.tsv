@@ -1,0 +1,5 @@
+sheet	endpoint	arm	n	mean	minimum	maximum	exp_mean	exp_min	exp_max
+Fig 4i	expansion_pct	paclitaxel	16	2.773980969	1.286173633	3.90625	NA	NA	NA
+Fig 4i	expansion_pct	discodermolide	14	0.08792040764	-0.48319343	1.242236025	NA	NA	NA
+Fig 4l	GEF_change_pct	paclitaxel	22	-78.52161364	-99.5568	-46.231	-79.51983333	-90.5002	-68.0923
+Fig 4l	GEF_change_pct	discodermolide	29	15.31355334	-80.7042	93.5458	10.44734767	-30.8591	56.05397
