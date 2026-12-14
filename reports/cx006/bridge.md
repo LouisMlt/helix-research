@@ -49,7 +49,7 @@ In the reconstituted assay (Fig. 4i,l, $20\,\mu\mathrm M$ paclitaxel or $200\,\m
 
 ## The sign of a modification–taxane link is context dependent
 
-[Lopes et al., JCB (2023), Figs. 6F,I and 7E](https://doi.org/10.1083/jcb.202205092) measured resazurin fluorescence after 72 h of taxol exposure. In HCT-116, compare normalized midpoint shifts with a multiplicative reference, respecting two different control RNA concentrations. If $I$ denotes the reported paclitaxel midpoint in nM, define
+[Lopes et al., JCB, Figs. 6F,I and 7E](https://doi.org/10.1083/jcb.202205092) measured resazurin fluorescence after 72 h of taxol exposure. In HCT-116, compare normalized midpoint shifts with a multiplicative reference, respecting two different control RNA concentrations. If $I$ denotes the reported paclitaxel midpoint in nM, define
 
 $$
 H_{TM}=\frac{I_{TM}/I_{100}}{(I_T/I_{50})(I_M/I_{50})},

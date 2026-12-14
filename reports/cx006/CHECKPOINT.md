@@ -102,3 +102,7 @@ The opposite signs alone allow a single harmful process if its effect saturates 
 All 17 new tests passed against the committed summaries. Independent HiGHS linear programs agree with the analytic method below and above the threshold for each of the 24 orders. Root finding, exact finite enumeration, the synthetic witness and assay control checks also pass. The unified driver is now `bash scripts/cx006.sh --fetch` or `bash scripts/cx006.sh --input DIRECTORY` for all 26 cached inputs. Fresh retrieval requires 5,415,247 verified scientific response-body bytes. Rebuild the manifest after the integrated report and verify an independent checkout.
 
 [Joint prediction figure](../../results/cx006/axis.pdf) shows the required and available burdens, the endpoint-scale sensitivities and the two-dimensional reversal. Its polygons are calculated by transforming each extreme reading in log space with a shared R6 numerator. No interpolated doses are presented as measurements.
+
+## Provenance and recovery
+
+The [phenotype evidence ledger](phenotype-constraints.tsv) and [reproduction guide](reproduction.md) now cover all sources and cached filenames. The [reuse ledger](reuse.tsv) includes the three additional CX-004 records. Cumulative new scientific traffic totals 24,561,031 measured bytes. The report, two-note build and final integrity manifest remain to be integrated.
