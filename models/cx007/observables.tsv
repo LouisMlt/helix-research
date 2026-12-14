@@ -1,0 +1,2 @@
+observableId	observableFormula	observableTransformation	noiseFormula	noiseDistribution
+actin	exp(gain*(use_bulk*x_bulk+use_gate*x_gate+use_difference*x_difference+use_switch*x_switch+use_loss*x_loss+use_stress*x_stress+use_polymer*x_polymer))	log	sigma	normal

@@ -15,3 +15,9 @@ Appendix A matches the superseding downloaded CX-006 report verbatim. See [evide
 ## Analysis freeze after verified d740d82
 
 [Protocol](protocol.md) fixes the eight models, log-normal working calibration on six independent-within-arm nocodazole experiment means and the error on whole paclitaxel conditions. Numeric workbooks remain unopened past text headers. New Deng control plots still reserved. Next implement PEtab v1 and the PEtab Select custom analytical adapter. Verify this freeze on the remote before extracting any reserved value. Environment probe via Python distribution metadata confirmed PEtab Select 0.4.0. Its top-level module lacks __version__.
+
+## Forecast after verified freeze 7e327da
+
+Nocodazole only, Fig. 2c,d column M. All eight PEtab Select subspaces calibrated with libSBML, PEtab and a custom bounded analytical backend. Four tied models have the same log gain 0.74666. They give very different WT paclitaxel predictions (1, 1.423, 1.688 and 2.110). The KO prediction under the bulk model is 1.247 versus 1 in the gated alternatives. See [sealed predictions](../../results/cx007/predictions.tsv). No numerical actin test or control columns, p-MLC series or Deng control figure have been examined in this round. Next score the reserved blocks after verifying the forecast push. Run `python3 -m src.cx007_select --fetch` with the pinned CX-007 dependencies. Total measured source traffic 4,700,046 bytes and about 56 CPU seconds to here.
+
+Software note. A binary-only resolver found no current wheels for PEtab Select or PEtab. Small Python source packages worked. The first iteration failed before calibration because pandas parsed the literal model ID null as missing. Its ID is now no_signal. The switches and reporting label null are unchanged. No failed calibrations or boundary optima in the successful run.

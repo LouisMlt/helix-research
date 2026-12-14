@@ -6,4 +6,4 @@ switch	problem.yaml	estimate	estimate	0	0	0	1	0	0	0
 loss	problem.yaml	estimate	estimate	0	0	0	0	1	0	0
 stress	problem.yaml	estimate	estimate	0	0	0	0	0	1	0
 polymer	problem.yaml	estimate	estimate	0	0	0	0	0	0	1
-null	problem.yaml	0	estimate	0	0	0	0	0	0	0
+no_signal	problem.yaml	0	estimate	0	0	0	0	0	0	0

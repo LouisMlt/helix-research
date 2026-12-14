@@ -1,0 +1,25 @@
+-r requirements-cx006.txt
+sympy==1.14.0
+PyYAML==6.0.3
+pydantic==2.13.4
+jsonschema==4.26.0
+more-itertools==11.2.1
+click==8.4.2
+petab_select==0.4.0
+petab==0.8.2
+antlr4-python3-runtime==4.13.1
+dill==0.4.1
+mkstd==0.0.13
+networkx==3.7
+python-libsbml==5.22.0
+colorama==0.4.6
+defusedxml==0.7.1
+h5py==3.16.0
+oyaml==1.0
+xmlschema==4.3.2
+pydantic-numpy==9.1.0
+elementpath==5.1.4
+ruamel.yaml==0.18.17
+ruamel.yaml.clib==0.2.15
+compress-pickle==2.1.0
+lz4==4.4.5

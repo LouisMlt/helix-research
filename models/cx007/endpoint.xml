@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" level="3" version="2">
+  <model id="actin_endpoint" timeUnits="second">
+    <listOfParameters>
+      <parameter id="gain" value="0.5" constant="true"/>
+      <parameter id="sigma" value="0.1" constant="true"/>
+      <parameter id="use_bulk" value="1" constant="true"/>
+      <parameter id="use_gate" value="0" constant="true"/>
+      <parameter id="use_difference" value="0" constant="true"/>
+      <parameter id="use_switch" value="0" constant="true"/>
+      <parameter id="use_loss" value="0" constant="true"/>
+      <parameter id="use_stress" value="0" constant="true"/>
+      <parameter id="use_polymer" value="0" constant="true"/>
+      <parameter id="x_bulk" value="0" constant="true"/>
+      <parameter id="x_gate" value="0" constant="true"/>
+      <parameter id="x_difference" value="0" constant="true"/>
+      <parameter id="x_switch" value="0" constant="true"/>
+      <parameter id="x_loss" value="0" constant="true"/>
+      <parameter id="x_stress" value="0" constant="true"/>
+      <parameter id="x_polymer" value="0" constant="true"/>
+    </listOfParameters>
+  </model>
+</sbml>

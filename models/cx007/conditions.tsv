@@ -1,0 +1,7 @@
+conditionId	x_bulk	x_gate	x_difference	x_switch	x_loss	x_stress	x_polymer
+WT_N	1	1	1	1	1	1	1
+KO_N	0.1536751321	0	0	0	0	1	1
+WT_P	0.7013243422	0.7013243422	0.4721211055	1	0	1	0
+KO_P	0.30175651	0	0	0	0	1	0
+WT_D	0.06998566159	0.06998566159	0	0	0	1	0
+KO_D	0	0	0	0	0	1	0
