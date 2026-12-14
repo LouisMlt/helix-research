@@ -80,3 +80,7 @@ The [growth calculation](growth.md) now connects the viability gap to necessary 
 **Reading correction.** On magnifying Lopes Fig. 6I the upper error-bar caps for the two CENP-E combination bars had been recorded as means. The revised readings use the tops of the colored bars at rows 1062 and 1038.5. The code now verifies the adjacent fill. Corrected interaction ratios are 0.877 and 1.065. Both span one at ±0.20 nM per reading. Fig. 6F and the timing results are unchanged.
 
 **Exploratory pathway control.** The Meiring Fig. 1 source has complete HT1080 traces in all groups from 4 to 30 min and at −8 to −2 min. Compare these common windows for normalized RhoA2G signal under 10 µM paclitaxel versus DMSO, in wild type and GEF-H1 knockout (1a,c). Show the dose series (1e) separately. Some traces have gaps at 2 or 32 min. Cell pooling lacks experiment identifiers. This is a measurement of signalling at a different dose and timescale from lung-cell outgrowth.
+
+## Signalling and competing molecular routes
+
+The [intervention analysis](bridge.md) records the U2OS timing and GEF-H1 experiments, HT1080 RhoA2G traces, HCT-116 midpoint contrasts and opposite H520 VASH2 direction. The signal persists partially in GEF-H1 knockout. Low-dose transfer, an enzyme-specific cancer mechanism and the mediation question remain open. Next verify the bounds, prepare the figures and integrate the release.

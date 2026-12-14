@@ -128,7 +128,7 @@ def timing(book):
 
 
 def sensor(books):
-    summary, contrasts, cavity = [], [], []
+    summary, contrasts, purified = [], [], []
     for name, sheet, controls, counts in (
             ("g18", "Fig 3", ("DMSO", "paclitaxel", "discodermolide", "tubacin"), (37, 41, 37, 39)),
             ("g22", "Extended Data Fig 4", ("no_construct", "alphaTAT1", "VASH2_SVBP", "MATCAP"),
@@ -158,14 +158,39 @@ def sensor(books):
         for j, arm in enumerate(("paclitaxel", "discodermolide")):
             x = values(ws, 2+j, 3)
             y = values(ws, 5+j, 4) if tab == "Fig 4l" else None
-            cavity.append(dict(sheet=tab, endpoint="expansion_pct" if y is None else "GEF_change_pct",
+            purified.append(dict(sheet=tab, endpoint="expansion_pct" if y is None else "GEF_change_pct",
                                arm=arm, n=len(x), mean=x.mean(), minimum=x.min(), maximum=x.max(),
                                exp_mean="NA" if y is None else y.mean(),
                                exp_min="NA" if y is None else y.min(),
                                exp_max="NA" if y is None else y.max()))
     table("gef_summary", summary)
     table("gef_changes", contrasts)
-    table("gef_purified", cavity)
+    table("gef_purified", purified)
+
+
+def rho(book):
+    """Complete common windows. Equal cell weights, with no reconstructed experiment IDs."""
+    summary = []
+    for tab, genotype in (("Fig 1a", "WT"), ("Fig 1c", "KO"), ("Fig 1e", "WT_dose")):
+        items = list(book[tab].values)
+        headers = items[1]
+        data = np.asarray([r[1:] for r in items[2:]], dtype=float)
+        times = data[:, 0]
+        pre, post = (times < 0), (times >= 4) & (times <= 30)
+        starts = [i for i in range(2, len(headers)) if headers[i] is not None] + [len(headers)]
+        for a, b in zip(starts[:-1], starts[1:], strict=True):
+            block = data[:, a-1:b-1]
+            check(pre.sum() == 4 and post.sum() == 14 and
+                  np.isfinite(block[pre | post]).all(), "Incomplete RhoA window")
+            response = block[post].mean(axis=0)-block[pre].mean(axis=0)
+            if a == 2:
+                check(headers[a] == "DMSO", "RhoA control")
+                vehicle = response.mean()
+            summary.append(dict(sheet=tab, genotype=genotype, stimulus=headers[a],
+                                n=b-a, other_missing=np.isnan(block).sum(),
+                                mean_change=response.mean(), median_change=np.median(response),
+                                minus_vehicle=response.mean()-vehicle))
+    table("rho_signal", summary)
 
 
 if __name__ == "__main__":
@@ -177,7 +202,8 @@ if __name__ == "__main__":
     timing(w)
     w.close()
     books = {k: load_workbook(BytesIO(raw(k, args.input, args.fetch)), read_only=True,
-                              data_only=True) for k in ("g18", "g22", "g19")}
+                              data_only=True) for k in ("g18", "g22", "g19", "g16")}
     sensor(books)
+    rho(books["g16"])
     for book in books.values():
         book.close()
