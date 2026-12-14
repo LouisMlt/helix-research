@@ -1,6 +1,8 @@
 # CX-006 · Molecular constraints on STMN2 compensation
 
-**14 December 2026 · Analysis complete and ready for scientific review.** The dedicated [branch](https://github.com/LouisMlt/helix-research/tree/cx006/mechanistic-causality) remains separate from `research`. The [report](scientific-report.md) and [five-page note](note.pdf) distinguish published observations, the held-out comparison, exploratory mathematical extensions and unresolved tumor hypotheses.
+**14 December 2026 · Continued investigation in progress.** [Drug response protocol](phenotype-protocol.md) fixed before extracting the new human screen contrasts. The molecular release remains recoverable at `eddb1e4016571dfcd4ccfe455d4a220e6dbb18cd`. Next assess the human taxane and vinca rows, digitize the mouse drug responses and challenge the linkage to mitotic outcomes. The earlier label “resazurin” for Fig. 4E,F requires correction to the mouse dose-curve default RealTime-Glo. No new source transfer yet.
+
+**Molecular analysis.** The dedicated [branch](https://github.com/LouisMlt/helix-research/tree/cx006/mechanistic-causality) remains separate from `research`. The [report](scientific-report.md) and [five-page note](note.pdf) distinguish published observations, the held-out comparison, exploratory mathematical extensions and unresolved tumor hypotheses.
 
 ## Findings to preserve
 
