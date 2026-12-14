@@ -13,3 +13,9 @@ g18	10.1038/s41556-026-02079-4	3d	U2OS paclitaxel or discodermolide at 15 min	GE
 methyl	10.1093/jmcb/mjag008	3E-F and 4	PRMT5 methylation of MATCAP, GMPCPP microtubules	decreased association	intensity ratio	known separate preparation	no cleavage rate or survival coefficient
 scaffold	10.1038/s41467-026-75440-8	CENP-E recruitment	catalytically dead MATCAP retains recruitment	function separable from catalysis	separate assays	known biological restriction	depletion and catalytic normalization differ
 turnover	assumption	model	untested in resistant lineage	availability, turnover and occupancy may interact	hours and relative protein	unknown	no expression-to-concentration conversion or fitted death function
+lattice1.webp	10.1038/s41556-026-02079-4	1a,c,e	HT1080 WT and KO serum starved	10 µM drug labels on main plots, separate 1/5/10 µM WT	images read to verify labels	confirmation only	FRET traces are from g16
+control.jpg	10.1083/jcb.202502192	1B,E,G,I	U2OS and induced neurons under CHX	1/2/4 h relative band signals	n=4 B,E and n=3 G,I	new controls after d26c3d8	poor transfer in both systems
+control.jpg	10.1083/jcb.202502192	1F–I	CHX plus Autophinib, bafilomycin A1, MG132 or TAK-243	4 h retention, approximate SD	n=3, repeated loading of control	same image after inspection	neuronal MG132 above 1
+g16	10.1038/s41556-026-02079-4	1a,c,e	cells as in prior rows	uniform per-cell averages or entire time profiles	no run IDs, no cell pairing	with post-score actin constraints	shared-law bounds require comparable populations
+m17	10.1038/s41556-026-02079-4	2h	WT HT1080 30 min	DMSO, paclitaxel and discodermolide, p-MLC / actin	n=4	secondary reserved marker	different times from fixed actin
+m20	10.1038/s41556-026-02079-4	Extended Data 2i,j	Swiss 3T3 and U2OS 30 min	DMSO, paclitaxel and discodermolide, p-MLC / actin	n=4 per system	secondary reserved marker	DDM sign vs vehicle ambiguous in U2OS

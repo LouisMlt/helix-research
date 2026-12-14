@@ -53,3 +53,7 @@ Run `python3 -m src.cx007_pool`. [Binding, adaptation and genotype tests](buffer
 ## Distributional challenge after verified 1331c0a
 
 `python3 -m src.cx007_population --fetch` uses the full empirical RhoA2G distributions after running the filter module. [Linear programs](population.md) show that concavity still fails for these distributions but an unrestricted monotone law with signed inputs can defeat the pooled low-dose test. Updated signaling figure D. No new transfers. Next independent tests and final presentation.
+
+## Runnable analysis after verified c5ef6cb
+
+[Replay](reproduction.md). Full local numerical replay from source files regenerated tables and figures without changes. All 17 new and 49 inherited tests passed. All 154 inherited digest entries matched. Meiring Fig. 1 label check brought new scientific traffic to 19,267,595 bytes. CPU from cgroup under 160 s since baseline. Next finalize numbered report and illustrated LaTeX note, then verify exact head and fresh checkout. No claim of CI execution.
