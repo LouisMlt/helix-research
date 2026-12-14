@@ -165,13 +165,14 @@ def signaling():
     d.grid(False)
     d.grid(axis="x", color=LIGHT, lw=.7)
     for i, (low, high, color, txt) in enumerate([(1, 1.051776, PURPLE, "≤ 1.052"),
+                                                (1.000078, 1.26972, SLATE, "1.000 – 1.270"),
                                                 (1.097227, 1.340855, BLUE, "1.097 – 1.341")]):
-        d.plot([low, high], [1-i]*2, color=color, lw=9, solid_capstyle="butt")
-        d.text((low+high)/2, 1.18-i, txt, color=color, weight="bold", ha="center", size=8.8)
+        d.plot([low, high], [2-i]*2, color=color, lw=9, solid_capstyle="butt")
+        d.text((low+high)/2, 2.18-i, txt, color=color, weight="bold", ha="center", size=8.8)
     d.axvspan(1.051776, 1.097227, color=GOLD, alpha=.2)
-    d.set(yticks=[0, 1], yticklabels=["WT linear", "Shared\nmonotone"], ylim=(-.57, 1.63),
+    d.set(yticks=[0, 1, 2], yticklabels=["WT linear", "Per cell", "Pooled"], ylim=(-.42, 2.64),
           xlim=(.965, 1.37), xlabel="Predicted F-actin fold at 1 h")
-    finish(fig, "signaling", "N, nocodazole   •   P, paclitaxel   |   Panel A shows five of eight forecasts. B–D use the observed responses. No low-dose F-actin data were fitted.")
+    finish(fig, "signaling", "N, nocodazole   •   P, paclitaxel   |   A shows five forecasts. D compares pooled monotonicity, signed per-cell monotonicity and a linear WT law.")
 
 
 def cartoon(fig):

@@ -1145,22 +1145,31 @@ L 712.414222 338.742
     <g id="ytick_20">
      <g id="line2d_87">
       <g>
-       <use xlink:href="#m2a16b1435e" x="469.368" y="438.724718" style="fill: #496477; stroke: #496477; stroke-width: 0.8"/>
+       <use xlink:href="#m2a16b1435e" x="469.368" y="455.166" style="fill: #496477; stroke: #496477; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_60">
-      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #496477" x="462.868" y="441.954054" transform="rotate(-0 462.868 441.954054)">WT linear</text>
+      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #496477" x="462.868" y="458.395336" transform="rotate(-0 462.868 458.395336)">WT linear</text>
      </g>
     </g>
     <g id="ytick_21">
      <g id="line2d_88">
       <g>
-       <use xlink:href="#m2a16b1435e" x="469.368" y="377.385627" style="fill: #496477; stroke: #496477; stroke-width: 0.8"/>
+       <use xlink:href="#m2a16b1435e" x="469.368" y="411.066" style="fill: #496477; stroke: #496477; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_61">
-      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #496477" transform="translate(432.946672 376.50176)">Shared</text>
-      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #496477" transform="translate(419.649484 386.019901)">monotone</text>
+      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #496477" x="462.868" y="414.295336" transform="rotate(-0 462.868 414.295336)">Per cell</text>
+     </g>
+    </g>
+    <g id="ytick_22">
+     <g id="line2d_89">
+      <g>
+       <use xlink:href="#m2a16b1435e" x="469.368" y="366.966" style="fill: #496477; stroke: #496477; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_62">
+      <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #496477" x="462.868" y="370.195336" transform="rotate(-0 462.868 370.195336)">Pooled</text>
      </g>
     </g>
    </g>
@@ -1172,14 +1181,19 @@ L 524.148725 338.742
 z
 " clip-path="url(#p5d46e994ea)" style="fill: #d99a2b; opacity: 0.2; stroke: #d99a2b; stroke-linejoin: miter"/>
    </g>
-   <g id="line2d_89">
-    <path d="M 491.463111 377.385627
-L 524.148725 377.385627
+   <g id="line2d_90">
+    <path d="M 491.463111 366.966
+L 524.148725 366.966
 " clip-path="url(#p5d46e994ea)" style="fill: none; stroke: #765499; stroke-width: 9"/>
    </g>
-   <g id="line2d_90">
-    <path d="M 552.841436 438.724718
-L 706.641085 438.724718
+   <g id="line2d_91">
+    <path d="M 491.512352 411.066
+L 661.73435 411.066
+" clip-path="url(#p5d46e994ea)" style="fill: none; stroke: #496477; stroke-width: 9"/>
+   </g>
+   <g id="line2d_92">
+    <path d="M 552.841436 455.166
+L 706.641085 455.166
 " clip-path="url(#p5d46e994ea)" style="fill: none; stroke: #0068a4; stroke-width: 9"/>
    </g>
    <g id="patch_14">
@@ -1192,70 +1206,73 @@ L 469.368 338.742
 L 725.04 473.688
 " style="fill: none; stroke: #496477; stroke-width: 0.65; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="text_62">
-    <text style="font-weight: 700; font-size: 8.8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #765499" x="507.805918" y="366.344591" transform="rotate(-0 507.805918 366.344591)">≤ 1.052</text>
-   </g>
    <g id="text_63">
-    <text style="font-weight: 700; font-size: 8.8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #0068a4" x="629.741261" y="427.683682" transform="rotate(-0 629.741261 427.683682)">1.097 – 1.341</text>
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #765499" x="507.805918" y="359.028" transform="rotate(-0 507.805918 359.028)">≤ 1.052</text>
+   </g>
+   <g id="text_64">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #496477" x="576.623351" y="403.128" transform="rotate(-0 576.623351 403.128)">1.000 – 1.270</text>
+   </g>
+   <g id="text_65">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #0068a4" x="629.741261" y="447.228" transform="rotate(-0 629.741261 447.228)">1.097 – 1.341</text>
    </g>
   </g>
-  <g id="line2d_91">
+  <g id="line2d_93">
    <path d="M 30.528 57.834
 L 732.672 57.834
 " style="fill: none; stroke: #dbe5eb; stroke-width: 1.1; stroke-linecap: square"/>
   </g>
-  <g id="line2d_92">
+  <g id="line2d_94">
    <path d="M 30.528 519.4044
 L 732.672 519.4044
 " style="fill: none; stroke: #dbe5eb; stroke-width: 0.9; stroke-linecap: square"/>
   </g>
-  <g id="text_64">
+  <g id="text_66">
    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102d40" x="30.528" y="26.4384" transform="rotate(-0 30.528 26.4384)">Does residual RhoA explain the actin response?</text>
   </g>
-  <g id="text_65">
+  <g id="text_67">
    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #496477" x="30.528" y="46.2672" transform="rotate(-0 30.528 46.2672)">HT1080   •   Nocodazole calibration and reserved paclitaxel responses in Meiring et al., followed by an exploratory dose contrast.</text>
   </g>
-  <g id="text_66">
+  <g id="text_68">
    <text style="font-weight: 700; font-size: 8.6px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #00766d" x="732.672" y="25.8876" transform="rotate(-0 732.672 25.8876)">SIGNALING   /   02</text>
   </g>
-  <g id="text_67">
+  <g id="text_69">
    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0068a4" x="30.528" y="80.4168" transform="rotate(-0 30.528 80.4168)">A</text>
   </g>
-  <g id="text_68">
+  <g id="text_70">
    <text style="font-weight: 700; font-size: 10.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102d40" x="54.1872" y="80.4168" transform="rotate(-0 54.1872 80.4168)">Forecasts for the withheld drug</text>
   </g>
-  <g id="text_69">
+  <g id="text_71">
    <text style="font-size: 8.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #496477" x="30.528" y="95.8392" transform="rotate(-0 30.528 95.8392)">F-actin relative to vehicle at 1 h   •   Bar spans 3 experiment means</text>
   </g>
-  <g id="text_70">
+  <g id="text_72">
    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0068a4" x="400.68" y="80.4168" transform="rotate(-0 400.68 80.4168)">B</text>
   </g>
-  <g id="text_71">
+  <g id="text_73">
    <text style="font-weight: 700; font-size: 10.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102d40" x="424.3392" y="80.4168" transform="rotate(-0 424.3392 80.4168)">Small residual output despite a large input</text>
   </g>
-  <g id="text_72">
+  <g id="text_74">
    <text style="font-size: 8.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #496477" x="400.68" y="95.8392" transform="rotate(-0 400.68 95.8392)">KO / WT ratios of changes at 10 µM   •   Different readouts</text>
   </g>
-  <g id="text_73">
+  <g id="text_75">
    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0068a4" x="30.528" y="289.17" transform="rotate(-0 30.528 289.17)">C</text>
   </g>
-  <g id="text_74">
+  <g id="text_76">
    <text style="font-weight: 700; font-size: 10.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102d40" x="54.1872" y="289.17" transform="rotate(-0 54.1872 289.17)">A steep shared response also survives</text>
   </g>
-  <g id="text_75">
+  <g id="text_77">
    <text style="font-size: 8.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #496477" x="30.528" y="304.5924" transform="rotate(-0 30.528 304.5924)">Illustrative Hill curves use the test drug   •   Ranges of run means</text>
   </g>
-  <g id="text_76">
+  <g id="text_78">
    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0068a4" x="400.68" y="289.17" transform="rotate(-0 400.68 289.17)">D</text>
   </g>
-  <g id="text_77">
+  <g id="text_79">
    <text style="font-weight: 700; font-size: 10.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102d40" x="424.3392" y="289.17" transform="rotate(-0 424.3392 289.17)">A lower-dose prediction in WT</text>
   </g>
-  <g id="text_78">
+  <g id="text_80">
    <text style="font-size: 8.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #496477" x="400.68" y="304.5924" transform="rotate(-0 400.68 304.5924)">1 µM paclitaxel   •   Requires alignment of the two imaging panels</text>
   </g>
-  <g id="text_79">
-   <text style="font-size: 8.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #496477" x="30.528" y="537.03" transform="rotate(-0 30.528 537.03)">N, nocodazole   •   P, paclitaxel   |   Panel A shows five of eight forecasts. B–D use the observed responses. No low-dose F-actin data were fitted.</text>
+  <g id="text_81">
+   <text style="font-size: 8.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #496477" x="30.528" y="537.03" transform="rotate(-0 30.528 537.03)">N, nocodazole   •   P, paclitaxel   |   A shows five forecasts. D compares pooled monotonicity, signed per-cell monotonicity and a linear WT law.</text>
   </g>
  </g>
  <defs>

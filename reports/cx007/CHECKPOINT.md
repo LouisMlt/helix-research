@@ -49,3 +49,7 @@ Run `python3 -m src.cx007_pool`. [Binding, adaptation and genotype tests](buffer
 ## Figure set after verified 7a4705c
 
 `python3 -m src.cx007_figure` renders three original multipanel figures as PDF, SVG and PNG under results/cx007. The schematic is interpretive, all synthetic panels labeled. Next test envelope extrema against independent algorithms, verify the numerical implementation and assemble the standalone synthesis. Below 160 CPU seconds, no new sources since the turnover extension.
+
+## Distributional challenge after verified 1331c0a
+
+`python3 -m src.cx007_population --fetch` uses the full empirical RhoA2G distributions after running the filter module. [Linear programs](population.md) show that concavity still fails for these distributions but an unrestricted monotone law with signed inputs can defeat the pooled low-dose test. Updated signaling figure D. No new transfers. Next independent tests and final presentation.
