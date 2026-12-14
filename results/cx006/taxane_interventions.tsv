@@ -1,0 +1,17 @@
+system	panel	arm	n	readout	taxol_IC50_nM
+HCT116	6F	ctrl50	7	digitized	5.450980392
+HCT116	6F	TTL	7	digitized	3.843137255
+HCT116	6F	MCAK	7	digitized	4
+HCT116	6F	ctrl100	6	digitized	5.254901961
+HCT116	6F	both	6	digitized	3.568627451
+HCT116	6I	vehicle	6	digitized	5.803921569
+HCT116	6I	TTL	5	digitized	3.568627451
+HCT116	6I	MCAK	4	digitized	4.196078431
+HCT116	6I	CENPE	6	digitized	4
+HCT116	6I	TTL_CENPE	5	digitized	2.431372549
+HCT116	6I	MCAK_CENPE	4	digitized	3.333333333
+T47D	7E	control	5	digitized	14.33195021
+T47D	7E	TTL	3	digitized	6.572614108
+T47D	7E	MCAK	3	digitized	4.107883817
+H520	3A	control	NA	printed	13.18
+H520	3A	VASH2	NA	printed	43.72

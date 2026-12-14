@@ -49,3 +49,64 @@ R=\frac{N_{E\to E+P}/N_{E\to E}}{N_{0\to P}/N_{0\to0}}.
 $$
 
 The descriptive center is 0.41. The combination bar is about **one pixel** above zero on an axis spanning 40,000 cells. Allowing two pixels of error on each height gives $[0,1.65]$, including no interaction. The condition $E\to P$ has no $E\to0$ denominator. The sequential effect alone is therefore unavailable. The [recovery calculation](../../results/cx006/recovery.tsv) cannot separate damage during exposure from regrowth after drug removal. It is independent of the mathematical argument about the three-day heatmap, with no claim of independent biological replication.
+
+## How much of resistance could a mitotic delay explain?
+
+This **exploratory feasibility calculation** uses the five-day EPZ015666 comparison alone. It asks for the size of the biological change a timing explanation would require. There is no fitted cell-fate curve.
+
+Write $L=\log(V_R/V_D)$ at a common dose and horizon $t=7200$ min. Let $G$ denote the actual between-line log difference in viable descendant expansion during EPZ exposure. If the vehicle growth factors are $W_R,W_D$ and $g$ is the ratio between lines of drug-to-vehicle signal per viable cell, then
+
+$$
+L=G-\log(W_R/W_D)+\log g.
+$$
+
+Initially assume $W_R=W_D$ and $g=1$. Suppose the treated R6 population is asynchronous, growing exponentially by binary division in $n$ effective generations of duration $T=t/n$. An added time $d$ per cycle in the deletion derivative gives
+
+$$
+G_{\rm delay}=n\log(2)\frac{d}{T+d},
+\qquad d_{\rm needed}=T\frac{L}{n\log(2)-L}.
+$$
+
+If the only additional difference is a uniform fractional loss $q$ of productive daughter yield per division in the derivative, its expected multiplication per generation is $2(1-q)$. With an upper bound $d$ on the added time,
+
+$$
+q\ge\left[1-\exp\left(\frac{n\log(2)d-L(T+d)}{t}\right)\right]_+ .
+$$
+
+This yield is a model quantity. It can reflect loss of proliferative competence or nonproductive divisions. It cannot be read as a measured death rate or a chromosome-error probability. A fixed extra delay only once, an arresting subpopulation or changing cell state would require a different growth equation.
+
+### A scale from the same resistant line
+
+[Mueller Fig. 2G](https://cdn.ncbi.nlm.nih.gov/pmc/blobs/4b54/8403834/3f2980be2e48/pnas.2024055118fig02.jpg) plots reciprocal normalized CellTrace Violet intensity, three replicates per condition. In the day-five KP1-R6 panel zero and 400 are at rows 598 and 528. The treated and vehicle points near column 706 are around rows 524 and 513, giving roughly 420 and 490. With stable dye, unbiased sampling, symmetric partition, negligible loss and no measurement floor, the treated scale would correspond to $\log_2(423)\simeq8.72$ divisions. A reciprocal population-mean fluorescence is a proxy. The graph supplies neither the matched deletion control nor the actual division histories on the viability plates. The [calculation](../../src/cx006_budget.py) varies $n$ over 6, 8, 9, 10 and 12 in addition to this proxy.
+
+Compare to the pooled **6.90 min** extra time to anaphase after MATCAP RNAi in control U2OS cells in [Girão et al.](https://doi.org/10.1038/s41467-024-54155-8). This is a different perturbation in a different cell line. It sets an empirical scale only. Depleting MATCAP and losing STMN2 in the presence of excess MATCAP could have very different consequences. A delay to anaphase may not extend the whole cycle by the same amount.
+
+| At 8.72 divisions | Deletion 1 | Deletion 2 |
+|---|---:|---:|
+| Observed log signal contrast | 0.557 | 0.471 |
+| Extra time needed per cycle | 84 min | 70 min |
+| Time needed with ±0.05 adverse reading per signal | 55 min | 43 min |
+| Time needed with ±0.10 adverse reading per signal | 28 min | 18 min |
+| Productive yield loss needed at 6.90 min, central | 5.7% | 4.7% |
+| Same yield loss, ±0.10 | 1.7% | 0.9% |
+
+A **pure delay** of 6.90 minutes requires about 29.4 and 27.0 effective divisions within five days at the central readings. Even at 12 divisions with ±0.10 reading allowances, the required delays are 14.8 and 9.5 minutes. An effect expressed through loss of productive daughters can be much smaller per generation. Conversely, an unmeasured $gW_D/W_R$ of 1.66 or 1.52 at the central readings would close the entire gap above the benchmark delay. At ±0.10 these factors fall to 1.16 and 1.08. This is why simultaneous division, vehicle, outgrowth and error measurements are discriminating.
+
+[All bounds](../../results/cx006/cycle_limits.tsv) · [Time versus yield](../../results/cx006/cycle_sensitivity.tsv)
+
+### Variable cycle times
+
+The constant-cycle result has a distributional extension. In a stable, age-dependent branching process let $C$ denote a positive reference cycle duration and $D\ge0$ an added delay, possibly correlated with $C$. Let the balanced growth rates be $r$ and $r'=r-G/t>0$. Assume the same cycle law apart from $D$, independent renewal at each generation and a constant relative yield factor $1-q$. The Euler–Lotka equations are
+
+$$
+2E[e^{-rC}]=1,\qquad 2(1-q)E[e^{-r'(C+D)}]=1.
+$$
+
+Define $E_*[Z]=2E[e^{-rC}Z]$. This weighting favors earlier reproduction. By Jensen's inequality,
+
+$$
+-\log(1-q)=\log E_*[e^{(G/t)C-r'D}]
+\ge (G/t) E_*[C]-r'E_*[D].
+$$
+
+For pure delay this requires $E_*[D]\ge G E_*[C]/(rt-G)$. For constant $C=T,D=d$ equality recovers the first result. Under heterogeneity the relevant mean is tilted, and replacing it by $t/n$ need not be conservative. For example, at a fixed $r$, let $C$ have support near zero and very far above $1/r$ with weights chosen to satisfy the first equation. Then $E_*[C]$ can approach zero. Finite follow-up, nonstationary drug response and altered entry into division further limit numerical transport. Divisions and losses during the actual observation window resolve more than an endpoint ATP signal alone.
