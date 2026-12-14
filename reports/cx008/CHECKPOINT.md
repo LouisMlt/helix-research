@@ -75,3 +75,7 @@ Driver and independent checks verified at `c7e2cca`. Run `bash scripts/cx008-not
 ## Source map and prior art
 
 Research note verified at `fdf9ed0`. [Replay instructions and source map](reproduction.md) include all three hashes, licensing and cell ranges. The extended prior-art check includes Pisa et al. on actual acquired resistance to CENP-E inhibition. HTTP totals 7,414,832 bytes across 74 requests, under 75 CPU seconds. Historical predictions match all three frozen tables exactly. Next finalize report, manifest and clean replay.
+
+## Full scientific release candidate
+
+Source map verified at `f93f012`. [Scientific report](scientific-report.md), [note](note.pdf), figures, code and manifest ready. Next recreate CX-008 results and note in a clean single-branch clone from GitHub with digest-verified Z, C and cinpm, run the tests and all five manifests, compare remote heads and check for workflow runs.
