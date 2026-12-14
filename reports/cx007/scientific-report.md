@@ -260,7 +260,7 @@ Adaptation, integrated responses [14,15] and stathmin-family involvement in taxa
 11. Deng and Mitchison. [STMN2 as a membrane regulator or tubulin effector](https://doi.org/10.1002/bies.70200), perspective abstract.
 12. Roy et al. [OptoTAT and acetylation-dependent GEF-H1 release](https://doi.org/10.1083/jcb.202508095).
 13. Asensio-Juárez et al. [Paclitaxel, GEF-H1 release and NM2 contraction](https://doi.org/10.1002/1878-0261.70333).
-14. Gupta et al. [Cumulative dose responses for adapting biological systems](https://doi.org/10.1098/rsif.2024.0877).
+14. Gupta and Sontag. [Cumulative dose responses for adapting biological systems](https://doi.org/10.1098/rsif.2024.0877).
 15. Andrews et al. [Biochemical integral feedback and neutral stability](https://doi.org/10.3389/fsysb.2026.1945919).
 16. Li et al. [Stathmin-family control of microtubule dynamics and paclitaxel resistance](https://doi.org/10.3389/fonc.2026.1940719), review.
 17. Charnes and Cooper. [Programming with linear fractional functionals](https://doi.org/10.1002/nav.3800090303).

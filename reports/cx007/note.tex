@@ -1,0 +1,146 @@
+\documentclass[a4paper,11pt]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,tabularx,xcolor,microtype,fancyhdr}
+\usepackage[margin=21mm,top=22mm,bottom=22mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{102D40}
+\definecolor{blue}{HTML}{0068A4}
+\definecolor{sea}{HTML}{00766D}
+\definecolor{slate}{HTML}{496477}
+\definecolor{light}{HTML}{EDF5F7}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,
+ pdftitle={When does STMN2 loss begin?},
+ pdfsubject={Competing models of protein turnover, actin signaling and growth}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{blue}HELIX\quad\color{slate}Quantitative biology}
+\fancyhead[R]{\sffamily\small\color{slate}Molecular mechanisms\quad / \quad CX-007}
+\fancyfoot[L]{\sffamily\small\color{slate}Research note\quad / \quad 14 December 2026}
+\fancyfoot[R]{\sffamily\small\color{slate}Helix research\quad\textbf{\thepage}}
+\renewcommand{\headrule}{\color{blue}\hrule width\headwidth height .6pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\arraystretch}{1.15}
+\raggedbottom
+\newcommand{\topic}[1]{\par\pdfbookmark[1]{#1}{page\thepage}\noindent{\color{ink}\sffamily\bfseries\fontsize{19}{22}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\subt}[1]{\par\medskip{\sffamily\bfseries\color{blue}\large #1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\band}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\art}[1]{\par\noindent\includegraphics[width=\linewidth]{../../results/cx007/#1.pdf}\par}
+\newcommand{\repo}[2]{\href{https://github.com/LouisMlt/helix-research/blob/cx007/mechanistic-model-discovery/#1}{#2}}
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{The prediction}{overview}
+{\sffamily\bfseries\fontsize{25}{28}\selectfont When does STMN2 loss begin?\par}
+{\sffamily\large\color{sea}Three tests of turnover, signal transmission and genotype effects\par}
+\vspace{1.5mm}
+
+\lead{The unsampled first hour.} A protein protected by soluble tubulin can disappear rapidly after paclitaxel treatment [3]. Does loss start immediately, or does a population enter a sequence of clearance steps? The published one-, two- and four-hour observations permit both explanations at modest reading allowances. They predict different early behaviour.
+
+\band{\textbf{Prediction for induced human neurons.} At ten minutes, rapid equilibrium permits at most 85.5\% of starting STMN2. A synchronized two-stage model gives 92.1--95.3\%. These are conditional limits on an unmeasured signal, with later plot readings allowed to vary by five percentage points each. No rate was borrowed from U2OS.}
+
+\art{turnover}
+{\small\lead{Figure 1.} We read normalized means from Deng et al. [3, Fig.~3]. The left-hand chase panel uses STMN2-V5, with both bands included. Shaded blue in C spans every admissible equal-rate, two-stage model with an unknown stationary fraction. D shows what happens when some molecules start in stage two. A negative margin loses the guarantee of separation.\par}
+
+\lead{Interpretation.} A delayed signal could reflect onset of translation arrest. A stationary two-stage stock already has half its labile molecules in the second state, erasing the gap. The early result would probe synchronization, without establishing how a resistant tumour responds to paclitaxel.
+
+\newpage
+\topic{A bound that survives heterogeneous protection}
+Let $S(0)=1$ and write $m=S(1)$, $v=S(2)$ and $w=S(4)$ in hours. With a fixed soluble pool $U=F+2C$ and fast binding $C=A(F/K)^2$, the free protein concentration is $A=CK^2/(U-2C)^2$. It increases convexly in complex concentration $C$. Hence $C$ increases concavely with total protein $A+C$. Normalize concentrations consistently.
+
+\subt{A second log-convex quantity}
+When the complex is no less stable than unbound protein, $0\le d_C\le d_A$, the loss
+\[
+J=-\dot S=L(S)=d_A S-(d_A-d_C)C(S)
+\]
+is an increasing convex function of stock with $L(0)=0$. Both $\partial_t\log S=-L(S)/S$ and $\partial_t\log J=-L'(S)$ increase as $S$ falls. Positive mixtures and translated time integrals preserve log-convexity by H\"older's inequality. Stationary offsets contribute no loss. Thus the hourly losses $D_i=S(i)-S(i+1)$ obey $D_{i+1}/D_i\ge D_i/D_{i-1}$.
+
+\lead{Eliminate the third hour.} With $r=(m-v)/(1-m)$, one has $v-w=D_2+D_3\ge (m-v)(r+r^2)$. Log-convexity of $S$ supplies the other side,
+\[
+\boxed{m^2\le v\le m,\qquad v^3/m^2\le w\le v-(m-v)(r+r^2).}
+\]
+For mixtures of constant rates, the one-hour retention $X$ has moments $m,v,w$ of orders $1,2,4$. Distributions supported on $\{0,v/m\}$ and $\{r,1\}$ attain the two boundaries in closure [10]. Their mixtures fill the interval. These rates are special cases of heterogeneous protection when $d_C=d_A$. With this heterogeneity the regions coincide.
+
+\subt{A ceiling is not a rejection}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Reading [3] & $m$ & $v$ & $w$ & Ceiling & Required shift & Ten-min gap\\
+\midrule
+U2OS, paclitaxel & .455 & .236 & .196 & .112 & .0189 & .0425\\
+Neurons, paclitaxel & .342 & .120 & .064 & .020 & .0108 & .0651\\
+U2OS, 4D mutant & .550 & .349 & .335 & .218 & .0250 & .0236\\
+\bottomrule
+\end{tabular}
+\end{center}
+The shift is the minimum absolute allowance on each normalized observation for compatibility. Every Fig.~3 trajectory can fit within its approximate SD box. The mutant comparison is exploratory. The retrieved chase panel does not state the paclitaxel concentration. The separate fractionation dose cannot be assumed.
+
+\subt{How the early predictions were obtained}
+For a labile fraction $a$ entering $n$ equal-rate transitions, $1-S(t)=aG_n(kt)$ with $G_n$ the unit-rate gamma CDF. Intersect the interval of losses divided by $G_n(kt)$ across times with $[0,1]$. For $t>s$, $G_n(kt)/G_n(ks)$ decreases with $k$, so pairwise comparisons give a rate interval and its endpoints give the early extrema. For the stationary class $S(t)\le (m+.05)^t$ before one hour. Varying either initial stage occupancy or a strongly unequal rate ratio can eliminate separation.
+
+\newpage
+\topic{A response too small for a shared concave law}
+\lead{A quantitative prediction with known qualitative direction.} The PEtab Select search [5] used six nocodazole experiment means to calibrate eight models. All forecasts were stored before opening the numerical paclitaxel actin responses in HT1080 [4]. The wild-type gate scored best at 0.0705 log RMSE. The switch (0.0958) and proportional bulk model (0.1490) met the same practical tolerance. One-run omissions changed the leader.
+
+\art{signaling}
+{\small\lead{Figure 2.} Actin was measured one hour after treatment. The live-cell input covers 4--30 minutes. The Hill examples in C use test values. D is an unobserved prediction after aligning separate imaging panels. Only the first comparison was scored prospectively.\par}
+
+\lead{An order argument.} At every included frame, the knockout trace satisfies $k_i\ge q w_i$ relative to wild type with $q=0.35448$. Thus for a common increasing concave map with zero baseline, $F(k)\ge F(qw)\ge qF(w)$. The largest observed knockout log actin change divided by the smallest wild-type change is only 0.11064. Gain alone would require $g_K/g_W\le0.3122$.
+
+\lead{Challenge at the cell level.} Optimizing over all concave nondecreasing responses to clipped single-cell average changes gives at least 1.230-fold knockout actin, versus an observed maximum of 1.052. But unrestricted monotone responses to signed changes allow a low-dose range extending to 1.270. A decisive test needs matched distributions and histories, beyond matching pooled means.
+
+\newpage
+\topic{One growth law can give opposite signs}
+\lead{Conditional mechanism.} STMN2 supports resistance to EPZ015666 in murine KP1-R6 yet increases its relative sensitivity to paclitaxel [1]. If cells need a particular free dimer supply, the same buffering action can help at high availability and hurt at low availability. The optimum and both drug-driven changes remain hypothetical.
+
+\art{buffer}
+{\small\lead{Figure 3.} The drawing is schematic. The stable fraction can affect both availability and memory. In B, advantage is an absolute log growth difference divided by a common cost scale. In C, the total soluble pool recovers immediately at time two. The protein stock recovers later.\par}
+
+\lead{Location of the minimum.} Scale concentration by $K$ and time by $1/d_A$. For constant synthesis $p>0$, relative bound loss $\rho=d_C/d_A$ and $\dot S=p-A-\rho C$, the steady state gives
+\[
+h(F)=2C=\frac{2pF^2}{1+\rho F^2},\qquad U=F+h(F).
+\]
+With deletion free supply $U$ and quadratic cost about $F_*$, the scaled genotype gap is $G=(U-F_*)^2-(F-F_*)^2$. Since $\tfrac12\,dG/dF=h+h'(U-F_*)$, its sole minimum satisfies
+\[
+\boxed{F_*=U_{\min}+\tfrac12 F_{\min}(1+\rho F_{\min}^2)}.
+\]
+The right side increases strictly. The nontrivial sign change occurs later at $U+F=2F_*$. Access to either landmark requires a sufficiently wide range of soluble tubulin.
+
+\newpage
+\topic{How the hypotheses could fail}
+\subt{1 \quad Test the timing control first}
+The two-hour reference half-life [3] predicted the reserved U2OS and neuron control panels more closely (RMSE 0.075 and 0.036) than transferring their other measured control curves (0.117 and 0.139). The reference uses prior information about the targets. Even control trajectories show delayed behaviour. A common shift of assay onset could mimic staged removal. An early test needs a matched translation-block control and a linear readout of pre-existing material.
+
+\subt{2 \quad Separate adaptation from a static sensor}
+At constant synthesis, subtract the initial steady balance. With $I_X=\int_0^t(X-X_0)\,ds$,
+\[
+I_A+\rho I_C=S(0)-S(t).
+\]
+This tolerates finite binding rates. If $S$ returns to baseline and $I_C\ne0$, the signed ratio $-I_A/I_C$ gives the relative loss coefficient in the two-class model. Under rapid equilibrium a downward step of $U$ raises the free protein fraction. For $\rho<1$ the stock falls and restoring $U$ sends free STMN2 below baseline. Additional synthesis or an unmeasured membrane pool could violate this prediction.
+
+\subt{3 \quad Test growth independently of the reporter}
+For each treatment relative to its vehicle let $X,Y$ be differences in time averages of $F_D^2-F_R^2$ and $F_D-F_R$ for deletion and resistant cells. The daily log count contrast obeys $L=\alpha X-2\alpha F_*Y$. Two noncollinear observations determine both coefficients. A third has to satisfy $\det[X,Y,L]=0$ after allowing for measurement error.
+
+The apparent mouse response-ratio upturn disappears at a reading allowance of 0.0144. If there is no absolute disadvantage at 10\,nM paclitaxel, vehicle signal must favour R6 by at least 1.65 or 2.06 relative to each derivative at central readings. RealTime-Glo can vary per cell. Human screens [2] start at 100\,nM under different selection. Neither source identifies a tubulin optimum.
+
+\band{\textbf{Boundary of inference.} Catalysis and recruitment by MATCAP are distinct [6--8]. The experiments do not establish a tumour-level mediator. No predicted change in protein abundance, actin, or normalized viability establishes a treatment benefit.}
+
+\subt{Selected sources and calculation record}
+{\small Numbers follow the \repo{reports/cx007/scientific-report.md}{full scientific report}. Each citation links to the source.\par
+[1] \doi{10.1073/pnas.2024055118}{Mueller et al., KP1 resistance and collateral sensitivity.}\quad
+[2] \doi{10.3390/biom16081198}{Fu et al., human screens.}\par
+[3] \doi{10.1083/jcb.202502192}{Deng et al., STMN2 turnover.}\quad
+[4] \doi{10.1038/s41556-026-02079-4}{Meiring et al., GEF-H1 and actin.}\quad
+[5] \doi{10.1371/journal.pcbi.1014774}{Pathirana et al., PEtab Select.}\par
+[6,7] Yang et al., \doi{10.1093/jmcb/mjag008}{methylation} and \doi{10.1038/s41467-026-75440-8}{recruitment}.\quad
+[8] \doi{10.1038/s44318-026-00772-6}{Yue et al., lattice chemistry.}\par
+[9] \doi{10.1016/j.cell.2016.09.015}{McShane et al., age-dependent protein degradation.}\quad
+[10] \doi{10.1007/978-3-319-64546-9}{Schm\"udgen, The Moment Problem.}\par
+\repo{reports/cx007/protocol.md}{Locked comparison}\quad
+\repo{reports/cx007/reproduction.md}{Reproduction and numerical tolerances}\quad
+\repo{reports/cx007/sources.tsv}{Input hashes}\par}
+\end{document}

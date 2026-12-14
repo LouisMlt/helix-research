@@ -65,3 +65,7 @@ Sections 1–2 preserve the status of the starting phenotype, early-time predict
 ## Complete synthesis after verified fabab77
 
 The [report](scientific-report.md) now includes the frozen eight-way comparison, the distributional counterexample, the sign theorem, the comparison table and numbered scientific references. Next complete the LaTeX companion, manifest and clean replay. Head link and verification will be reported after the final push.
+
+## LaTeX companion after verified af67c01
+
+Five-page [research note](note.pdf) built with `bash scripts/cx007-note.sh` and inspected visually. No overfull boxes. Includes all three figures, central proofs, calibration and principal failure cases. All new scientific scripts are tested. Next audit manifest, links and numerical files from a new checkout of the remote, then compare branch heads.
