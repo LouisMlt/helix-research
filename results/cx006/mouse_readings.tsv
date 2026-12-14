@@ -24,3 +24,6 @@ C	recovery	vehicle_P	count	3908.794788	NA
 C	recovery	E_E	count	4560.260586	1954.397394
 C	recovery	E_P	count	521.1726384	NA
 C	recovery	E_EP	count	260.5863192	NA
+E	left	R6	P_low	0.5700934579	0.05607476636
+E	right	R6	P_low	0.5714285714	0.05714285714
+E	left	D1	P_low	1	0.2523364486

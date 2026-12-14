@@ -75,8 +75,11 @@ def independent_lp(low, high):
         j = n+i*m+g
         row = np.zeros(dim)
         row[[i, j]] = 1
-        rows.extend([row, -row])
-        rhs.extend([high[i, g], -low[i, g]])
+        if np.isfinite(high[i, g]):
+            rows.append(row)
+            rhs.append(high[i, g])
+        rows.append(-row)
+        rhs.append(-low[i, g])
         if i:
             row = np.zeros(dim)
             row[j-m], row[j] = 1, -1
@@ -101,6 +104,36 @@ class SharedPath(unittest.TestCase):
                 intervals = costs(v, order, "log_day", e+diff)
                 self.assertEqual(independent_lp(*intervals), diff > 0)
                 self.assertEqual(solve(*intervals) is not None, diff > 0)
+
+    def test_lower_dose_missing_arm_and_all_scales(self):
+        rows = read("low_dose_orders")
+        self.assertEqual(len(rows), 18)
+        for row in rows:
+            order = tuple(row["order"].split("<"))
+            v = signals(("R6", "D1", "D2"), order)
+            idx = order.index("P_low")
+            self.assertEqual((v[0][idx, 2], v[1][idx, 2]), (0, 1))
+            for delta in (-.0001, .0001):
+                e = float(row["min_allowance"])+delta
+                interval = costs(v, order, row["scale"], e)
+                self.assertEqual(independent_lp(*interval), delta > 0)
+        self.assertEqual(sum(int(r["fits_010"]) for r in rows if r["scale"] == "log_day"), 0)
+
+    def test_three_condition_contrast_and_excursions(self):
+        row = read("low_dose_certificate")[2]
+        self.assertEqual(row["anchor_error"], "0.1")
+        # Directly from pixel coordinates and time horizons.
+        early = log(.9/(60/105+.1))/4
+        gap = log((90.5/122.5-.1)/(56.5/122.5+.1))/5
+        later = -log(92.5/105-.1)/4
+        self.assertAlmostEqual(early+gap-later, float(row["low_before_E_before_P"]))
+        ratios = [r for r in read("low_dose_excursion") if r["anchor_error"] == r["low_error"] == "0.1"]
+        self.assertEqual(len(ratios), 2)
+        for r in ratios:
+            d = float(r["min_upward_change"])
+            self.assertGreater(d, 0)
+            self.assertAlmostEqual((float(r["upper_R"])+d)/(float(r["lower_D"])-d),
+                                   float(r["required_ratio"]))
 
     def test_sharp_anchor_thresholds_by_direct_roots(self):
         r, d, p, k = .7387755102, .4612244898, .4285714286, .880952381

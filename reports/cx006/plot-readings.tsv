@@ -24,3 +24,6 @@ figure	panel	version	group	role	x	y	y_zero	y_unit	upper_y	lower_y	comment
 5	C	recovery	E_E	count	210	399	416.5	263	392	407	continued EPZ
 5	C	recovery	E_P	count	253	414.5	416.5	263	NA	NA	sequential only, no E_vehicle control
 5	C	recovery	E_EP	count	295	415.5	416.5	263	NA	NA	continued EPZ plus paclitaxel, near axis
+4	E	left	R6	P_low	494	298	359	252	292	304	near 1 nM, midpoint of red caps
+4	E	right	R6	P_low	684	299	359	254	293	305	same red reference replotted at 1 nM
+4	E	left	D1	P_low	494	252	359	252	225	279	near 1 nM, midpoint of wide blue caps

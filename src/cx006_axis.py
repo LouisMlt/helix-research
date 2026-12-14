@@ -14,6 +14,9 @@ def signals(genes, conditions):
     lo, hi = np.empty((len(conditions), len(genes))), np.empty((len(conditions), len(genes)))
     for i, d in enumerate(conditions):
         for j, g in enumerate(genes):
+            if (d, g) == ("P_low", "D2"):
+                lo[i, j], hi[i, j] = 0., 1.
+                continue
             x = [float(r["value"]) for r in data if r["group"] == g and r["role"] == d]
             check(len(x) == (2 if g == "R6" else 1), "Drawings changed")
             lo[i, j], hi[i, j] = min(x), max(x)
@@ -136,5 +139,57 @@ def analyze():
     table("synthetic_axis_witness", witness)
 
 
+def lower_dose():
+    # The first clone and R6 near 1 nM are sufficient. Leave D2 unrestricted
+    # at this dose to avoid leaning on a supravehicle measurement.
+    conditions = ("P_low", "E", "P")
+    a, b = signals(("R6", "D1", "D2"), conditions)
+    ordering = []
+    for perm in permutations(range(3)):
+        order = tuple(conditions[k] for k in perm)
+        for scale in ("log_day", "log", "linear"):
+            eps = threshold((a[list(perm)], b[list(perm)]), order, scale)
+            ordering.append(dict(order="<".join(order), scale=scale,
+                                 min_allowance=eps, fits_010=int(eps <= .1)))
+    table("low_dose_orders", ordering)
+
+    # Three certificates cover all six orders, even if increasing dose does
+    # not increase the latent process. Give the 1 nM points a separate allowance.
+    guard, excursion, checks = [], [], []
+    readings = read("mouse_readings")
+    spans = np.array([[max((float(r["visible_half_span"]) for r in readings
+                           if r["role"] == d and r["group"] == g), default=0.)
+                       for g in ("R6", "D1", "D2")] for d in conditions])
+    for e, h in ((0., 0.), (.05, .05), (.10, .10), (.10, .12), (.10, .15),
+                 (.10, .20), (.10, spans[0, 1]), ("visible", "visible")):
+        errors = spans if e == "visible" else np.full(a.shape, e)
+        if e != "visible":
+            errors[0] = h
+        low, high = costs((a, b), conditions, "log_day", errors)
+        feasible = [p for p in permutations(range(3))
+                    if solve(low[list(p)], high[list(p)]) is not None]
+        checks.append(dict(anchor_error=e, low_error=h, possible_orders=len(feasible),
+                           orders=",".join("<".join(conditions[i] for i in p)
+                                           for p in feasible) or "none"))
+        # P <= E, E <= P_low, or P_low <= E <= P.
+        guard.append(dict(anchor_error=e, low_error=h,
+                          P_before_E=low[2, 0]-high[2, 2]-high[1, 0],
+                          E_before_low=low[1, 1]-high[1, 0]-high[0, 1],
+                          low_before_E_before_P=low[0, 0]-high[0, 1]+low[1, 2]-high[1, 0]-high[2, 2]))
+        for side, k, upper, lower in (("below", 1, 1., a[0, 1]-errors[0, 1]),
+                                      ("above", 2, b[0, 0]+errors[0, 0], a[2, 2]-errors[2, 2])):
+            # An excursion of at most d in any response gives H <= (upper+d)/(lower-d).
+            target = ((a[1, 0]-errors[1, 0])/(b[1, k]+errors[1, k]))**.8
+            excursion.append(dict(segment=side, anchor_error=e, low_error=h, clone=f"D{k}",
+                                  required_ratio=target, upper_R=upper, lower_D=lower,
+                                  monotone_max=upper/lower,
+                                  min_upward_change=max(0., (target*lower-upper)/(1+target))))
+    table("low_dose_robustness", checks)
+    table("low_dose_certificate", guard)
+    table("low_dose_excursion", excursion)
+
+
+
 if __name__ == "__main__":
     analyze()
+    lower_dose()

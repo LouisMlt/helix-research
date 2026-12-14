@@ -20,6 +20,13 @@ def measures(images):
             img = images[r["figure"]]
             region = img[round(y)-2:round(y)+3, int(x)-2:int(x)+3]
             check(region.shape == (5, 5, 3) and np.min(region) < 200, "Missing mark")
+            if r["role"] == "P_low":
+                for pos in ("upper_y", "lower_y"):
+                    y0 = int(r[pos])
+                    stripe = img[y0-1:y0+2, int(x)-1:int(x)+2]
+                    channel = 0 if r["group"] == "R6" else 2
+                    check((stripe[..., channel]-stripe[..., 2-channel]).max() > 40,
+                          "Missing low-dose cap")
             mult = (40000 if r["role"] == "count" else 1)/(zero-unit)
             sd = (float(r["lower_y"])-float(r["upper_y"]))*mult/2 if r["upper_y"] != "NA" else "NA"
             rows.append(dict(panel=r["panel"], version=r["version"], group=r["group"],
