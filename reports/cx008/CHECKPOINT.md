@@ -11,3 +11,7 @@ Initially inspect article metadata, methods and table schemas. Before opening re
 Cumulative limits for this round are 50,000,000 bytes of new scientific transfers and 900 CPU seconds, no GPU or additional spending. Initial cgroup usage 285,958,921 µs. Reuse the earlier scientific environment if available. Preserve source identifiers, licenses, hashes and reductions without committing raw publisher data.
 
 To resume, clone the branch, read this file and compare `git rev-parse HEAD` with `git ls-remote origin refs/heads/cx008/phenotype-model-discovery`. Run `sha256sum --quiet -c reports/checksums reports/cx003/SHA256SUMS reports/cx006/SHA256SUMS reports/cx007/SHA256SUMS` from the repository root. Next inspect public phenotype sources with a bounded feasibility search.
+
+## Source decision
+
+[Inventory](inventory.md) selected Zhou S1 Data and Tucker supplement 14. About 4.33 MB of metered access including metadata, under 15 cgroup CPU seconds elapsed. No numerical test outcomes inspected. Download ledger keys Z and C outside the clone and verify their hashes. Next lock the two tests before reading any outcomes.
