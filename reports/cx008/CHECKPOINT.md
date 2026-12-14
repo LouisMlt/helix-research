@@ -39,3 +39,7 @@ A verified at `5812290`. Run `python -m src.cx008_select /path/to/cache`. Eight 
 Numerical predictions verified remotely at `d98d83b` before opening reserved outcomes. Run `python -m src.cx008_score /path/to/cache`. [A scores](../../results/cx008/inheritance_scores.tsv) favor early and anaphase mixtures on arm means but deletion is sensitive. [B scores](../../results/cx008/combination_scores.tsv) put ≥2 and one-loss within 2 pp of one another, MAE 2.21 and 2.63 pp vs additive 12.83 pp. Large between-movie ranges. No clinically calibrated prediction. B is conditional on measured inputs.
 
 Next challenge the two laws in a separately sealed shorter Cal51 paclitaxel block (Scribano 6O, numerical outcomes still unseen). Explore structural restrictions and alternatives, review prior art, quantify reuse and heterogeneity, illustrate and verify. No new transfers, under 35 CPU seconds.
+
+## Follow-up lock
+
+First evaluation verified at `346d3fa`. [Freeze 2](transport.md) specifies the Scribano Cal51 challenge, including alternatives and unknown observation time. No numerical Scribano intervention values opened. Next read only the declared inputs in cinpm, verify its digest and push predictions.
