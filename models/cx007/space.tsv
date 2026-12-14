@@ -1,0 +1,9 @@
+model_subspace_id	model_subspace_petab_yaml	gain	sigma	use_bulk	use_gate	use_difference	use_switch	use_loss	use_stress	use_polymer
+bulk	problem.yaml	estimate	estimate	1	0	0	0	0	0	0
+gate	problem.yaml	estimate	estimate	0	1	0	0	0	0	0
+difference	problem.yaml	estimate	estimate	0	0	1	0	0	0	0
+switch	problem.yaml	estimate	estimate	0	0	0	1	0	0	0
+loss	problem.yaml	estimate	estimate	0	0	0	0	1	0	0
+stress	problem.yaml	estimate	estimate	0	0	0	0	0	1	0
+polymer	problem.yaml	estimate	estimate	0	0	0	0	0	0	1
+null	problem.yaml	0	estimate	0	0	0	0	0	0	0

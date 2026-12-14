@@ -16,3 +16,4 @@ stoch	2026-12-14	GET	200	0	13454	494	322	3f05633353481ddb0e7dec00ffae8b221506ba0
 pulse	2026-12-14	GET	0	28	0	71	250	NA	https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28stathmin+OR+STMN2%29+AND+%28tubulin+autoregulation+OR+tubulin+sequestration%29+AND+%28adaptation+OR+model%29&format=json&pageSize=15
 rho	2026-12-14	GET	200	0	13819	495	222	2c1abc2a8aa4506d8b8d233baaec6d99ce6db9f190af16c84b38e8439b5ce5ef	https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28paclitaxel+AND+%22GEF-H1%22+AND+%28F-actin+OR+discodermolide+OR+nocodazole%29%29&format=json&pageSize=15
 prmt	2026-12-14	GET	0	28	0	71	193	NA	https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28STMN2+OR+SCG10%29+AND+%28PRMT5+OR+MTAP+OR+MATCAP%29&format=json&pageSize=15
+selpaper	2026-12-14	GET	0	28	0	71	175	NA	https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A10.1371%2Fjournal.pcbi.1014774&format=json&pageSize=15

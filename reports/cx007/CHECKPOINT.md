@@ -11,3 +11,7 @@ All 109 parent manifest checks passed with `sha256sum --quiet -c reports/cx006/S
 ## Source inventory after verified dcaa3f2
 
 Appendix A matches the superseding downloaded CX-006 report verbatim. See [evidence](evidence.tsv) and [access](access.tsv). Deng Fig. 3A–C and published prose have been seen. The Meiring source workbooks for Fig. 2 and Extended Data 2 have only been inspected for sheet and text labels. Numerical data in these sheets remain reserved. Goal is cross-drug prediction of F-actin from earlier RhoA readouts, alongside a separate test of protein turnover physics. PEtab Select 0.4.0, PEtab 0.8.2 and libSBML 5.22 were installed locally in an isolated environment. The base system lacks all three. No AMICI build. Next lock the exact switches, controls, estimands and loss. Approximately 1.4 MB of source traffic and under 60 CPU seconds so far. The public literature searches include unsuccessful queries.
+
+## Analysis freeze after verified d740d82
+
+[Protocol](protocol.md) fixes the eight models, log-normal working calibration on six independent-within-arm nocodazole experiment means and the error on whole paclitaxel conditions. Numeric workbooks remain unopened past text headers. New Deng control plots still reserved. Next implement PEtab v1 and the PEtab Select custom analytical adapter. Verify this freeze on the remote before extracting any reserved value. Environment probe via Python distribution metadata confirmed PEtab Select 0.4.0. Its top-level module lacks __version__.
