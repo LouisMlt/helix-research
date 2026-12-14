@@ -1,4 +1,39 @@
-# Mechanistic model discovery · working checkpoint
+# Mechanistic model discovery · completion and recovery
+
+**14 December 2026 · CX-007 · computational investigation complete.** The branch is `cx007/mechanistic-model-discovery`. The [verified scientific commit](https://github.com/LouisMlt/helix-research/commit/18a86b330a1bcd6c6ac1f1f301e52ee05ba1605a) is `18a86b330a1bcd6c6ac1f1f301e52ee05ba1605a`. This closing update changes only the checkpoint. Its own exact commit is available through `git rev-parse HEAD` and the remote comparison below. No merges or changes to the earlier branches.
+
+[Full report](scientific-report.md) · [LaTeX](note.tex) · [PDF](note.pdf) · [Code and source instructions](reproduction.md) · [Scientific manifest](SHA256SUMS) · [Data provenance](sources.tsv) · [Metering](provenance.md)
+
+## Result to carry forward
+
+The early turnover calculation predicts a ten-minute fraction at most 0.8554 under stationary protection and 0.9205–0.9527 under synchronized two-stage removal for induced neurons in the published paclitaxel chase. It is an experimental discriminator conditional on the readout, timing and initial state. No measurement at that time has been inferred. Early technical delays, initial occupancy and changing synthesis can eliminate the distinction. The signal study found no stable leader and the actin response cannot be transported into tumour survival. The growth minimum and undershoot are mathematical predictions. The mouse data do not establish free-pool displacements or a causal mediator. There is no new therapeutic nomination.
+
+The outstanding test is an independently timed, run-linked early retention comparison with matched onset and control information. To test the cancer explanation one needs actual free-pool histories, absolute growth and comparable vehicle signals. Retain the signed cell-distribution counterexample when testing any GEF-H1 gate. Prior observations on this branch must be treated as known in future rounds.
+
+## Independent checkout verification
+
+After pushing `18a86b3`, a new single-branch clone from GitHub had its entire generated `results/cx007` directory and `reports/cx007/note.pdf` moved aside. The commands below rebuilt both using the five hash-checked cached public inputs and the same installed reference environment. The full PEtab Select search and every numerical stage ran. All regenerated tables, figures and the PDF were byte-identical. Git reported a clean checkout. All 17 new and 49 inherited tests passed. SHA-256 checks passed for 9 original, 36 compensation, 109 causality and 81 discovery entries (235 total, some shared files). GitHub returned zero push workflow runs for the scientific commit. No CI success is asserted. Earlier raw analyses, acquisition of a new source cache and a separate environment installation were not repeated.
+
+```bash
+git clone --single-branch -b cx007/mechanistic-model-discovery https://github.com/LouisMlt/helix-research.git
+cd helix-research
+git rev-parse HEAD
+git ls-remote --heads origin refs/heads/cx007/mechanistic-model-discovery
+# Activate the environment specified in reproduction.md
+bash scripts/cx007.sh --fetch
+bash scripts/cx007-note.sh
+python3 -m unittest discover -s tests -v
+sha256sum --quiet -c reports/checksums reports/cx003/SHA256SUMS reports/cx006/SHA256SUMS reports/cx007/SHA256SUMS
+git status --short
+```
+
+Use `--input /path/to/cache` instead of `--fetch` for offline replay. The SHA-256 of `reports/cx007/SHA256SUMS` is `fd77193f19da44886bc4011c07184026980ab30db9248719ce59643b62c0d870`. The committed report digest is `7d802999611b54a0f6abb616a5f18428c9b2c121cc30daf1d099dec3401df9a0`.
+
+Cgroup usage at the end of replay was 256,327,057 µs against the initial 96,830,628 µs, a difference of 159.50 CPU seconds. Including checkpointing and packaging, reserve a conservative 180 s of the 900 s allocation. Scientific requests totalled 19,330,572 of 50,000,000 bytes including failed retrievals and excluding Git. Pip logs showed about 19.56 MB of distinct software archives including cache hits, with incomplete metadata and build traffic accounting. Additional monetary cost EUR 0, CPU only.
+
+## Chronological research log
+
+The entries below report the status at each earlier push. The completion record above supersedes the earlier next steps.
 
 14 December 2026. Branch `cx007/mechanistic-model-discovery` was absent at remote inspection. The verified parent is [3f4fe2a](https://github.com/LouisMlt/helix-research/commit/3f4fe2a826f3dbb104c13aa89c0f3129951305ef). Assignment SHA-256 `1b47f774164969062b09dae6cd89cfd0f02fac7d974e5bb176b7ddaf05cb10eb`. No change to other branches or prior reports.
 
