@@ -47,3 +47,7 @@ First evaluation verified at `346d3fa`. [Freeze 2](transport.md) specifies the S
 ## Shorter-window predictions locked
 
 Follow-up protocol verified at `8e098ca`. Run `python -m src.cx008_transport /path/to/cache` with cinpm added. [Sealed estimates](../../results/cx008/short_predictions.tsv) are 45.87% and 43.89% at 48 h. 6K sums support unconditional counts with discrepancies vs 6J of up to 14.2 pp. Both readings are locked. No 6O combination values opened. Next append `--score` after remote verification. Metered transfers 4,372,092 bytes, under 40 CPU seconds.
+
+## Follow-up score
+
+Predictions verified at `4a6e736` before opening 6O. Run `python -m src.cx008_transport /path/to/cache --score`. Observed 50.0% (range 45–57). Two-misalignment prediction 45.87%, one-loss 43.89%, additive 36.33%. The ≥2 error exceeds 5 pp under the alternative prevalence reading. [Results](../../results/cx008/short_scores.tsv). Next ask which causal interpretations survive, derive prospective contrasts, and verify. All reserved outcomes now known. No new transfers, under 40 CPU seconds.
