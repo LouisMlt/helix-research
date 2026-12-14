@@ -37,3 +37,7 @@ Run `python3 -m src.cx007_turnover --fetch`. [Proof and caveats](loss.md). Both 
 ## Control transfer after verified d26c3d8
 
 Same turnover command now includes Fig. 1. [Results](controls.md). The reference half-life beats cross-panel transfer in both systems. Three CHX control trajectories themselves challenge instant equilibration, preventing PTX-specific interpretation. Added post-inspection inhibitor overlap bounds. Next derive discriminating predictions for genotype contrasts and explicit dependence on the measurement model. Meter below 12 MB and 140 CPU seconds.
+
+## Staged turnover after verified 6227c79
+
+Run `python3 -m src.cx007_stages` after turnover. [Derivation](stages.md). Early measurements distinguish a synchronized two-step process from a large equilibrium family, even with separate rates and ±0.05 reading allowance. Partial advancement of the initial cohort erases separation. The scientific transfer meter is 18,968,358 bytes including the McShane accepted manuscript. CPU under 150 s since start. Next test an explicit physical mapping to the sign of genotype effects.

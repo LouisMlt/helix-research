@@ -69,3 +69,7 @@ cv5	2026-12-14	GET	200	0	32483	598	196	7e62d32fed7c27e332ca434f9b96384d17a2558d4
 mcpm	2026-12-14	GET	203	0	5590	431	94	3bb801eddaa9f52c2b8f83ea7206fd88b24b5aa615a8789e5af2913ae6bdfb9e	https://pubmed.ncbi.nlm.nih.gov/27720452/
 mcfull	2026-12-14	GET	403	0	6140	2321	151	041cc8622a58ab3a7167343d7c1381ef78d30c51d394054b3f1e4bc474087c0c	https://www.research.ed.ac.uk/files/27878104/Kinetic_analysis_of_protein_stability_reveals_age.pdf
 opt	2026-12-14	GET	200	0	160988	527	125	24bb9a56e7fc08f5aa3a30d1181d6e273ae6ad849df03ee3fc813bbb23056e54	https://pmc-oa-opendata.s3.amazonaws.com/PMC13004174.1/PMC13004174.1.xml
+mcalt	2026-12-14	GET	200	63	0	865	208	NA	https://edoc.mdc-berlin.de/16051/1/16051oa.pdf
+mc3	2026-12-14	GET	0	28	0	71	160	NA	https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A27720452&resultType=core&format=json
+mce	2026-12-14	GET	403	0	6144	2321	166	9cb5720d3b630624a12706f99af79d95f0af8faf1e630f5ebd23a456412e0121	https://www.research.ed.ac.uk/en/publications/kinetic-analysis-of-protein-stability-reveals-age-dependent-degrad/
+mcms	2026-12-14	GET	200	0	13357785	865	208	bd01ce0f77a3fea74cfdd9825cb94d7c6747692830f4a0d4bbf9db2c7f651661	https://edoc.mdc-berlin.de/16051/1/16051oa.pdf
