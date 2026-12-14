@@ -42,20 +42,22 @@
 
 In mouse lung cancer cells, \Mueller{} found that two \textit{Stmn2} deletion derivatives of the resistant line KP1-R6 lost resistance to EPZ015666 and became less sensitive to paclitaxel. Could both changes reflect one harmful process, such as excessive modification of spindle microtubules?
 
-\band{\lead{New conditional prediction.} If the drugs increase a single injury level with monotone clone responses on a daily log scale, the reported anchors require a substantial change to fit. At a ten-point reading allowance and with continuous exposure, a dose \emph{below} 10\,nM paclitaxel must give KP1-R6 an advantage over \emph{both} derivatives. At 10\,nM the observed ordering is the reverse.}
+\band{\lead{New conditional prediction.} If the drugs increase a single injury level with monotone clone responses on a daily log scale, the reported anchors require a substantial change to fit. Using only these two anchors with a ten-point reading allowance and continuous exposure, a dose \emph{below} 10\,nM paclitaxel must give KP1-R6 an advantage over \emph{both} derivatives. At 10\,nM the observed ordering is the reverse.}
 
 \includegraphics[width=\linewidth]{../../results/cx006/axis.pdf}
 
 {\small\lead{Figure 1.} In A the cost from a lower injury must fit inside the entire cost at a higher injury. B gives the minimum change on the original signal scale. In C both axes are logarithmic and express the ratios as four-day equivalents. The two estimates share the same R6 measurement. The green region comes from EPZ015666. Its occurrence on the paclitaxel curve is unverified.}
 
 \subt{What the conclusion depends on}
+\textbf{The lower-dose check on page 3 changes the result.} Adding the 1\,nM point raises the minimum allowance from 6.36 to 10.72 percentage points. All six orders fail at ten points on this scale. Alternative endpoint scales admit a fit.
+
 The analysis uses approximate plotted means in Fig.~4E,F of one study. Display uncertainty does not describe variation between experiments. The result tests a common response law. It does not identify MATCAP, resolve absolute survival or imply therapeutic benefit.
 \par\smallskip
 {\small\repo{reports/cx006/scientific-report.md}{Full report and evidence ledgers}\hfill
 \repo{reports/cx006/reproduction.md}{Calculations and reproduction}}
 
 \newpage
-\topic{The sharp constraint and its escape routes}
+\topic{The two-anchor constraint and its limits}
 Let $R$ be KP1-R6 and $D_1,D_2$ its deletion derivatives. The approximate vehicle-normalized signals $V$ and observation times $t$ in days are
 \begin{center}
 \begin{tabular}{@{}lrrrr@{}}
@@ -81,7 +83,7 @@ This is sufficient for two conditions. Set $c_i=\min_h b_{hi}$ and $c_j=0$, then
 With $\pm0.05$ per signal, $E$ first requires at least $0.0596$ per day in deletion 2 and $P$ provides at most $0.0463$. The reverse order requires $0.1379$ per day in R6 and $E$ provides at most $0.0746$. A change of $0.06356$ suffices for the first order. For the reverse it takes $0.10718$. A synthetic witness fits both doses and both high endpoints at $0.065$. Separate linear programs reproduced thresholds for all 24 orders of the four conditions.
 
 \subt{One dose must restore both contrasts}
-At $\pm0.10$, only $x_E<x_P$ survives on the daily scale. A continuous path from vehicle to $x_P$ must cross $x_E$ at some $p^\star<10$\,nM. The shared cost cancels. At this \emph{same} concentration,
+For the two anchors at $\pm0.10$, only $x_E<x_P$ survives on the daily scale. A continuous path from vehicle to $x_P$ must cross $x_E$ at some $p^\star<10$\,nM. The shared cost cancels. At this \emph{same} concentration,
 \[
  \frac{V_R(p^\star)}{V_{D_k}(p^\star)}
  =\left(\frac{V_R(E)}{V_{D_k}(E)}\right)^{4/5},\quad k=1,2.
@@ -90,6 +92,29 @@ This identity only needs the shared path and response scale once the ordering is
 \par\smallskip
 {\small\repo{reports/cx006/axis.md}{Proof for any number of conditions}\hfill
 \repo{results/cx006/axis_orders.tsv}{All orders and signal scales}}
+
+\newpage
+\topic{A lower dose tests the predicted reversal}
+\includegraphics[width=\linewidth]{../../results/cx006/low_dose.pdf}
+
+{\small\lead{Figure 1 continued.} The tick near 1\,nM paclitaxel ($L$) gives estimated signals of 0.57 and 1.00 for R6 and deletion 1. The second derivative is left unrestricted at this dose. The plotted half-span for deletion 1 is about 0.25. It describes dispersion around the marker. It supplies no joint confidence limit.}
+
+\subt{A test using three measured conditions}
+This exploratory check follows the two-dose analysis. At $\pm0.10$ the two anchors require $x_E<x_P$. If $x_E\le x_L$, then the first derivative would need a cost of at least $0.0392$ per day at $L$, yet its total cost can be at most $0.0263$. Thus only $x_L\le x_E\le x_P$ remains. Using $1,2$ for the deletion derivatives gives
+\begin{align*}
+(b_{RL}-b_{1L})+(b_{2E}-b_{RE})
+ &=f_R(x_L)-f_1(x_L)+f_2(x_E)-f_R(x_E)\\
+ &\le f_2(x_E)\le b_{2P}.
+\end{align*}
+Even allowing ten percentage points on each signal, the left side is at least $0.0991$ per day. The right side reaches only $0.0618$. This rules out the last order on this scale, regardless of continuity or the ordering of paclitaxel doses on the latent axis.
+
+\band{\lead{How robust?} The minimum change rises to 10.72 points. It falls to 8.78 on terminal log signal and 6.37 on linear inhibition. Keeping the original two anchors at ten points while widening only the new condition to 15 points also permits a fit.}
+
+\subt{Could the curves hide the crossing?}
+If the clone response functions are allowed to turn back, the continuous model with $x_E<x_P$ still needs the same intermediate ratios. At a ten-point allowance, at least one normalized signal would have to rise by about 2.4 points or more if the crossing occurs below 1\,nM, or 9.2 points or more if above it. The calculated bounds leave the occurrence of a rebound unresolved.
+\par\smallskip
+{\small\repo{reports/cx006/axis.md}{Proof and assumptions}\hfill
+\repo{results/cx006/low_dose_orders.tsv}{All six orders and three scales}}
 
 \newpage
 \topic{How much extra time would resistance cost?}

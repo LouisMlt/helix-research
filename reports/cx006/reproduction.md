@@ -23,7 +23,7 @@ source .venv/bin/activate
 python3 -m pip install -r environment/requirements-cx006.txt
 ```
 
-With the environment ready, the following commands retrieve only the verified scientific ranges missing from `build/raw/cx006`, recalculate the tables, run the targeted tests and regenerate all five figures.
+With the environment ready, the following commands retrieve only the verified scientific ranges missing from `build/raw/cx006`, recalculate the tables, run the targeted tests and regenerate all six figures.
 
 ```bash
 bash scripts/cx006.sh --fetch
@@ -76,7 +76,7 @@ The 13 **additional** files needed for offline use are listed below. All downloa
 | `g16`, `g18`, `g19`, `g22` | Meiring et al. Fig. 1, 3, 4 and Extended Data 4 workbooks. Use source experiment means where provided. Keep pooled summaries separate. |
 | `S3.xlsx` | Fu et al., Supplementary Material S3.xlsx. The [reader](../../src/cx006_transport.py) verifies the two ZIP ranges and workbook digest against the [prior ledger](https://github.com/LouisMlt/helix-research/blob/183a877ee9e735eaa38b896878430d100121f55a/reports/cx004/access.tsv). It checks both sheet headers, all 574 labeled differences in each, and two directional controls. Only the prespecified comparisons are emitted. |
 
-To replay just the ordered response analysis from committed summaries, run `python3 -m src.cx006_axis`. The [solver](../../src/cx006_axis.py) enumerates four-condition orders and returns an explicit synthetic example. [Independent tests](../../tests/test_cx006_response.py) check each threshold with separate linear programs solved by HiGHS through SciPy. Other tests include exact mixtures, enumeration of small partitions, two-profile determinants, timing and signal controls. [Figure code](../../src/cx006_response_figure.py) uses a convex hull in log-ratio coordinates to hold the R6 numerator in common. Rebuild the three new figures with `python3 -m src.cx006_response_figure`.
+To replay just the ordered response analysis from committed summaries, run `python3 -m src.cx006_axis`. The [solver](../../src/cx006_axis.py) enumerates two-, three- and four-condition orders and returns an explicit synthetic example. [Independent tests](../../tests/test_cx006_response.py) check each threshold with separate linear programs solved by HiGHS through SciPy. Other tests include exact mixtures, enumeration of small partitions, two-profile determinants, timing and signal controls. [Figure code](../../src/cx006_response_figure.py) uses a convex hull in log-ratio coordinates to hold the R6 numerator in common. Rebuild the four new figures with `python3 -m src.cx006_response_figure`.
 
 A checksum match verifies which source was read. Biological assumptions and manual readings still require review. No raw publisher figures, workbooks or per-cell source material are redistributed.
 

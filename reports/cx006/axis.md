@@ -73,3 +73,48 @@ $$
 The predicted lower bounds are 1.56 and 1.46 at the central readings (rounded), 1.35 and 1.27 with ±0.05, and 1.17 and 1.11 with ±0.10. The direction is opposite to the one at 10 nM. If $x_E>x_P$, an intermediate EPZ dose below 10 µM must instead give $V_{D_k}/V_R$ at least about 1.85 and 2.46 at the central readings, or 1.47 and 1.99 with ±0.05. These are mutually alternative predictions. The monotone per-day model only admits the former ordering at ±0.10. If $w_P/w_E$ differs from one, the exponent in the first equation acquires that factor. The opposite titration uses its reciprocal.
 
 The plotted points do not resolve a narrow intermediate reversal. A fitted monotone curve can obscure it. A common-dose reversal of **both** contrasts would be a necessary signature of the continuous shared-state model, subject to time and vehicle assumptions. Absence of both possible crossings across adequately resolved trajectories would challenge even a nonmonotone shared response. Simple drug-specific explanations do not require a crossing. Neither finding alone establishes a role for MATCAP.
+
+## A sub-anchor check changes the interpretation
+
+The preceding test uses the two anchors and, separately, two high endpoints. We subsequently inspected the plotted lower doses. The following is a **post hoc challenge using the same publication**. The [checkpoint](https://github.com/LouisMlt/helix-research/commit/b192fa6a7fc272226af681663186d168ca752245) records the approximate values and planned excursion test. The three-condition inequality was derived during that check.
+
+Let $L$ be paclitaxel at the $10^{-9}$ M tick between vehicle and $P$. The red caps at columns 494 and 684 give R6 readings 0.570 and 0.571. The blue caps at rows 225 and 279 in the left panel have midpoint 252, giving 1.00 for deletion 1. The [image check](../../src/cx006_anchors.py) verifies the cap colors. The first derivative's visible half-span is about 0.25, so it is important to distinguish an allowance for reading the mean from the dispersion shown in the figure. We deliberately allow deletion 2 **any** signal in $[0,1]$ at $L$, avoiding reliance on an apparent above-vehicle point. This relaxation favors a fit. Results use the [recorded coordinates](plot-readings.tsv) without fitting the drawn curves.
+
+### A stronger constraint that requires no interpolation
+
+An inconsistency already arises at these three measured conditions. Each order of the latent variable must fall in one of three cases. With $1,2$ indexing deletions and $R$ denoting R6, the following expressions must each be nonpositive in the indicated case.
+
+| Proposed injury order | Necessary residual | Most favorable residual at ±0.10, per day |
+|---|---|---:|
+| $P\preceq E$ | $b_{RP}-b_{2P}-b_{RE}$ | +0.00794 |
+| $E\preceq L$ | $b_{1E}-b_{RE}-b_{1L}$ | +0.01289 |
+| $L\preceq E\preceq P$ | $b_{RL}-b_{1L}+b_{2E}-b_{RE}-b_{2P}$ | +0.03732 |
+
+The first two are the pairwise tests above. For the third, cancel the common cost within each difference. Monotonicity and nonnegativity give
+
+$$
+\begin{aligned}
+b_{RL}-b_{1L}+b_{2E}-b_{RE}
+&=f_R(x_L)-f_1(x_L)+f_2(x_E)-f_R(x_E)\\
+&\le f_2(x_E)\le f_2(x_P)\le b_{2P}.
+\end{aligned}
+$$
+
+This combines the two deletion contrasts without comparing their absolute vehicle growth directly. It still assumes common ordering, inhibition relative to each vehicle, and the same clone response function per day. Each minimum is obtained by taking lower or upper interval ends according to the coefficient signs. At ±0.10, $0.07325+0.02589$ per day must fit within $0.06181$ per day. The contradiction is independent of whether the latent state increases with paclitaxel concentration. It needs no assumption of a monotone observed dose curve. A single clonally matched state ordering is enough.
+
+[Residuals](../../results/cx006/low_dose_certificate.tsv) · [All orders](../../results/cx006/low_dose_orders.tsv) · [Sensitivity](../../results/cx006/low_dose_robustness.tsv)
+
+Across all six possible orders, the minimum symmetric reading change rises to 0.10718. At that threshold $P\preceq E$ becomes possible, reversing the earlier two-anchor conclusion at ±0.10. Keeping $E\preceq P$ instead requires at least 0.11326. The alternative terminal log and linear scales require only 0.08778 and 0.06372 overall. If the two anchors keep ±0.10 but both $L$ readings receive ±0.15, two orders become possible. Using each visible half-span as an allowance still excludes all orders, but the closest residual is only 0.00292 per day. When R6 has two drawings we use the larger half-span. These are deterministic stress tests. No missing run-level variance or covariance is inferred.
+
+### How large a hidden reversal would be necessary?
+
+Retain $E\preceq P$ from the two anchors at ±0.10, continuity and the equality of relative effects at a common state. Relax monotonicity of $f_g$. Let $\delta$ be the largest upward change in any individual normalized paclitaxel response between ordered doses from vehicle through 10 nM. If a genotype ratio $H$ is required somewhere in an interval, the R6 signal there can be at most the earlier upper bound $U$ plus $\delta$. The derivative's signal can be no lower than the later lower bound $A$ minus $\delta$. Thus
+
+$$
+\delta\ \ge\ \max\{0,(HA-U)/(1+H)\}.
+$$
+
+- At or below 1 nM, $U=1$ from the R6 vehicle and $A=0.90$ from deletion 1 at $L$. The required ratio is at least about 1.170. This needs $\delta\ge0.0244$ approximately.
+- At or above 1 nM, $U=0.6714$ from R6 at $L$ and $A=0.7810$ from deletion 2 at $P$. The required ratio is at least about 1.109. This needs $\delta\ge0.0923$ approximately.
+
+Hence a narrow reversal hidden between points would require an actual upward excursion in at least one normalized response under those restrictions. The two numbers are alternative lower bounds depending on where the common state is reached. They are not direct estimates of an observed increase. A larger allowance at $L$ can eliminate the first restriction. [Full calculation](../../results/cx006/low_dose_excursion.tsv)

@@ -287,8 +287,52 @@ def joint():
     save(fig, "axis")
 
 
+def lower():
+    """Stress the two-anchor consequence against a sub-anchor paclitaxel reading."""
+    fig = plt.figure(figsize=(10.5, 4.65))
+    fig.text(.04, .918, "A lower paclitaxel dose challenges the shared mechanism", size=15, weight="bold")
+    fig.text(.96, .923, "CX-006", color=RED, ha="right", size=8.5, weight="bold")
+    fig.add_artist(Line2D([.04, .96], [.87, .87], color=LIGHT, lw=1.1))
+    panel(fig, .04, .796, "D", "Signals used in the three-condition test")
+    panel(fig, .525, .796, "E", "Minimum allowance for any fit")
+    fig.text(.04, .733, "Approximate means  ·  Whiskers show ±0.10 per signal", color=SLATE, size=8.7)
+    fig.text(.525, .733, "All six orders tested separately on each response scale", color=SLATE, size=8.7)
+    ax = fig.add_axes([.103, .278, .348, .351])
+    grid(ax)
+    a, b = signals(("R6", "D1", "D2"), ("P_low", "E", "P"))
+    for j, (marker, col) in enumerate(zip("os^", (INK, TEAL, BLUE))):
+        x = np.arange(3) if j != 2 else np.arange(1, 3)
+        ax.errorbar(x+.21*(j-1), (a[x, j]+b[x, j])/2, yerr=.10, ms=6.7, lw=1.3,
+                    capsize=3, fmt=marker, color=col)
+    ax.set(xlim=(-.48, 2.48), ylim=(0, 1.18), xticks=[0, 1, 2], ylabel="Signal / vehicle",
+           xticklabels=["Paclitaxel\n1 nM  (L)", "EPZ015666\n10 µM  (E)", "Paclitaxel\n10 nM  (P)"])
+    ax.legend(handles=legend_handles(["R6", "Deletion 1", "Deletion 2"], [INK, TEAL, BLUE]),
+              loc="upper center", bbox_to_anchor=(.50, 1.24), ncol=3, handletextpad=.2)
+    ax = fig.add_axes([.656, .278, .27, .351])
+    ax.axvspan(0, 10, color=PALE)
+    ax.axvline(10, c=SLATE, lw=1.1, ls=":")
+    series = read("low_dose_orders")
+    for j, scale in enumerate(("log_day", "log", "linear")):
+        v = 100*min(float(r["min_allowance"]) for r in series if r["scale"] == scale)
+        color = RED if v > 10 else TEAL
+        ax.hlines(2-j, 0, v, color=color, lw=2)
+        ax.scatter(v, 2-j, s=51, color=color, zorder=3)
+        ax.text(v+.42, 2-j-.075, f"{v:.2f}", color=color, weight="bold", size=8.8)
+    ax.text(9.8, 2.55, "10 points", color=SLATE, size=8.2, ha="right")
+    ax.set(xlim=(0, 13.7), ylim=(-.55, 2.72), xticks=[0, 2, 4, 6, 8, 10, 12], yticks=[2, 1, 0],
+           yticklabels=["Daily log", "Terminal log", "Linear"], xlabel="Signal change (percentage points)")
+    ax.tick_params(axis="y", length=0)
+    fig.text(.04, .129, "Deletion 2 at 1 nM is left unrestricted. Both drawings of R6 define a single reading interval.", color=SLATE, size=8.5)
+    fig.add_artist(Line2D([.04, .96], [.092, .092], color=LIGHT, lw=1.1))
+    fig.text(.04, .036, "Mueller et al. (2021), Fig. 4E–F   /   Paclitaxel at four days and EPZ015666 at five days. Thresholds concern the plotted signals only.",
+             color=SLATE, size=8.2)
+    save(fig, "low_dose")
+
+
+
 if __name__ == "__main__":
     setup()
     response()
     transfer()
     joint()
+    lower()

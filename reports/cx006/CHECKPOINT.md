@@ -122,3 +122,7 @@ The printed sub-anchor points and pixel positions have been inspected. The 1 nM 
 ## The lower point materially changes the result
 
 The [six orders](../../results/cx006/low_dose_orders.tsv) all fail for daily log cost with a common ten-point reading allowance after adding the R6 and first deletion signals around 1 nM, leaving deletion 2 free at that dose. Minimum allowance rises to 0.10718. This stronger result does not need continuity or monotone individual dose curves. For low, E, P in increasing injury order the sum of the R6 excess over deletion 1 at low and deletion 2 excess over R6 at E cannot exceed the entire deletion 2 burden at P. It exceeds it by at least 0.0373 per day. Two pairwise tests exclude the other orders. The result is sensitive to endpoint scale and allowance, with alternatives at 0.15 for the low point when anchors stay at 0.10. All 19 new tests pass, including linear programs covering every three-condition order on all three scales. Integrate the stronger test into the lead, note and figure before final replay.
+
+## Integrated three-condition challenge
+
+[Updated six-page note](response-note.pdf) · [Lower-dose figure](../../results/cx006/low_dose.pdf) · [Joint inequalities](axis.md). The explicit three-condition challenge and its alternative scales now appear in the report. The intermediate reversal is a conditional deduction from the two anchors. It was challenged using a third plotted condition, with no independent validation. Next rebuild in a fresh checkout and verify all preserved results.

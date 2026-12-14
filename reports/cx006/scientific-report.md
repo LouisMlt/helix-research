@@ -2,9 +2,11 @@
 
 **Helix · CX-006 · Experimental data and conditional mechanistic predictions · 14 December 2026**
 
-**A common mechanism would have to reverse the response at an intermediate dose.** At 10 nM paclitaxel the resistant mouse lung cancer line KP1-R6 shows *less* vehicle-normalized viability signal than either of its two *Stmn2* deletion derivatives. At 10 µM EPZ015666 it shows *more*. We tested a wide class of explanations in which both drugs increase the same harmful process. The model allows an arbitrary increasing response for each clone and any shared inhibitory effect of each drug. On a daily log scale **neither ordering of the drugs fits within five percentage points of each plotted mean**. The smallest allowance permitting a fit is 6.36 points. With a ten-point allowance, a continuous shared mechanism predicts that **at one paclitaxel dose below 10 nM**, the R6 signal relative to the two derivatives must reach at least about **1.17 and 1.11**, respectively. The printed curves do not resolve this predicted reversal.
+**A single harmful process struggles to explain three drug responses in the same resistant lineage.** In published mouse lung cancer curves, KP1-R6 shows less vehicle-normalized viability signal than either of two *Stmn2* deletion derivatives at 10 nM paclitaxel and more at 10 µM EPZ015666. We allowed each clone its own monotone response to a common injury, plus any clone-independent inhibitory effect at each dose. On the daily log scale the two observations can fit if the plotted means are allowed to move by 6.36 percentage points. **Adding the 1 nM paclitaxel point raises the minimum to 10.72 points.** With a ten-point allowance, all six possible orderings of the three conditions fail, even leaving one clone completely unrestricted at the added dose.
 
-This is an **exploratory mathematical deduction from published plots**. It depends on how injury accumulates, how exposure is ordered and what the assay measures. The thresholds concern reading error. They cannot establish statistical exclusion, identify the injury as MATCAP activity or prove that two pathways are required.
+**The model makes an experimentally discriminating prediction.** From the two anchors alone, at a ten-point allowance a continuous shared mechanism requires an intermediate dose below 10 nM where the R6 signal exceeds both derivatives at once, by factors of at least about 1.17 and 1.11. The new lower-dose comparison challenges this explanation. A separate mechanism for paclitaxel sensitivity has no such obligation.
+
+These are **exploratory mathematical deductions from published plots**. Terminal log signal and linear inhibition permit a fit at ten points. Reading allowances have no sampling coverage. The analysis cannot exclude the pathway statistically, identify MATCAP as the source of injury or prove that two pathways are required.
 
 **What was already known.** [Mueller et al. (2021)](https://doi.org/10.1073/pnas.2024055118) reported resistance, its association with STMN2, collateral paclitaxel sensitivity and combination effects. Our contributions are quantitative restrictions on possible explanations, a comparison with independent human perturbations and a separate molecular prediction evaluated on withheld numerical data. No experimental validation of STMN2–MATCAP compensation or therapeutic benefit is claimed.
 
@@ -46,7 +48,7 @@ For two conditions this is sufficient as well. Choose $c_i=\min_h b_{hi}$ and $c
 
 At ±0.05 the deletion 2 excess under $E$ is at least $0.0596$ per day. Its *entire* $P$ burden can reach only $0.0463$. If $P$ induces less injury instead, R6 needs at least $0.1379$ per day under $E$ and has at most $0.0746$. Thus both orders fail. The minimum uniform signal change for either order is 0.0636 on this scale, 0.0745 on terminal log signal and 0.0528 on linear inhibition. Deletion 1 alone admits a daily log fit from 0.0198. The result depends especially on the second clone.
 
-At ±0.065 a [synthetic example](../../results/cx006/synthetic_axis_witness.tsv) fits both anchors and the two high-dose endpoints. At ±0.10 only one of six within-drug dose-preserving orders fits the daily model. Both EPZ levels must lie below both paclitaxel levels. If each drug instead multiplies the shared cost by its own positive $w_d$, the central anchor readings admit a common ordering for $w_P/w_E$ below about 0.34 or above about 2.97. A difference in time active could therefore matter.
+At ±0.065 a [synthetic example](../../results/cx006/synthetic_axis_witness.tsv) fits both anchors and the two high-dose endpoints. Considering these four points alone, at ±0.10 only one of six within-drug dose-preserving orders fits the daily model. Both EPZ levels must lie below both paclitaxel levels. If each drug instead multiplies the shared cost by its own positive $w_d$, the central anchor readings admit a common ordering for $w_P/w_E$ below about 0.34 or above about 2.97. A difference in time active could therefore matter.
 
 ### The discriminating prediction
 
@@ -60,6 +62,25 @@ $$
 The central readings imply ratios near 1.56 and 1.46, in the opposite direction from the observed 10 nM ratios of about 0.61 and 0.49. At ±0.10 the lower bounds are approximately 1.17 and 1.11. The opposite injury order, if permitted by another response law, predicts the reciprocal phenomenon on the EPZ titration, with exponent $5/4$. The daily model assumes equal coupling over time. Different multipliers change the exponent. Opposite directions from vehicle, different state paths in the clones, spatially distinct modification or a drug-specific effect on tolerance can avoid both crossings.
 
 Precisely resolved joint ratios could challenge the common mechanism even if they never establish which pathway supplies resistance. Seeing the reversal would satisfy a necessary condition. It would leave mediation open. [Full proof and sensitivity](axis.md) · [Enumeration](../../results/cx006/axis_orders.tsv) · [Reversal bounds](../../results/cx006/axis_reversal.tsv) · [Independent linear programs](../../tests/test_cx006_response.py)
+
+### Testing the prediction against a lower paclitaxel dose
+
+![The lower dose signals and minimum reading changes compatible with three alternative response scales.](../../results/cx006/low_dose.png)
+
+**Figure 1 continued. A third condition tests the proposed ordering.** D shows the added observations at the 1 nM tick. The second derivative is unconstrained at that dose. E shows the smallest allowance across all six orders for the indicated scale. [Vector PDF](../../results/cx006/low_dose.pdf) · [Editable SVG](../../results/cx006/low_dose.svg)
+
+A subsequent inspection of Fig. 4E near 1 nM ($L$) gives R6 about 0.57 and deletion 1 about 1.00. At ±0.10 the two anchors already require $E$ below $P$. Could $E$ also lie below $L$? Deletion 1 would then need at least $0.0392$ per day at $L$, where its entire burden can reach only $0.0263$. Thus the remaining possibility is $x_L\le x_E\le x_P$. Under this ordering the common costs cancel and monotonicity requires
+
+$$
+(b_{RL}-b_{1L})+(b_{2E}-b_{RE})
+\le f_2(x_E)\le b_{2P}.
+$$
+
+Here subscripts 1 and 2 label the derivatives. Even at favorable reading limits, $0.0732+0.0259$ exceeds $0.0618$ per day. **All six orders fail.** This post hoc test uses no unobserved doses, requires no continuity and allows any ordering of the latent response to the two paclitaxel doses.
+
+The [minimum reading change](../../results/cx006/low_dose_orders.tsv) is now 0.1072 on daily log cost, 0.0878 on terminal log cost and 0.0637 on linear inhibition. With both anchors at ±0.10, widening only the new condition to ±0.15 permits two orders. The visible deletion 1 half-span at $L$ is about 0.25. It describes dispersion around the marker, without joint confidence limits. The printed data therefore challenge the model on the chosen scale but cannot exclude it statistically.
+
+If the response functions can turn back, keep the continuous $E$-below-$P$ explanation as a separate hypothesis. The predicted reversal then needs an upward movement of at least about 2.4 percentage points in one normalized curve if it occurs below 1 nM, or 9.2 points if it occurs above 1 nM, at ±0.10. Simply missing a sharp fall between two readings would not suffice. [Proof and assumptions](axis.md) · [Three contrasts](../../results/cx006/low_dose_certificate.tsv) · [Rebound limits](../../results/cx006/low_dose_excursion.tsv)
 
 ## 2. Could proliferation or a mitotic delay suffice?
 
@@ -364,7 +385,7 @@ Targeted Europe PMC searches covered MATCAP/TMCP1 tail processing, STMN2/SCG10, 
 
 ## 11. Reproduction and audit
 
-The original [molecular release](https://github.com/LouisMlt/helix-research/commit/eddb1e4016571dfcd4ccfe455d4a220e6dbb18cd) and its frozen analysis remain recoverable. The [phenotype rules](phenotype-protocol.md), [mixture rules](mixture-protocol.md) and [intervention rules](bridge-protocol.md) document what was known before each numerical comparison. The ordered injury model was developed after inspecting the anchor readings. Its reversal prediction has no independent experimental evaluation. The [additional source ledger](additional-access.tsv) records targeted searches including prior work on drug combinations, detyrosination and microtubule stabilizers. The new contributions concern applications and testable restrictions in this system. We make no general priority claim for the mathematical tools.
+The original [molecular release](https://github.com/LouisMlt/helix-research/commit/eddb1e4016571dfcd4ccfe455d4a220e6dbb18cd) and its frozen analysis remain recoverable. The [phenotype rules](phenotype-protocol.md), [mixture rules](mixture-protocol.md) and [intervention rules](bridge-protocol.md) document what was known before each numerical comparison. The ordered injury model was developed after inspecting the anchor readings. The lower-dose challenge is a post hoc comparison in the same figure. The reversal prediction has no independent experimental evaluation. The [additional source ledger](additional-access.tsv) records targeted searches including prior work on drug combinations, detyrosination and microtubule stabilizers. The new contributions concern applications and testable restrictions in this system. We make no general priority claim for the mathematical tools.
 
 [Drug-screen reader](../../src/cx006_transport.py) · [Mouse anchors](../../src/cx006_anchors.py) · [Common mechanism](../../src/cx006_axis.py) · [Combination analysis](../../src/cx006_mixture.py) · [Molecular perturbations](../../src/cx006_bridge.py) · [Timing and midpoint calculations](../../src/cx006_budget.py) · [New figures](../../src/cx006_response_figure.py) · [Independent checks](../../tests/test_cx006_response.py) · [Checkpoint](CHECKPOINT.md)
 
