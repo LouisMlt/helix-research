@@ -1,20 +1,162 @@
-# Can STMN2 change the sign of a tubulin modification response?
+# Can one mechanism explain resistance to PRMT5 inhibition and collateral paclitaxel sensitivity?
 
-**Helix · Molecular mechanisms of PRMT5 inhibitor resistance · CX-006 · 13 December 2026**
+**Helix · CX-006 · Experimental data and conditional mechanistic predictions · 14 December 2026**
+
+**A common mechanism would have to reverse the response at an intermediate dose.** At 10 nM paclitaxel the resistant mouse lung cancer line KP1-R6 shows *less* vehicle-normalized viability signal than either of its two *Stmn2* deletion derivatives. At 10 µM EPZ015666 it shows *more*. We tested a wide class of explanations in which both drugs increase the same harmful process. The model allows an arbitrary increasing response for each clone and any shared inhibitory effect of each drug. On a daily log scale **neither ordering of the drugs fits within five percentage points of each plotted mean**. The smallest allowance permitting a fit is 6.36 points. With a ten-point allowance, a continuous shared mechanism predicts that **at one paclitaxel dose below 10 nM**, the R6 signal relative to the two derivatives must reach at least about **1.17 and 1.11**, respectively. The printed curves do not resolve this predicted reversal.
+
+This is an **exploratory mathematical deduction from published plots**. It depends on how injury accumulates, how exposure is ordered and what the assay measures. The thresholds concern reading error. They cannot establish statistical exclusion, identify the injury as MATCAP activity or prove that two pathways are required.
+
+**What was already known.** [Mueller et al. (2021)](https://doi.org/10.1073/pnas.2024055118) reported resistance, its association with STMN2, collateral paclitaxel sensitivity and combination effects. Our contributions are quantitative restrictions on possible explanations, a comparison with independent human perturbations and a separate molecular prediction evaluated on withheld numerical data. No experimental validation of STMN2–MATCAP compensation or therapeutic benefit is claimed.
+
+[Drug-response research note](response-note.pdf) · [LaTeX](response-note.tex) · [Molecular note](note.pdf) · [Proofs](axis.md) · [Evidence ledger](phenotype-constraints.tsv) · [Numerical results](../../results/cx006/) · [Reproduction](reproduction.md)
+
+![Feasibility of two possible injury orders, dependence on the response scale and the predicted reversal for both deletion clones.](../../results/cx006/axis.png)
+
+**Figure 1. The two clone contrasts must travel together.** A compares the minimum burden that has to persist from one drug to the other with the maximum the second drug can supply. B shows the required allowance for each scale. C expresses each ratio as $(V_R/V_D)^{4/t}$ with $t$ in days, so equal differences of daily log burdens occupy the same point. Both axes are logarithmic. Each polygon shares a single R6 numerator. The green region is calculated from EPZ015666. Its appearance during a paclitaxel titration is a prediction. No unmeasured dose has been interpolated. [Vector PDF](../../results/cx006/axis.pdf) · [Editable SVG](../../results/cx006/axis.svg)
+
+## 1. How much can a common mechanism explain?
+
+### Establishing the two contrasts
+
+The [mouse dose curves](https://pmc.ncbi.nlm.nih.gov/articles/PMC8403834/#fig04) concern established resistance. Deletion in the parental line before selection addresses acquisition separately. The [plotted readings](../../results/cx006/mouse_readings.tsv) are approximate fractions of the corresponding vehicle signal.
+
+| Condition | R6 | Deletion 1 | Deletion 2 |
+|---|---:|---:|---:|
+| Paclitaxel $P$, 10 nM, day 4 | 0.43 | 0.70 | 0.88 |
+| EPZ015666 $E$, 10 µM, day 5 | 0.74 | 0.43 | 0.46 |
+
+Both derivatives have the same ancestor. R6 is replotted. The original paper compares response curves, so its probabilities cannot be assigned to these two doses. The Methods specify RealTime-Glo by default here, with different initial cell numbers for the two drugs. This corrects the earlier assignment of resazurin to these panels. At the [highest plotted paclitaxel dose](../../results/cx006/mouse_endpoints.tsv) the two derivatives remain below parental KP1 by about 0.22 and 0.16. Losing extra sensitivity over part of the curve need not restore the full parental response.
+
+### An ordering constraint that allows clone-specific saturation
+
+Let $x_d\ge0$ denote an unobserved injury level for drug condition $d$. For clone $g$ assume that normalized signal $V_{gd}$ satisfies
+
+$$
+b_{gd}=-\log V_{gd}/t_d=c_d+f_g(x_d),
+\qquad c_d\ge0,\quad f_g(0)=0,\quad f_g\ \text{nondecreasing}.
+$$
+
+The functions may cross. A model of abnormal tail modification or of depletion of available tubulin can satisfy these assumptions. Each may have its own kinetics. The restriction is that the drug changes a common ordered state, and its remaining inhibitory effect is independent of clone. If $x_i\le x_j$ then
+
+$$
+b_{gi}-\min_h b_{hi}\le f_g(x_i)\le f_g(x_j)\le b_{gj}.
+$$
+
+For two conditions this is sufficient as well. Choose $c_i=\min_h b_{hi}$ and $c_j=0$, then interpolate the two residuals monotonically from zero.
+
+At ±0.05 the deletion 2 excess under $E$ is at least $0.0596$ per day. Its *entire* $P$ burden can reach only $0.0463$. If $P$ induces less injury instead, R6 needs at least $0.1379$ per day under $E$ and has at most $0.0746$. Thus both orders fail. The minimum uniform signal change for either order is 0.0636 on this scale, 0.0745 on terminal log signal and 0.0528 on linear inhibition. Deletion 1 alone admits a daily log fit from 0.0198. The result depends especially on the second clone.
+
+At ±0.065 a [synthetic example](../../results/cx006/synthetic_axis_witness.tsv) fits both anchors and the two high-dose endpoints. At ±0.10 only one of six within-drug dose-preserving orders fits the daily model. Both EPZ levels must lie below both paclitaxel levels. If each drug instead multiplies the shared cost by its own positive $w_d$, the central anchor readings admit a common ordering for $w_P/w_E$ below about 0.34 or above about 2.97. A difference in time active could therefore matter.
+
+### The discriminating prediction
+
+Suppose both drug paths move continuously from the same vehicle state along the same side of one axis. If $x_E<x_P$, some $p^\star<10$ nM must reach $x_E$. Even for nonmonotone response functions, the common drug cost cancels from each contrast, giving **both** equalities at the **same dose**,
+
+$$
+\frac{V_R(p^\star)}{V_{D_k}(p^\star)}
+=\left[\frac{V_R(E)}{V_{D_k}(E)}\right]^{4/5},\qquad k=1,2.
+$$
+
+The central readings imply ratios near 1.56 and 1.46, in the opposite direction from the observed 10 nM ratios of about 0.61 and 0.49. At ±0.10 the lower bounds are approximately 1.17 and 1.11. The opposite injury order, if permitted by another response law, predicts the reciprocal phenomenon on the EPZ titration, with exponent $5/4$. The daily model assumes equal coupling over time. Different multipliers change the exponent. Opposite directions from vehicle, different state paths in the clones, spatially distinct modification or a drug-specific effect on tolerance can avoid both crossings.
+
+Precisely resolved joint ratios could challenge the common mechanism even if they never establish which pathway supplies resistance. Seeing the reversal would satisfy a necessary condition. It would leave mediation open. [Full proof and sensitivity](axis.md) · [Enumeration](../../results/cx006/axis_orders.tsv) · [Reversal bounds](../../results/cx006/axis_reversal.tsv) · [Independent linear programs](../../tests/test_cx006_response.py)
+
+## 2. Could proliferation or a mitotic delay suffice?
+
+![Mouse response measurements, per-cycle time required for a pure delay, and two restrictions on the published acute combination heatmap.](../../results/cx006/response.png)
+
+**Figure 2. A selected lineage and a separate acute assay.** A shows estimated markers or cap midpoints with reading allowances. B uses the colors of the two derivatives in A. The red line shows a different perturbation in U2OS cells. C categorizes one published heatmap. Light gray indicates censored scores. Orange cells exceed the static ceiling at central readings and red cells exceed it after the sensitivity analysis. D replots the four outlined cells. The crossing concerns excess over Bliss, with no interpolation of viability. [Vector PDF](../../results/cx006/response.pdf) · [Editable SVG](../../results/cx006/response.svg)
+
+A stable rank of division opportunities cannot by itself account for opposite response directions if each drug's inhibition increases monotonically with those opportunities. Both signs survive ±0.10. More quantitatively, if $B=-\log V$ equals opportunities times a drug-specific common cost, then
+
+$$
+K=\frac{B_{R,P}/B_{D,P}}{B_{R,E}/B_{D,E}}
+$$
+
+is the factor by which the R6-to-derivative opportunity ratio must change between assays. The lower bounds are **1.84 and 3.32** at ±0.10. Different inocula (1,000 versus 150 cells per well), length of follow-up and unmeasured vehicle growth leave such changes possible. [Growth restrictions](growth.md) · [All scenarios](../../results/cx006/growth_limits.tsv)
+
+Now consider the five-day EPZ gap $L=\log(V_R/V_D)$ alone. If vehicle growth and signal per viable cell cancel, R6 grows through $n$ effective binary divisions over $t=7200$ minutes, and a derivative differs only by a repeated additional time $d$, then
+
+$$
+L=n\log(2)\frac{d}{t/n+d},\qquad
+d=\frac{t}{n}\frac{L}{n\log(2)-L}.
+$$
+
+The [Fig. 2G dilution scale](https://pmc.ncbi.nlm.nih.gov/articles/PMC8403834/#fig02) suggests $n\approx8.72$ under ideal dye partition. The required delays are **84 and 70 min per cycle**, or 28 and 18 min with ±0.10 adverse readings. Even with 12 divisions and that allowance they are 14.8 and 9.5 min. Compare the 6.90 min pooled delay to anaphase after MATCAP RNAi described below. That value is a benchmark from another cell system and perturbation, with no status as an upper limit in R6.
+
+If the delay were 6.90 min at the dilution scale, the central gaps would additionally require about 5.7% and 4.7% less productive daughter yield per generation, or an unmeasured vehicle and signal factor of 1.66 and 1.52. Yield loss could include failure to resume proliferation. It is not a measured death rate. Variable cycle times replace the arithmetic mean by a reproduction-weighted mean. [Renewal derivation and limitations](growth.md) · [Timing and yield bounds](../../results/cx006/cycle_limits.tsv)
+
+## 3. Why the acute combination deserves a separate explanation
+
+[Mueller Fig. 5C](https://pmc.ncbi.nlm.nih.gov/articles/PMC8403834/#fig05) measures counts after four days of pretreatment, two days including a 25 nM paclitaxel pulse and four days of recovery. The matched ratio of paclitaxel effects with versus without continued EPZ is about 0.41. The combination bar is about one pixel high. Allowing two pixels per reading gives $[0,1.65]$. The EPZ-to-paclitaxel sequence lacks an EPZ-to-vehicle reference. This [recovery contrast](../../results/cx006/recovery.tsv) cannot separate damage from slower regrowth.
+
+Fig. 5D instead displays one of three simultaneous three-day CellTiter-Glo experiments, discussed for KP1. The Methods also name R6. The panel cannot give a paired resistant-line or deletion contrast. For normalized single and joint signals $x,y,z$, the fractional Bliss score is $s=xy-z$. Consider a static mixture weighted by each state's contribution to untreated signal. If within-state responses $a,b$ lie in $[0,1]$, joint output $c\ge ab$ and signal adds linearly, then
+
+$$
+s=\mathbb E[a]\mathbb E[b]-\mathbb E[c]\le-\operatorname{Cov}(a,b)\le1/4 .
+$$
+
+Even two perfectly complementary susceptible groups cannot exceed 25 points. The bound also holds if $c\ge a+b-1$ and $c\ge0$. At an observed score above the ceiling, the sharp requirement on a bounded mixture with unrestricted joint action is
+
+$$
+\mathbb E[ab-c]\ge x+y-1-z\ge2\sqrt{s+z}-1-z\ge2\sqrt s-1 .
+$$
+
+The [display reconstruction](../../results/cx006/bliss_cells.tsv) peaks near 43 points at the printed 25 µM EPZ and 24 nM paclitaxel. The key may clip there. Eleven pairs exceed 25 at central readings and five do so across 360 display variants plus a five-point allowance. Capping the maximum at 40 and subtracting five gives a stress scenario of 35. This requires at least **0.183 of vehicle signal** in average departure from conditional product action. It cannot be interpreted as a fraction of dead cells. A concave assay reading of at least 0.592 at half input or aligned errors reaching about 0.061 in normalized arms can reproduce 35 points under the null. Stimulation above vehicle in a latent state, competition and run variability are further alternatives.
+
+A different model lets EPZ freely select or induce either of two fixed paclitaxel response profiles $b_0,b_1$. With relative EPZ output $x_u$ and state weights $w,w_u$ before and after EPZ, the score must factor,
+
+$$
+s(u,p)=x_u(w-w_u)[b_1(p)-b_0(p)] .
+$$
+
+Every two-by-two determinant must vanish. An exploratory search away from the peak finds approximately $\left(\begin{smallmatrix}31.4&2.3\\11.4&22.6\end{smallmatrix}\right)$ points at 12 and 6 nM paclitaxel by 12.5 and 0.049 µM EPZ. Even adding ±5 points beyond each color envelope cannot make its determinant vanish. Time-dependent effects or more response profiles could evade this restriction. This is a descriptive contradiction on one display, without an estimate of sampling variability. [Proofs and assay alternatives](mixture.md) · [Rank witnesses](../../results/cx006/bliss_rank.tsv)
+
+[Arun et al.](https://doi.org/10.1016/j.isci.2024.108905) study correlated drug action. [Vis et al.](https://doi.org/10.1016/j.xcrm.2024.101687) distinguish individual and population effects. The application of bounded mixtures and the two-profile restriction here addresses a specific acute matrix. [Dakroub et al., Results and Supplementary Figs. 2–3](https://doi.org/10.2147/BCTT.S430513) reported predominantly additive paclitaxel effects with simultaneous EPZ015938 in breast cancer lines and antagonism in MDA-MB-453. Their four-doubling-time Loewe comparisons differ from Mueller's Fig. 5E sequential EPZ015666 schedule and Bliss criterion. Neither establishes a transferable combination rule.
+
+## 4. What do human cells add?
+
+![Timing with VASH loss, GEF-H1 redistribution, human lung cancer drug screening and the context dependence of taxane shifts.](../../results/cx006/transfer.png)
+
+**Figure 3. Independent perturbations challenge interchangeability.** A reports differences of pooled cell means. B uses three experiment means per arm, showing all possible cross-arm ratios as ranges. C shows published drug differences after resistant selection. Negative differences favor sensitization. D compares within-study paclitaxel midpoints. The interventions, cell lines and scales differ. [Vector PDF](../../results/cx006/transfer.pdf) · [Editable SVG](../../results/cx006/transfer.svg) · [Evidence and limitations](bridge.md)
+
+**A human lung-cancer check.** The [comparison rules](phenotype-protocol.md) were committed [before extracting these contrasts](https://github.com/LouisMlt/helix-research/commit/9aff27ec268489fd0488052600a8fdfc5c5a229d). [Fu et al., Tables S2–S3](https://doi.org/10.3390/biom16081198) compare MRTX1719-selected and vehicle-selected MTAP-null lines in a six-day nuclear count screen. We retain the authors' reported differences. Their growth-rate analysis cannot be reconstructed at individual doses from these summaries.
+
+| Selected minus control | H838 | H1437 |
+|---|---:|---:|
+| Paclitaxel | +0.0313 | +0.0265 |
+| Adjusted $p$ for paclitaxel | 0.227 | 0.366 |
+| Docetaxel | +0.0193 | +0.0172 |
+| Cabazitaxel | +0.0301 | +0.0230 |
+| Median taxane minus median vinca | −0.00543 | −0.00564 |
+
+All six taxane differences point away from sensitization. Both ixabepilone and five of six vinca differences are positive. Neither class separates uniformly from the other. None meets the joint rule $|d|>0.25$ and adjusted $p<0.05$. H1437 vincristine has adjusted $p=0.014$ but $d=+0.047$. Trametinib and LLY-283 confirm orientation. These related compounds are not independent replications. [Every compound and source row](../../results/cx006/human_drugs.tsv) · [Class contrasts](../../results/cx006/human_comparison.tsv)
+
+This challenges routine transfer of collateral sensitivity across resistance models. The data combine two runs and doses of 0.1, 1 and 10 µM, starting tenfold above the mouse anchor. They cannot test the sub-10 nM reversal, rule out a dose-specific effect or establish equivalence. The selection drug differs. An STMN2 requirement in the Fu models was not demonstrated. Mueller Fig. 5A,B provides a distinct H23 comparison under EPZ015666.
+
+**A mitotic timing constraint.** In [Girão et al., Fig. 2b,c and Supplementary Fig. 2](https://doi.org/10.1038/s41467-024-54155-8), the mean U2OS time from nuclear envelope breakdown to anaphase increases by 6.90 min after MATCAP RNAi in controls and changes by −0.51 min on the VASH1/2-null background. The difference is −7.41 min. Earlier progression to metaphase still slows by 6.46 and 4.19 min, respectively. A near-zero added anaphase delay can conceal earlier impairment and shorter spindles. Deposited timing counts differ from captions by up to one. Minimal count reconciliation preserves the pooled anaphase sign. Unknown experiment assignments permit either sign for equally weighted runs. [Timing summaries](../../results/cx006/mitotic_interaction.tsv) · [Identification limits](../../results/cx006/mitotic_limits.tsv)
+
+**An alternative lattice signal.** [Meiring et al., Fig. 3d and Extended Data 4d](https://doi.org/10.1038/s41556-026-02079-4) report GEF-H1 redistribution. In U2OS, acute 10 µM paclitaxel changed the microtubule-to-cytoplasm ratio from 1.452 to 1.083. MATCAP expression in a separate panel changed it from 1.321 to 1.368. Every observed paclitaxel decrease exceeds the largest MATCAP decrease by at least 0.155 across experiment-mean pairings. A monotone tail-only response plus at least as much relevant processing in the MATCAP arm would predict the opposite. Local processing was not matched, so this tests the conjunction. In purified material, expansion and reduced GEF-H1 binding coincide under paclitaxel. In HT1080 cells the vehicle-corrected RhoA2G change was +0.048 in wild type versus +0.021 after GEF-H1 knockout (Fig. 1a,c). A residual remains. The minimum dose in the separate signalling series is 100 times the mouse anchor. [Localization](../../results/cx006/gef_changes.tsv) · [Purified system](../../results/cx006/gef_purified.tsv) · [Signalling](../../results/cx006/rho_signal.tsv)
+
+**Direction depends on context.** In [Lopes et al., Figs. 6F,I and 7E](https://doi.org/10.1083/jcb.202205092), TTL and MCAK depletion each sensitized HCT-116 and T-47D. The HCT-116 double-depletion midpoint divided by the product prediction with matched controls is about 1.31, consistent with partial overlap or saturation. The corresponding indices with CENP-E inhibition are 0.877 and 1.065. Both span one at ±0.20 nM per reading after correcting two SD caps initially read as bar means. Conversely, [Wang et al., Fig. 3A–C](https://doi.org/10.1038/s41419-024-07155-x) report a rise from 13.18 to 43.72 nM with VASH2 expression in H520 lung squamous cells. Distinct perturbations have other functions. A bulk detyrosination signal is insufficient to transport the direction of a taxane response. [Midpoint values](../../results/cx006/taxane_interventions.tsv) · [Sensitivity analysis](../../results/cx006/taxane_midpoint_interactions.tsv)
+
+## 5. Which molecular step can be predicted directly?
+
+The phenotype comparisons motivate a narrower question. Does the proposed enzymatic sequence predict product formation even before assuming a relation between microtubule modification and survival? The following analysis retains the original frozen comparisons and explicitly synthetic scenarios.
 
 **A two-step mechanism predicted a held-out molecular time course.** In published microtubule experiments, removing the terminal tyrosine in advance gave MATCAP1 a head start in generating ΔC2 tubulin. We derived a quantitative prediction for that advantage. Its time course should have the same shape as the *intermediate* measured in a separate assay. The normalized error was **0.082**, compared with **0.169** for a constant excess rate and **0.218** for a proportional change in downstream product. The advantage persisted in 50-second bins and disappeared at individual 5-second frames. This is a retrospective check of a molecular restriction within one publication. No tumor data entered the calculation.
 
 **New conditional prediction for STMN2.** Shorter residence can suppress a two-cut response at low exposure yet amplify the *increment* near saturation. We derive two conditions on the timing of lattice renewal that force this sign change. A second result gives a sharp threshold at which faster modification overcomes even unfavorable renewal timing. The required timing and catalytic measurements are missing in resistant lung cells. Both a MATCAP-dependent explanation and a tubulin-availability mechanism remain plausible. Neither acquired resistance nor collateral paclitaxel sensitivity follows from the molecular measurements alone.
 
-**Previously established.** [Mueller et al.](https://doi.org/10.1073/pnas.2024055118) discovered the resistance and taxane phenotypes. [Nicot et al.](https://doi.org/10.1126/sciadv.adi7838) and [Yue et al.](https://doi.org/10.1038/s44318-026-00772-6) established MATCAP1 tail processing. Yue et al. reported the substrate lag and preferential binding on Taxol versus peloruside A (PelA). The contributions here are the shape test, quantitative bounds, exposure-order prediction and conditional link to STMN2-dependent dynamics. These are deductions and reanalyses of existing experiments. No clinical benefit or experimental validation of compensation is claimed.
+**Previously established.** [Mueller et al.](https://doi.org/10.1073/pnas.2024055118) discovered the resistance and taxane phenotypes. [Nicot et al.](https://doi.org/10.1126/sciadv.adi7838) and [Yue et al.](https://doi.org/10.1038/s44318-026-00772-6) established MATCAP1 tail processing. Yue et al. reported the substrate lag and preferential binding on Taxol versus peloruside A (PelA). The molecular contributions here are the shape test, quantitative bounds, exposure-order prediction and conditional link to STMN2-dependent dynamics. These are deductions and reanalyses of existing experiments. No clinical benefit or experimental validation of compensation is claimed.
 
 [Mathematical demonstrations](derivations.md) · [Frozen tests](protocol.md) · [Constraint ledger](constraints.tsv) · [Numerical outputs](../../results/cx006/) · [Reproduction](reproduction.md)
 
 ![A two-cleavage scheme, measured time courses, held-out substrate prediction and separate binding and product measurements.](../../results/cx006/substrate.png)
 
-**Figure 1. A substrate comparison tests the reaction mechanism.** A shows the terminal glutamate (E) and tyrosine (Y) of the α-tubulin tail. B shows pooled changes in ΔC2-Fab fluorescence for intact and precleaved substrates. C compares their difference with templates fixed before the numerical curves were opened. Each series is scaled by its own final bin. D shows the sensitivity of the comparison to temporal resolution. The final point fixes scale and is excluded from error calculation. E compares separate assays, normalized to GDP vehicle within each assay. These means cannot resolve variation between experiments. Original analysis of [Yue et al., Figs. 3D, 4H, 5D and 6C](https://pmc.ncbi.nlm.nih.gov/articles/PMC13269789/). [Vector PDF](../../results/cx006/substrate.pdf) · [Editable SVG](../../results/cx006/substrate.svg)
+**Figure 4. A substrate comparison tests the reaction mechanism.** A shows the terminal glutamate (E) and tyrosine (Y) of the α-tubulin tail. B shows pooled changes in ΔC2-Fab fluorescence for intact and precleaved substrates. C compares their difference with templates fixed before the numerical curves were opened. Each series is scaled by its own final bin. D shows the sensitivity of the comparison to temporal resolution. The final point fixes scale and is excluded from error calculation. E compares separate assays, normalized to GDP vehicle within each assay. These means cannot resolve variation between experiments. Original analysis of [Yue et al., Figs. 3D, 4H, 5D and 6C](https://pmc.ncbi.nlm.nih.gov/articles/PMC13269789/). [Vector PDF](../../results/cx006/substrate.pdf) · [Editable SVG](../../results/cx006/substrate.svg)
 
-## 1. What the molecular data actually constrain
+## 6. What the molecular data actually constrain
 
 The mechanistic question concerns a selected, established resistant state under continued PRMT5 suppression. The collateral taxane question concerns a separate drug response. A common cause of both would be an additional finding. The evidence below sets the boundaries for any such interpretation.
 
@@ -27,9 +169,9 @@ The mechanistic question concerns a selected, established resistant state under 
 | [Matson et al., preprint Fig. 1C–H and Supplementary Fig. 1](https://doi.org/10.64898/2026.11.07.764673) | Recombinant human STMN2 (TP302914) at $0,2,5,10\,\mu\mathrm M$ in $10\,\mu\mathrm M$ porcine brain tubulin, GMPCPP seeds with GTP at $37^\circ\mathrm C$. Approximate growth speeds $0.018,0.010,0.006,\sim0\,\mu\mathrm m/\mathrm s$ and distances $1.8,0.7,0.4,\sim0\,\mu\mathrm m$ by visual reading. More catastrophes at $2\,\mu\mathrm M$. | Three-minute recordings at 3 frames/s after about five minutes of equilibration. Only fully visible filaments were included. The faster, more catastrophe-prone end was designated plus. Five or more films per chamber do not establish independent samples. Event denominators and a numeric table were unavailable. |
 | [Manna et al., abstract](https://doi.org/10.1021/bi061819d), [Deng et al., Figs. 3–4](https://doi.org/10.1083/jcb.202502192), [Beccari et al., Figs. 3–4](https://doi.org/10.1073/pnas.2502294122) | SCG10 enhanced early plus-end growth by about 50% at a 1:30 ratio in $20\,\mu\mathrm M$ tubulin, with distinct minus-end effects. Soluble tubulin binding stabilizes STMN2. Paclitaxel accelerated STMN2 loss in translation-blocked cells. A binding-deficient variant retained motor axon regeneration activity. | Universal growth suppression, a fixed active STMN2 concentration under taxane and universal dependence on tubulin binding are unsafe assumptions. Matson Fig. 3 also shows higher basal axonal growth yet impaired recovery after nocodazole washout following depletion. |
 
-The mouse [Fig. 4 curves](https://cdn.ncbi.nlm.nih.gov/pmc/blobs/4b54/8403834/0ef677cebee2/pnas.2024055118fig04.jpg) cover multiple concentrations. The supplement request again returned HTTP 403. The figure supports direction and dose dependence with convergence at some doses. It cannot supply verified independent run estimates, equivalent target suppression during every taxane exposure or intracellular drug occupancy. No fitted midpoints were inferred from image coordinates. At the $10^{-8}$ M paclitaxel tick the resistant curve lies below the two knockout curves in Fig. 4E. The $10^{-5}$ M region of Fig. 4F shows the opposite ordering for EPZ015666. These are visual directional checks only. The [access ledger](access.tsv) and [verified prior sources](reuse.tsv) distinguish unavailable inputs from measured negatives.
+The mouse [Fig. 4 curves](https://cdn.ncbi.nlm.nih.gov/pmc/blobs/4b54/8403834/0ef677cebee2/pnas.2024055118fig04.jpg) cover multiple concentrations. The supplement request again returned HTTP 403. The figure supports direction and dose dependence with convergence at some doses. It cannot supply verified independent run estimates, equivalent target suppression during every taxane exposure or intracellular drug occupancy. No fitted midpoints were inferred from image coordinates. At the $10^{-8}$ M paclitaxel tick the resistant curve lies below the two knockout curves in Fig. 4E. The $10^{-5}$ M region of Fig. 4F shows the opposite ordering for EPZ015666. The original assessment used direction alone. The extension above reports visible markers with distinct digitization allowances. The [access ledger](access.tsv) and [verified prior sources](reuse.tsv) distinguish unavailable inputs from measured negatives.
 
-## 2. A prediction from the reaction sequence
+## 7. A prediction from the reaction sequence
 
 Denote an intact tail by $Y$, detyrosinated but otherwise intact tubulin by $D$ and the doubly truncated product by $C$. A single exposure history $h(t)\ge0$ multiplies the effective first and second hazards $a,b>0$ in inverse seconds. It may include delayed binding, finite enzyme occupancy and variations in substrate accessibility. For example, a rapid equilibrium occupancy $E_{\rm free}/(K_d+E_{\rm free})$ saturates at one, with total enzyme conserved between free and bound forms. The data do not establish that equilibrium or fix $K_d$. Write $z=\int_0^t h(u)\,du$. For a retained cohort initially in $Y$,
 
@@ -73,7 +215,7 @@ The late mean change was 171.78 versus 143.29 a.u., a 19.88% excess. The signal 
 
 [Bin means](../../results/cx006/gap.tsv) · [Signed residuals](../../results/cx006/shape.tsv) · [Scores](../../results/cx006/scores.tsv) · [Trace audit](../../results/cx006/overlap.tsv) · [Gain sensitivity](../../results/cx006/gain_sensitivity.tsv) · [Track influence](../../results/cx006/influence.tsv)
 
-## 3. Does more binding quantitatively explain more product?
+## 8. Does more binding quantitatively explain more product?
 
 [Yue et al.](https://doi.org/10.1038/s44318-026-00772-6) measured microtubule association and modification in different assays. Fig. 4C counts prebound and new molecules over 30 s at 10 pM, with many dwell times right-censored. Its landing rate is unsuitable as an association constant. Fig. 4E at 1 nM gives mean WT binding 296.12 versus 294.31 a.u. on intact and precleaved Taxol microtubules. This supports checking a matched-history prediction without demonstrating equal catalytic access. Fig. 5H shows an additional route to increased binding with active KIF5C (353.86 versus 143.66 a.u. without motor, 142.78 with KIF5C and ADP).
 
@@ -113,13 +255,13 @@ This prediction needs a retained cohort, verified state histories, equivalent in
 
 In addition, under matched histories the two-cut product obeys $1\le C(rz)/C(z)\le r^2$ for $r\ge1$. If *only one* hazard scales, the upper limit is $r$. Both follow by integrating the two waiting-time densities over the triangle of completion before exit. A product gain above $r$ would therefore discriminate against a one-step change when the actual acceleration is independently established. The Taxol/PelA binding ratio alone cannot set that ceiling.
 
-## 4. A quantitative prediction for STMN2-dependent renewal
+## 9. A quantitative prediction for STMN2-dependent renewal
 
 **Exploratory extension after the frozen comparison.** Consider the fraction of newly incorporated dimers that reach ΔC2 before first exit or the end of the observation, whichever comes first. This avoids counting a modified dimer repeatedly. A snapshot of polymer fluorescence samples the survivors and is a different observable.
 
 ![Synthetic renewal intervals, a sufficient dominance bound, and the predicted reversal in the STMN2 difference in ΔC2 gains.](../../results/cx006/residence.png)
 
-**Figure 2. Conditional mathematics and synthetic examples only.** A shows how two complete resets can give short or long exposures depending on timing. B gives the sufficient threshold for any increasing product response under uniform incorporation. C compares two hypothetical renewal profiles weighted by approximate Matson Fig. 1H bar heights. The illustrative multiplier 3.80 uses a reported binding contrast as a scenario. Neither a catalytic multiplier nor a tumor response was measured here. [Vector PDF](../../results/cx006/residence.pdf) · [Editable SVG](../../results/cx006/residence.svg) · [Example values](../../results/cx006/synthetic_interaction.tsv)
+**Figure 5. Conditional mathematics and synthetic examples only.** A shows how two complete resets can give short or long exposures depending on timing. B gives the sufficient threshold for any increasing product response under uniform incorporation. C compares two hypothetical renewal profiles weighted by approximate Matson Fig. 1H bar heights. The illustrative multiplier 3.80 uses a reported binding contrast as a scenario. Neither a catalytic multiplier nor a tumor response was measured here. [Vector PDF](../../results/cx006/residence.pdf) · [Editable SVG](../../results/cx006/residence.svg) · [Example values](../../results/cx006/synthetic_interaction.tsv)
 
 ### What catastrophe measurements leave open
 
@@ -176,7 +318,7 @@ For equally spaced intervals within each hypothetical film, $M$ decreases from 0
 
 For a fixed nonzero fraction of tails entering already in $D$, the leading ΔC2 response becomes linear. The molecular sign change is therefore most informative together with the starting-state, early-power and exposure-order tests. [Bound values](../../results/cx006/exposure_bounds.tsv) · [Sensitivity](../../results/cx006/bar_sensitivity.tsv) · [Timing counterexample](../../results/cx006/synthetic_partition.tsv) · [Crossings](../../results/cx006/synthetic_crossings.tsv)
 
-## 5. What can distinguish resistance mechanisms?
+## 10. What can distinguish resistance mechanisms?
 
 ### An independent physical alternative
 
@@ -220,13 +362,20 @@ The most direct molecular challenges are failure of the scaled precleavage relat
 
 Targeted Europe PMC searches covered MATCAP/TMCP1 tail processing, STMN2/SCG10, taxane and peloruside effects, detyrosination models and aging. The [ledger](access.tsv) includes search strings, dates and accessed records. No retrieved study reported the same held-out gap calculation or interval criteria for a differential STMN2 response. The underlying reaction laws, waiting-time methods and stochastic-order arguments are standard. This is a bounded literature assessment, with no claim of exhaustive priority.
 
-## 6. Reproduction and audit
+## 11. Reproduction and audit
+
+The original [molecular release](https://github.com/LouisMlt/helix-research/commit/eddb1e4016571dfcd4ccfe455d4a220e6dbb18cd) and its frozen analysis remain recoverable. The [phenotype rules](phenotype-protocol.md), [mixture rules](mixture-protocol.md) and [intervention rules](bridge-protocol.md) document what was known before each numerical comparison. The ordered injury model was developed after inspecting the anchor readings. Its reversal prediction has no independent experimental evaluation. The [additional source ledger](additional-access.tsv) records targeted searches including prior work on drug combinations, detyrosination and microtubule stabilizers. The new contributions concern applications and testable restrictions in this system. We make no general priority claim for the mathematical tools.
+
+[Drug-screen reader](../../src/cx006_transport.py) · [Mouse anchors](../../src/cx006_anchors.py) · [Common mechanism](../../src/cx006_axis.py) · [Combination analysis](../../src/cx006_mixture.py) · [Molecular perturbations](../../src/cx006_bridge.py) · [Timing and midpoint calculations](../../src/cx006_budget.py) · [New figures](../../src/cx006_response_figure.py) · [Independent checks](../../tests/test_cx006_response.py) · [Checkpoint](CHECKPOINT.md)
+
 
 The original quantitative results were first pushed at [2fbc1e4](https://github.com/LouisMlt/helix-research/commit/2fbc1e4c070cc59c50582b61aaa3802d33ac1db2). The [calculation and figure revision](https://github.com/LouisMlt/helix-research/commit/a91474f9d476583fbe22178135e6db86bb585762) is `a91474f9d476583fbe22178135e6db86bb585762`. From the report branch in the [recorded environment](../../environment/requirements-cx006.txt), run
 
 ```bash
 bash scripts/cx006.sh --fetch
+python3 -m unittest discover -s tests -v
+bash scripts/cx006-note.sh
 sha256sum -c reports/cx006/SHA256SUMS
 ```
 
-The numeric replay needs 461,375 source-body bytes across 13 verified ZIP ranges. The [reproduction guide](reproduction.md) covers offline use, dependencies, checks and transfer accounting. The [research note](note.pdf) and [LaTeX source](note.tex) present the quantitative arguments separately. [Input processing](../../src/cx006_data.py) · [Frozen tests](../../src/cx006.py) · [Model](../../src/cx006_model.py) · [Stress tests](../../src/cx006_stress.py) · [Figures](../../src/cx006_figure.py) · [Verification](../../tests/test_cx006.py)
+The full replay uses 26 cached inputs. Fresh retrieval requires 5,415,247 verified response-body bytes, of which 461,375 are the original 13 molecular ZIP intervals. The [reproduction guide](reproduction.md) covers offline use, dependencies, checks and transfer accounting. The [molecular research note](note.pdf) and [LaTeX source](note.tex) preserve the earlier analysis. The [response research note](response-note.pdf) and [LaTeX source](response-note.tex) present the extension. [Input processing](../../src/cx006_data.py) · [Frozen tests](../../src/cx006.py) · [Model](../../src/cx006_model.py) · [Stress tests](../../src/cx006_stress.py) · [Figures](../../src/cx006_figure.py) · [Verification](../../tests/test_cx006.py)

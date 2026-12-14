@@ -106,3 +106,7 @@ All 17 new tests passed against the committed summaries. Independent HiGHS linea
 ## Provenance and recovery
 
 The [phenotype evidence ledger](phenotype-constraints.tsv) and [reproduction guide](reproduction.md) now cover all sources and cached filenames. The [reuse ledger](reuse.tsv) includes the three additional CX-004 records. Cumulative new scientific traffic totals 24,561,031 measured bytes. The report, two-note build and final integrity manifest remain to be integrated.
+
+## Integrated report
+
+The [updated scientific report](scientific-report.md) places the conditional reversal and its scale limitations first, then the growth, acute combination, human intervention and original molecular analyses. Figure 1 is exploratory. The earlier held-out numerical comparison remains separate in sections 5–8. The new short LaTeX note and manifest follow.
