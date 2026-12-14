@@ -71,3 +71,7 @@ Figures verified at `303ca7a`. Run `bash scripts/cx008.sh --input /path/to/cache
 ## Research note
 
 Driver and independent checks verified at `c7e2cca`. Run `bash scripts/cx008-note.sh`. Four-page [PDF](note.pdf) and [LaTeX](note.tex) include the predictions, proof and biological discriminator. Render inspected and references checked. Remaining deliverables are the standalone report, reproduction and provenance, manifest, remote replay and final verification.
+
+## Source map and prior art
+
+Research note verified at `fdf9ed0`. [Replay instructions and source map](reproduction.md) include all three hashes, licensing and cell ranges. The extended prior-art check includes Pisa et al. on actual acquired resistance to CENP-E inhibition. HTTP totals 7,414,832 bytes across 74 requests, under 75 CPU seconds. Historical predictions match all three frozen tables exactly. Next finalize report, manifest and clean replay.
