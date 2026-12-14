@@ -58,3 +58,7 @@ The [screen rows](../../results/cx006/human_drugs.tsv) show small positive pacli
 ## Provisional static mixture test
 
 [Mathematics and image calibration](mixture.md) and [code](../../src/cx006_mixture.py) reproduce the printed KP1 Bliss heatmap. A static bounded product mixture has a sharp 25-point ceiling. Five cells stay above it across 360 display variants plus a five-point allowance. A separate off-peak determinant contradicts a two-profile switch even allowing EPZ-dependent induction. Run `python3 -m src.cx006_mixture --fetch`. Verify with independent examples and preserve the readout nonlinearities and replication caveats. Source ledger is provisional. The growth test, sign comparisons and integrated report remain.
+
+## Provisional growth restriction
+
+[Approximate anchor analysis](growth.md) rejects a shared genotype ordering of division opportunities as the sole source of both reported response directions, even allowing ±0.10 in each reading. The necessary changes in the opportunity ratio are at least 1.84 and 3.32 under a proportional model. Different seeding and missing growth in the two deletion clones matter. The matched pulse readout is too close to the floor to resolve the interaction by digitization. The Fig. 4 assay description is corrected. Rebuild with `python3 -m src.cx006_anchors --fetch`. The molecular manifest refers to the previous report until the integrated release. Next check additional primary molecular interventions and the quantitative signs.

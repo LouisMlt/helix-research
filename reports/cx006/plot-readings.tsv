@@ -1,0 +1,26 @@
+figure	panel	version	group	role	x	y	y_zero	y_unit	upper_y	lower_y	comment
+4	E	left	R6	P	511	313.5	359	252	307	320	10 nM paclitaxel, midpoint of visible red caps
+4	E	left	D1	P	511	284	359	252	276	292	10 nM, pale blue partly under black, SD cap midpoint
+4	E	right	R6	P	700	314	359	254	308	320	same red reference replotted
+4	E	right	D2	P	700	266.5	359	254	262	271	10 nM, dark blue near black fit
+4	F	left	R6	E	206	505	594	474	501	509	10 micromolar EPZ015666
+4	F	left	D1	E	206	543	594	474	536	550	blue crosses black, broad cap midpoint reading
+4	F	right	R6	E	401	505	595.5	473	501	509	same red reference replotted
+4	F	right	D2	E	401	539	595.5	473	533	545	blue partly over black
+4	E	left	KP1	P_end	560	316	359	252	312	320	10 micromolar paclitaxel, high-dose endpoint
+4	E	left	R6	P_end	560	344	359	252	NA	NA	nearest red marker above fitted line
+4	E	left	D1	P_end	560	339.5	359	252	NA	NA	pale blue
+4	E	right	KP1	P_end	749	317	359	254	314	320	same black reference replotted
+4	E	right	R6	P_end	749	344	359	254	NA	NA	same red reference replotted
+4	E	right	D2	P_end	749	334	359	254	330	338	dark blue
+4	F	left	KP1	E_end	219	555	594	474	552	558	rightmost plotted point between 10 and 100 micromolar
+4	F	left	R6	E_end	219	513.5	594	474	506	521	last red marker
+4	F	left	D1	E_end	219	548	594	474	NA	NA	pale blue, overlapping cap
+4	F	right	KP1	E_end	414	555.5	595.5	473	552	559	same black reference replotted
+4	F	right	R6	E_end	414	513.5	595.5	473	506	521	same red reference replotted
+4	F	right	D2	E_end	414	535	595.5	473	NA	NA	dark blue
+5	C	recovery	vehicle_vehicle	count	124	308	416.5	263	293	323	unit is 40000 cells
+5	C	recovery	vehicle_P	count	167	401.5	416.5	263	NA	NA	mean bar among three squares
+5	C	recovery	E_E	count	210	399	416.5	263	392	407	continued EPZ
+5	C	recovery	E_P	count	253	414.5	416.5	263	NA	NA	sequential only, no E_vehicle control
+5	C	recovery	E_EP	count	295	415.5	416.5	263	NA	NA	continued EPZ plus paclitaxel, near axis
