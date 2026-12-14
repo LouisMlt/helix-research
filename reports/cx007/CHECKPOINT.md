@@ -45,3 +45,7 @@ Run `python3 -m src.cx007_stages` after turnover. [Derivation](stages.md). Early
 ## Sign reversal after verified 55c5d4e
 
 Run `python3 -m src.cx007_pool`. [Binding, adaptation and genotype tests](buffer.md). A single quadratic cost on available dimers predicts a unique minimum and a signed memory contrast. A density or signal advantage remains a serious alternative. Mouse data do not locate the minimum. Next complete scientific illustrations, independent tests, prior-art assessment and synthesis, then replay from the remote. CPU used about 100 s.
+
+## Figure set after verified 7a4705c
+
+`python3 -m src.cx007_figure` renders three original multipanel figures as PDF, SVG and PNG under results/cx007. The schematic is interpretive, all synthetic panels labeled. Next test envelope extrema against independent algorithms, verify the numerical implementation and assemble the standalone synthesis. Below 160 CPU seconds, no new sources since the turnover extension.
