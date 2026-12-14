@@ -67,3 +67,7 @@ Mechanistic stress tests verified at `ff8f7e4`. Run `python -m src.cx008_figure`
 ## Replay driver and independent checks
 
 Figures verified at `303ca7a`. Run `bash scripts/cx008.sh --input /path/to/cache` with Z, C and cinpm or use `--fetch`. Reuses `environment/requirements-cx007.txt`. Local regeneration left earlier CX-008 results byte-stable. All 78 tests passed with `python -m unittest discover -s tests -v`. Tests construct extremizers, verify alternative histogram witnesses and recompute scores. [Input omission stress](../../results/cx008/test_omissions.tsv) shows that the 5 pp criterion is fragile. Cumulative CPU below 70 seconds. Next complete scientific report, note, manifest and clean remote replay.
+
+## Research note
+
+Driver and independent checks verified at `c7e2cca`. Run `bash scripts/cx008-note.sh`. Four-page [PDF](note.pdf) and [LaTeX](note.tex) include the predictions, proof and biological discriminator. Render inspected and references checked. Remaining deliverables are the standalone report, reproduction and provenance, manifest, remote replay and final verification.

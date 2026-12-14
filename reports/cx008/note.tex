@@ -1,0 +1,139 @@
+\documentclass[a4paper,11pt]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,tabularx,xcolor,microtype,fancyhdr}
+\usepackage[margin=21mm,top=22mm,bottom=22mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{102D40}
+\definecolor{blue}{HTML}{0068A4}
+\definecolor{sea}{HTML}{00766D}
+\definecolor{slate}{HTML}{496477}
+\definecolor{light}{HTML}{EDF5F7}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,
+ pdftitle={Which divisions predict daughter death?},
+ pdfsubject={Cell fate after chromosome misalignment}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{blue}HELIX\quad\color{slate}Quantitative biology}
+\fancyhead[R]{\sffamily\small\color{slate}Cell fate\quad / \quad CX-008}
+\fancyfoot[L]{\sffamily\small\color{slate}Research note\quad / \quad 14 December 2026}
+\fancyfoot[R]{\sffamily\small\color{slate}Helix research\quad\textbf{\thepage}}
+\renewcommand{\headrule}{\color{blue}\hrule width\headwidth height .6pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\arraystretch}{1.15}
+\raggedbottom
+\newcommand{\topic}[1]{\par\pdfbookmark[1]{#1}{page\thepage}\noindent{\color{ink}\sffamily\bfseries\fontsize{19}{22}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\subt}[1]{\par\medskip{\sffamily\bfseries\color{blue}\large #1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\band}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\art}[1]{\par\noindent\includegraphics[width=\linewidth]{../../results/cx008/#1.pdf}\par}
+\newcommand{\repo}[2]{\href{https://github.com/LouisMlt/helix-research/blob/cx008/phenotype-model-discovery/#1}{#2}}
+\begin{document}
+\color{ink}
+\topic{Which divisions predict daughter death?}
+\textbf{Three published breast cancer experiments challenge a simple idea.} If a spindle forms extra poles, it can recover bipolar geometry before segregation. Can a second perturbation still kill the daughters? Published movies already show that CENP-E inhibition can do this [1--3]. We asked how accurately the frequency of chromosome misalignment predicts the size of that increase.
+
+\art{prediction}
+
+\small
+\lead{Figure 1.} In A, the reference is the microtubule drug alone. Forecasts use the combination's measured anaphase histogram, with the final fate withheld. The additive comparator transfers the inhibitor-alone risk difference. B compares an early spindle mixture and a squared deviation from expected DNA in nontransformed mammary cells. C is a retrospective limit, derived on page 2. Replicate ranges are descriptive. All plotted deaths occurred during observation.
+
+\normalsize
+\lead{Two tests and a follow-up.} Calibrated in Cal51 with vinorelbine, a trigger at two or more misaligned chromosomes predicted 49.09\% and 60.92\% for two reserved combinations. The observed means were 48.33\% and 57.25\%. Mean absolute error was 2.21 percentage points (pp), against 12.83 pp for the best ordinary baseline. A probabilistic one-loss law was close at 2.63 pp. A separately reserved 48-hour comparison gave 45.87\% predicted versus 50.00\% observed. Reconciling two source tables another way reduces that prediction to 42.74\%.
+
+\lead{A caution from mammary epithelia.} The early spindle model predicted 0.58\% and 39.19\% for the vinorelbine arms without and with Plk4 induction. Yet its exposed-group estimate of 53.73\% hides outcomes ranging from 3.70\% after early focusing to 74.07\% after persistent multipolar division. A good arm forecast can disguise a poor individual prediction.
+
+\band{The available measurements support a conditional prediction of acute death. They do not identify a lethal chromosome count, a treatment for acquired resistance or a durable loss of tumor outgrowth.}
+
+\newpage
+\topic{A limit on the spindle explanation}
+Let $p_i$ and $q_i$ be the fractions of dividing mothers in spindle class $i$ on a microtubule drug and after addition of inhibitor. Death is counted among \emph{daughters}. Each class can contribute an arbitrary positive number $g_i$ of scored daughters per mother. Require only that the expected yield for that class stays fixed. The resulting daughter weights satisfy $P_i\propto p_i g_i$ and $Q_i\propto q_i g_i$.
+
+\subt{A change in composition has a ceiling}
+On common positive support, let $L$ be the largest ratio $q_i/p_i$ divided by the smallest. For any vector of fixed class risks $0\le z_i\le1$, write $d_0=P\cdot z$ and $d_1=Q\cdot z$. Then
+\[
+\frac{d_1}{1-d_1}=
+\frac{\sum_i P_i(q_i/p_i)z_i}{\sum_i P_i(q_i/p_i)(1-z_i)}
+\le L\frac{d_0}{1-d_0},
+\qquad d_1\le R_L(d_0)=\frac{Ld_0}{1+(L-1)d_0}.
+\]
+This follows by bounding numerator and denominator separately. The bound is sharp. Concentrate baseline daughter weights $d_0$ and $1-d_0$ on classes with largest and smallest ratios, assigning risks one and zero. Other classes can approach zero weight.
+
+\subt{How much must risk move within a class?}
+Allow class risks $a_i$ to rise by at most $\delta$, set $s=1-\delta$, and apply the odds bound to $z_i=\min(1,a_i/s)$. Since new risks are bounded by $\delta+s z_i$, we have $d_1\le 1-s+sR_L(\min(1,d_0/s))$. Solving the quadratic for $s\ge d_0$ gives, with $u=d_0+1-d_1$,
+\[
+\delta\ \ge\ \delta_*=
+\left[1-\tfrac12\left(u+\sqrt{u^2+4(1-d_1)(L-1)d_0}\right)\right]_+ .
+\]
+Attain the upper envelope with risks $s$ and zero, baseline weights $d_0/s$ and $1-d_0/s$, then increase both risks by $\delta$. For $s<d_0$ the upper envelope is one.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Drug background & Early poles (\%) & $d_0$ (\%) & Ceiling (\%) & $d_1$ (\%) & $\delta_*$ (pp)\\
+\midrule
+Cal51, vinorelbine & $40.0\to41.5$ &12.30&12.99&25.40&12.43\\
+Cal51, eribulin & $60.0\to60.3$ &17.33&17.53&48.33&30.82\\
+MDA-MB-231, paclitaxel & $90.8\to92.2$ &39.75&44.37&57.25&13.40\\
+Cal51, paclitaxel & $86.7\to81.7$ &25.33&33.11&50.00&17.61\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\small The early-poles column gives the fraction with at least three poles before anaphase. The table treats arm means as effective mixtures. The fixed-risk ceiling allows either class to be the more lethal one.
+
+\normalsize
+\lead{Challenge to averaging.} Permute the four marginal lists in every possible alignment, allowing different reference risks and yields in each pair of movies. Even the smallest mean $\delta_*$ is 9.75, 18.28 and 7.94 pp for the three Cal51 series in table order. For MDA-MB-231 the lower bound becomes zero. These are restrictions on measured summaries. They cannot exclude sampling fluctuations or inhibitor-dependent changes in class yield. Zhou [1] also reports death in early-focusing vinorelbine divisions alone, rising from 10.83\% to 49.40\%.
+
+\lead{A finer test.} Partition Cal51 vinorelbine by initial polarity, polarity at anaphase and final daughter number. Even allowing any stable yield in each of four histories gives a ceiling of 18.12\%, below the observed 25.40\%. If the first three classes each produce two daughters and the last produces three, linear optimization with normalized movie weights reduces the ceiling to 14.72\%.
+
+\newpage
+\topic{A test with opposite predictions}
+A chromosome can remain near a spindle pole at anaphase onset. That observation does not guarantee its loss. If two such events jointly overwhelm tolerance, their concentration in the same mother should increase killing. If one loss suffices, dispersal may expose more daughters.
+
+\art{grouping}
+\small
+\lead{Figure 2.} Synthetic redistribution on a measured Cal51 eribulin background. Each pair depicts only the mothers involved in the transfer. Schematics omit most chromosomes. The added mean is computed across all mothers. The figure contains no new observed treatment outcomes.
+
+\normalsize
+Let $f(k)$ be the trigger probability at count $k$, $f(0)=0$, and $m_0$ its baseline average. Move mass $a$ from zero to one or $a/2$ from zero to two. With the transfer law on page 4, concentrated minus dispersed death is
+\[
+\Delta d=\frac{a(1-d_0)\theta}{2(1-m_0)}
+\left[f(2)-2f(1)+f(0)\right].
+\]
+The term in brackets is $+1$ for a threshold at two and $-\pi^2$ for at least one independent loss with probability $\pi$ per opportunity. At $a=0.5$ the contrast is $+12.61$ vs $-3.36$ pp. The sign comparison extends to any strictly increasing mapping of the same trigger burden to death. It requires matched observation, comparable daughter weighting, and no competing change in lethality.
+
+\band{The experiment must measure both the number of errors per mother and the number of daughters followed. A constant average number of errors cannot distinguish the two hypotheses. The predicted quantity is the change in death when the same extra errors are regrouped.}
+
+\newpage
+\topic{From anaphase to a recorded fate}
+\lead{Quantitative comparison.} For a fixed drug background, index inhibitor absence and presence by $i=0,1$. Use $m_i=E_i[f(K)]$ from the reported anaphase histogram. If exposure is nested, $q$ is the share newly triggered among initially untriggered mothers. Assume the baseline survivors face this same added risk, with conditional lethality $\theta$.
+\[
+q=\frac{[m_1-m_0]_+}{1-m_0},\quad
+\widehat d_1=d_0+(1-d_0)\theta q,\quad 0\le\theta\le1.
+\]
+At $m_0=1$, take $q=0$. PEtab Select enumerated eight alternatives on six inhibitor-arm summaries in Zhou [1], with a common working Gaussian scale of 0.05. Bounded least squares gave $\theta=0.571$ for $f(k)=\mathbf{1}_{\{k\ge2\}}$ and $0.581$ for $1-2^{-k}$. Both beat the additive reference by over ten points in mean absolute error. Their ordering changed under recoding of the upper bin. Top-coded counts, correlated observations and shared cell models limit inference.
+
+\subt{Why this cannot establish a two-hit mechanism}
+On vehicle alone in Scribano [3], addition of inhibitor raises death by 11 pp and the fraction with at least two misalignments by 5 pp. The literal rule that only newly triggered units can die fails at equal weight. Changing relative daughter yield to two thirds for triggered mothers and recalibrating also moves the two original test errors to 6.65 and 8.56 pp. Individual movie omissions can change the conclusion.
+
+As a separate check, give each background its own intercept and fit common nonnegative jumps $\beta_k$ in risk at counts $k=1,2,3$, keeping all risks in $[0,1]$. Linear programs that require agreement within 2.5 pp on all 16 means permit the redistribution contrast $0.25(\beta_2-\beta_1)$ to range from $-9.18$ to $+4.01$ pp. The data do not determine the sign, even within this monotone family.
+
+\subt{Biological scope}
+Compare matched divisions with zero, one or two errors, retaining sister links, actual chromosome identities and inheritance, mitotic duration and follow-up to death or renewed division. Outgrowth requires a separate endpoint. A causal comparison also needs independent variation in grouping with the same mean burden. No evidence here identifies this process in PRMT5-resistant KP1-R6 [4]. Treatment directions were known from the papers. We withheld numerical outcomes, recorded forecasts in Git and then scored them. The studies share researchers. This is a retrospective test.
+
+\subt{Primary sources and reproducibility}
+\small
+{[1]} Zhou et al. \emph{PLOS Biology} (2023), Figs. 2, 4 and 6. \doi{10.1371/journal.pbio.3002339}{doi:10.1371/journal.pbio.3002339}.\\
+{[2]} Tucker et al. \emph{Cancer Research} (2024), Fig. 6. \doi{10.1158/0008-5472.CAN-23-3332}{doi:10.1158/0008-5472.CAN-23-3332}.\\
+{[3]} Scribano et al. \emph{Science Translational Medicine} (2021), Fig. 6. \doi{10.1126/scitranslmed.abd4811}{doi:10.1126/scitranslmed.abd4811}.\\
+{[4]} Mueller et al. \emph{PNAS} (2021), Fig. 4. \doi{10.1073/pnas.2024055118}{doi:10.1073/pnas.2024055118}.
+
+\repo{reports/cx008/scientific-report.md}{Full report and source notes}\qquad
+\repo{reports/cx008/reproduction.md}{Reproduction}\qquad
+\repo{reports/cx008/protocol.md}{Frozen comparison}\qquad
+\repo{reports/cx008/geometry.md}{Demonstration}
+\end{document}
