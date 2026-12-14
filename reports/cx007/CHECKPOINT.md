@@ -61,3 +61,7 @@ Run `python3 -m src.cx007_pool`. [Binding, adaptation and genotype tests](buffer
 ## Report draft after verified 6d25dfc
 
 Sections 1–2 preserve the status of the starting phenotype, early-time predictions and control failures. Source and priority ledger now measures 19,330,572 bytes including failed requests. Continue with the signaling comparison, growth theorem, references and editable note. The PDF links become available with that build. No new experiments or therapeutic assertions.
+
+## Complete synthesis after verified fabab77
+
+The [report](scientific-report.md) now includes the frozen eight-way comparison, the distributional counterexample, the sign theorem, the comparison table and numbered scientific references. Next complete the LaTeX companion, manifest and clean replay. Head link and verification will be reported after the final push.
