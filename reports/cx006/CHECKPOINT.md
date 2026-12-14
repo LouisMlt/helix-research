@@ -110,3 +110,7 @@ The [phenotype evidence ledger](phenotype-constraints.tsv) and [reproduction gui
 ## Integrated report
 
 The [updated scientific report](scientific-report.md) places the conditional reversal and its scale limitations first, then the growth, acute combination, human intervention and original molecular analyses. Figure 1 is exploratory. The earlier held-out numerical comparison remains separate in sections 5–8. The new short LaTeX note and manifest follow.
+
+## Short quantitative note
+
+[New LaTeX source](response-note.tex) and [five-page PDF](response-note.pdf) present the common mechanism prediction, the delay requirement, the mixture constraints and separate human evidence. Both pdfLaTeX builds complete in two passes with unchanged original molecular note. The printed sub-anchor paclitaxel points merit a final resolution check before freezing the complete replay.

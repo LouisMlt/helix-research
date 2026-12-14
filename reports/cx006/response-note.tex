@@ -1,0 +1,155 @@
+\documentclass[a4paper,11pt]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,tabularx,xcolor,microtype,fancyhdr}
+\usepackage[margin=21mm,top=22mm,bottom=22mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{102D40}
+\definecolor{blue}{HTML}{0068A4}
+\definecolor{sea}{HTML}{00766D}
+\definecolor{slate}{HTML}{496477}
+\definecolor{light}{HTML}{EDF5F7}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,
+ pdftitle={A reversal required by a shared mechanism},
+ pdfsubject={Drug-response constraints after STMN2 loss}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{blue}HELIX\quad\color{slate}Quantitative biology}
+\fancyhead[R]{\sffamily\small\color{slate}Drug response\quad / \quad CX-006}
+\fancyfoot[L]{\sffamily\small\color{slate}Research note\quad / \quad 14 December 2026}
+\fancyfoot[R]{\sffamily\small\color{slate}Helix research\quad\textbf{\thepage}}
+\renewcommand{\headrule}{\color{blue}\hrule width\headwidth height .6pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\arraystretch}{1.15}
+\raggedbottom
+\newcommand{\topic}[1]{\par\pdfbookmark[1]{#1}{page\thepage}\noindent{\color{ink}\sffamily\bfseries\fontsize{19}{22}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\subt}[1]{\par\medskip{\sffamily\bfseries\color{blue}\large #1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\band}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\cc}{\ensuremath{\Delta\mathrm{C}2}}
+\newcommand{\ee}{\mathbb E}
+\newcommand{\Mueller}{\doi{10.1073/pnas.2024055118}{Mueller et al. (2021)}}
+\newcommand{\Girao}{\doi{10.1038/s41467-024-54155-8}{Girão et al.}}
+\newcommand{\repo}[2]{\href{https://github.com/LouisMlt/helix-research/blob/cx006/mechanistic-causality/#1}{#2}}
+\begin{document}
+\color{ink}
+\topic{A reversal required by a shared mechanism}
+\textbf{STMN2, resistance to PRMT5 inhibition and collateral paclitaxel sensitivity}
+
+In mouse lung cancer cells, \Mueller{} found that two \textit{Stmn2} deletion derivatives of the resistant line KP1-R6 lost resistance to EPZ015666 and became less sensitive to paclitaxel. Could both changes reflect one harmful process, such as excessive modification of spindle microtubules?
+
+\band{\lead{New conditional prediction.} If the drugs increase a single injury level with monotone clone responses on a daily log scale, the reported anchors require a substantial change to fit. At a ten-point reading allowance and with continuous exposure, a dose \emph{below} 10\,nM paclitaxel must give KP1-R6 an advantage over \emph{both} derivatives. At 10\,nM the observed ordering is the reverse.}
+
+\includegraphics[width=\linewidth]{../../results/cx006/axis.pdf}
+
+{\small\lead{Figure 1.} In A the cost from a lower injury must fit inside the entire cost at a higher injury. B gives the minimum change on the original signal scale. In C both axes are logarithmic and express the ratios as four-day equivalents. The two estimates share the same R6 measurement. The green region comes from EPZ015666. Its occurrence on the paclitaxel curve is unverified.}
+
+\subt{What the conclusion depends on}
+The analysis uses approximate plotted means in Fig.~4E,F of one study. Display uncertainty does not describe variation between experiments. The result tests a common response law. It does not identify MATCAP, resolve absolute survival or imply therapeutic benefit.
+\par\smallskip
+{\small\repo{reports/cx006/scientific-report.md}{Full report and evidence ledgers}\hfill
+\repo{reports/cx006/reproduction.md}{Calculations and reproduction}}
+
+\newpage
+\topic{The sharp constraint and its escape routes}
+Let $R$ be KP1-R6 and $D_1,D_2$ its deletion derivatives. The approximate vehicle-normalized signals $V$ and observation times $t$ in days are
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Condition & $t$ & $R$ & $D_1$ & $D_2$\\
+\midrule
+$P$ \quad Paclitaxel, 10\,nM & 4 & 0.43 & 0.70 & 0.88\\
+$E$ \quad EPZ015666, 10\,$\mu$M & 5 & 0.74 & 0.43 & 0.46\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subt{An exact test without fitting a survival curve}
+For genotype $g$ and drug condition $d$ suppose the daily cost is
+\[
+ b_{gd}=-\log V_{gd}/t_d=c_d+f_g(x_d),\qquad c_d\ge0,\quad f_g(0)=0.
+\]
+Every $f_g$ is nondecreasing on the same positive injury axis. Slopes, saturation and thresholds may differ. The genotype-independent cost $c_d$ is free for each drug. If $x_i\le x_j$, then
+\[
+ b_{gi}-\min_h b_{hi}\le f_g(x_i)\le f_g(x_j)\le b_{gj}.
+\]
+This is sufficient for two conditions. Set $c_i=\min_h b_{hi}$ and $c_j=0$, then interpolate the two residuals monotonically from zero. For interval costs $[L,U]$ the exact test is $L_{gi}-\min_h U_{hi}\le U_{gj}$ for every clone.
+
+With $\pm0.05$ per signal, $E$ first requires at least $0.0596$ per day in deletion 2 and $P$ provides at most $0.0463$. The reverse order requires $0.1379$ per day in R6 and $E$ provides at most $0.0746$. A change of $0.06356$ suffices for the first order. For the reverse it takes $0.10718$. A synthetic witness fits both doses and both high endpoints at $0.065$. Separate linear programs reproduced thresholds for all 24 orders of the four conditions.
+
+\subt{One dose must restore both contrasts}
+At $\pm0.10$, only $x_E<x_P$ survives on the daily scale. A continuous path from vehicle to $x_P$ must cross $x_E$ at some $p^\star<10$\,nM. The shared cost cancels. At this \emph{same} concentration,
+\[
+ \frac{V_R(p^\star)}{V_{D_k}(p^\star)}
+ =\left(\frac{V_R(E)}{V_{D_k}(E)}\right)^{4/5},\quad k=1,2.
+\]
+This identity only needs the shared path and response scale once the ordering is given. Central readings imply about $1.56$ and $1.46$. At $\pm0.10$ the lower bounds are about $1.17$ and $1.11$. A spatial redistribution, different vehicle states or drug-specific coupling can evade the prediction. With $w_df_g$ replacing $f_g$, the central values require $w_P/w_E\lesssim0.34$ or $\gtrsim2.97$.
+\par\smallskip
+{\small\repo{reports/cx006/axis.md}{Proof for any number of conditions}\hfill
+\repo{results/cx006/axis_orders.tsv}{All orders and signal scales}}
+
+\newpage
+\topic{How much extra time would resistance cost?}
+\includegraphics[width=\linewidth]{../../results/cx006/response.pdf}
+
+{\small\lead{Figure 2.} A and B concern two derivatives of one selected line. Colors carry across panels. The comparison in red is a different perturbation in U2OS. C and D concern a separate acute combination assay. The outlined cells are the four scores in D. Sources are \Mueller{}, Figs.~2G, 4E,F and 5D, and \Girao{}, Fig.~2c.}
+
+\subt{An outgrowth requirement conditional on equal vehicles}
+Suppose R6 completes $n$ effective binary divisions in $t=7200$ minutes under EPZ015666. With constant cycles, equal control growth and equal signal per viable cell, a repeated extra time $d$ in the derivative must supply the entire log difference $L=\log(V_R/V_D)$,
+\[
+ L=n\log(2)\frac{d}{t/n+d},\qquad d=\frac{t}{n}\frac{L}{n\log(2)-L}.
+\]
+A dilution proxy gives $n\simeq8.72$. The central readings require \textbf{84 and 70 minutes per cycle}. At $\pm0.10$ the requirements fall to 28 and 18 minutes. If instead the extra time is 6.90 minutes, the central gaps additionally require a decrease of about 5.7\% and 4.7\% in productive yield per generation. Neither delay nor productive yield was measured in these derivatives.
+\par\smallskip
+{\small\repo{reports/cx006/growth.md}{Variable generation times and vehicle effects}\hfill
+\repo{results/cx006/cycle_limits.tsv}{Sensitivity table}}
+
+\newpage
+\topic{What a combination heatmap can exclude}
+The three-day simultaneous experiment in \Mueller{}, Fig.~5D, is separate from the resistant-line curves. Only one of three experiments is displayed. The paper describes KP1 and also mentions R6 in Methods. This panel has no paired deletion or resistant-line contrast.
+
+\subt{A sharp ceiling for complementary sensitivities}
+Weight each stable subpopulation by its untreated contribution to total signal. Write $a,b\in[0,1]$ for its single-drug outputs and $c\ge0$ for its combined output, all relative to its vehicle. Under linear aggregation let $x=\ee[a],y=\ee[b],z=\ee[c]$. The fractional excess over Bliss is $s=xy-z$. If $c\ge ab$, then
+\[
+ s\le-\operatorname{Cov}(a,b)\le
+ \sqrt{\operatorname{Var}(a)\operatorname{Var}(b)}\le \tfrac14 .
+\]
+Equally weighted states with complementary responses $(1,0)$ and $(0,1)$ attain the ceiling. Even the weaker requirement $c\ge a+b-1$ suffices, since $x+y\le1+z$ implies $xy-z\le(1-z)^2/4$ for $z\le1$. For $z>1$ the score is negative.
+
+Of 196 dose pairs, 11 exceed 25 points in the central reconstruction. Five remain above 25 over 360 image readings plus five points of additional allowance. The highest match, near 43, touches the edge of the key. Cap at 40 and subtract five as a stress test.
+
+\band{\lead{How large a departure?} For $s=0.35$ and unrestricted joint effects,
+\[
+ \ee[ab-c]\ge x+y-1-z\ge2\sqrt{s+z}-1-z\ge2\sqrt{s}-1\simeq0.183.
+\]
+The last step uses $s+z\le1$. This is a minimum average deviation in units of vehicle signal. It cannot be read as a fraction of dead cells.}
+A concave assay function giving 0.592 signal at half input could reproduce 35 points with complementary states. Aligned errors in the arms of about 0.061 could also suffice. Neither diagnostic quantifies run-to-run uncertainty.
+
+\subt{A two-profile switch imposes another restriction}
+Suppose EPZ dose $u$ changes the fraction of output in one of two fixed paclitaxel profiles from $w$ to $w_u$ by selection or induction. If the total EPZ output is $x_u$,
+\[
+ s(u,p)=x_u(w-w_u)[b_1(p)-b_0(p)],\qquad
+ 100\,s\ \text{in Fig.~2D}\ \simeq
+ \begin{pmatrix}31.4&2.3\\11.4&22.6\end{pmatrix}.
+\]
+Rows are 12 and 6\,nM paclitaxel. Columns are 12.5 and 0.049\,$\mu$M EPZ. The determinant must vanish under this model. It stays positive after the reading stress test. This exploratory rectangle was chosen from the displayed matrix. Multiple profiles, changing timing and assay distortion remain possible.
+\par\smallskip
+{\small\repo{reports/cx006/mixture.md}{Sharpness and readout alternatives}\hfill
+\repo{results/cx006/bliss_cells.tsv}{All 196 readings}}
+
+\newpage
+\topic{Do the responses transfer to human cells?}
+\includegraphics[width=\linewidth]{../../results/cx006/transfer.pdf}
+
+{\small\lead{Figure 3.} A shows pooled differences after MATCAP depletion in \Girao{}, Fig.~2. B shows ratios from \doi{10.1038/s41556-026-02079-4}{Meiring et al.}, Fig.~3d and Extended Data 4d. C uses \doi{10.3390/biom16081198}{Fu et al.}, Tables S2--S3. D uses \doi{10.1083/jcb.202205092}{Lopes et al.}, Figs.~6--7, and \doi{10.1038/s41419-024-07155-x}{Wang et al.}, Fig.~3A. These systems differ in lineage, drug schedule and perturbation.}
+
+\subt{Where the evidence separates}
+\lead{Drug response.} After MRTX1719 selection the published paclitaxel differences were $+0.0313$ and $+0.0265$ (adjusted $p=0.227,0.366$). All six taxane differences point away from sensitization. No taxane met the study's hit rule. The lowest screened concentration was 100\,nM, ten times the mouse anchor. These summaries cannot test the predicted low-dose reversal.
+
+\lead{Lattice signalling.} Paclitaxel decreased the U2OS GEF-H1 ratio more than MATCAP expression in every comparison of the reported experiment means. The protocols did not match local tail processing. A taxane-induced change in this readout cannot by itself identify MATCAP action.
+
+\band{The decisive resistance question is whether selective correction of an abnormal catalytic output improves both alignment and outgrowth preferentially after STMN2 loss, with recruitment and PRMT5 suppression preserved. These studies leave that question open.}
+\end{document}
