@@ -59,3 +59,7 @@ Follow-up evaluation verified at `5337f0d`. Run `python -m src.cx008_bounds /pat
 ## Prospective test
 
 Geometry verified at `dfce1d8`. Run `python -m src.cx008_challenge /path/to/cache`. [Matched-mean contrast](discriminator.md) gives opposite signs for clustering two errors. LP profiles show both signs compatible with existing summaries. The literal two-hit interpretation fails on a vehicle comparison. Heterogeneous yields and class risks require attention. Next create original scientific figures, tests, report and PDF, then replay from GitHub. Under 60 CPU seconds and 7.24 MB.
+
+## Artwork
+
+Mechanistic stress tests verified at `ff8f7e4`. Run `python -m src.cx008_figure`. [Measured and predicted](../../results/cx008/prediction.pdf) and [synthetic redistribution](../../results/cx008/grouping.pdf) are distinct original figures with PDF, SVG and PNG exports. Inspected both renders. Next complete independent checks, report, PDF note and fresh GitHub replay. CPU below 70 seconds.
