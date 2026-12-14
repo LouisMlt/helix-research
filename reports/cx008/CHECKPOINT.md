@@ -63,3 +63,7 @@ Geometry verified at `dfce1d8`. Run `python -m src.cx008_challenge /path/to/cach
 ## Artwork
 
 Mechanistic stress tests verified at `ff8f7e4`. Run `python -m src.cx008_figure`. [Measured and predicted](../../results/cx008/prediction.pdf) and [synthetic redistribution](../../results/cx008/grouping.pdf) are distinct original figures with PDF, SVG and PNG exports. Inspected both renders. Next complete independent checks, report, PDF note and fresh GitHub replay. CPU below 70 seconds.
+
+## Replay driver and independent checks
+
+Figures verified at `303ca7a`. Run `bash scripts/cx008.sh --input /path/to/cache` with Z, C and cinpm or use `--fetch`. Reuses `environment/requirements-cx007.txt`. Local regeneration left earlier CX-008 results byte-stable. All 78 tests passed with `python -m unittest discover -s tests -v`. Tests construct extremizers, verify alternative histogram witnesses and recompute scores. [Input omission stress](../../results/cx008/test_omissions.tsv) shows that the 5 pp criterion is fragile. Cumulative CPU below 70 seconds. Next complete scientific report, note, manifest and clean remote replay.

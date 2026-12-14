@@ -186,8 +186,12 @@ def discriminator():
     finish(fig, "grouping", "Synthetic comparison  •  No matched intervention was observed. The two cartoons show the mothers affected by redistribution, not all cells.")
 
 
-if __name__ == "__main__":
+def render():
     setup()
     mpl.rcParams.update({"svg.hashsalt": "cx008"})
     validation()
     discriminator()
+
+
+if __name__ == "__main__":
+    render()
