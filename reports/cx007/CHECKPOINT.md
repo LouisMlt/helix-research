@@ -57,3 +57,7 @@ Run `python3 -m src.cx007_pool`. [Binding, adaptation and genotype tests](buffer
 ## Runnable analysis after verified c5ef6cb
 
 [Replay](reproduction.md). Full local numerical replay from source files regenerated tables and figures without changes. All 17 new and 49 inherited tests passed. All 154 inherited digest entries matched. Meiring Fig. 1 label check brought new scientific traffic to 19,267,595 bytes. CPU from cgroup under 160 s since baseline. Next finalize numbered report and illustrated LaTeX note, then verify exact head and fresh checkout. No claim of CI execution.
+
+## Report draft after verified 6d25dfc
+
+Sections 1–2 preserve the status of the starting phenotype, early-time predictions and control failures. Source and priority ledger now measures 19,330,572 bytes including failed requests. Continue with the signaling comparison, growth theorem, references and editable note. The PDF links become available with that build. No new experiments or therapeutic assertions.
