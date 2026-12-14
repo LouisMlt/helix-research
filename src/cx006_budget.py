@@ -79,9 +79,14 @@ def epistasis(root, fetch):
     d, rows, out = {}, [], []
     for r in inputs:
         if r["point_label_nM"] == "NA":
-            x, y, zero, top, scale = (int(r[k]) for k in ("x", "y", "y0", "ytop", "top_nM"))
-            z = images[r["key"]][y-2:y+3, x-10:x+11, :]
+            x, y = int(r["x"]), float(r["y"])
+            zero, top, scale = (int(r[k]) for k in ("y0", "ytop", "top_nM"))
+            z = images[r["key"]][int(y)-2:int(y)+3, x-10:x+11, :]
             check((z.mean(axis=2) < 120).sum() > 10, "Missing bar")
+            if r["arm"] in {"TTL", "MCAK", "TTL_CENPE", "MCAK_CENPE", "both"}:
+                # The fill begins just under the mean. Do not select the upper SD cap.
+                fill = images[r["key"]][int(y)+1:int(y)+5, x-9:x+10]
+                check((np.ptp(fill, axis=2) > 55).sum() >= 10, "Mean versus SD cap")
             midpoint = scale*(zero-y)/(zero-top)
         else:
             midpoint = float(r["point_label_nM"])
