@@ -1,10 +1,15 @@
 """Vector figures for the extension. Measurements and derived limits have distinct labels."""
+from itertools import product
+
 import matplotlib as mpl
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.patches import Rectangle
 import numpy as np
 
+from scipy.spatial import ConvexHull
+
+from .cx006_axis import signals
 from .cx006_budget import duration
 from .cx006_figure import (BLUE, GOLD, INK, LIGHT, PALE, PURPLE, RED, SLATE,
                            TEAL, grid, head, panel, save, setup)
@@ -202,7 +207,88 @@ def transfer():
     save(fig, "transfer")
 
 
+def joint():
+    """Feasibility and the simultaneous crossing on a common four-day scale."""
+    fig = plt.figure(figsize=(10.5, 6.85))
+    head(fig, "Could one harmful process explain the two drug responses?",
+         "KP1-R6 and two deletion clones  /  Daily log inhibition with arbitrary monotone clone responses", "CX-006")
+    panel(fig, .04, .84, "A", "A shortfall in either order")
+    fig.text(.04, .800, "Allow ±0.05 in each normalized signal. A lower injury must",
+             size=8.7, color=SLATE)
+    fig.text(.04, .773, "leave a clone contrast no larger than the higher total cost.", size=8.7, color=SLATE)
+    ax = fig.add_axes([.155, .574, .285, .131])
+    rows = [r for r in read("axis_limits") if r["group"] == "R6+D1+D2" and r["allowance"] == "0.05"]
+    for i, row in enumerate(rows):
+        need, have = [float(row[k]) for k in ("min_excess_per_day", "max_later_per_day")]
+        ax.hlines(1-i, have, need, color=SLATE, lw=1.6)
+        for x, color, sym, align in ((need, RED, "D", "left"), (have, BLUE, "o", "right")):
+            ax.scatter(x, 1-i, marker=sym, color=color, s=48, zorder=3)
+            ax.text(x+(.006 if align == "left" else -.006), 1-i-.09, f"{x:.3f}",
+                    color=color, size=8.4, ha=align, weight="bold")
+    ax.set(xlim=(0, .182), ylim=(-.55, 1.65), xticks=[0, .05, .1, .15],
+           yticks=[1, 0], yticklabels=["EPZ lower\nDeletion 2", "Paclitaxel lower\nR6"],
+           xlabel="Inhibitory cost per day")
+    ax.tick_params(axis="y", length=0)
+    ax.legend(handles=[Line2D([], [], lw=0, marker=m, ms=6, color=c, label=l)
+                       for m, c, l in (("o", BLUE, "Available maximum"), ("D", RED, "Required minimum"))],
+              loc="upper center", bbox_to_anchor=(.39, 1.45), ncol=2, handletextpad=.2,
+              columnspacing=1.2, fontsize=8.2)
+    panel(fig, .04, .415, "B", "What size change permits a fit?")
+    fig.text(.04, .376, "Smallest uniform reading allowance across all three clones", color=SLATE, size=8.5)
+    ax = fig.add_axes([.158, .185, .286, .142])
+    ax.axvspan(5, 10, color=PALE)
+    for x in (5, 10):
+        ax.axvline(x, lw=1, c=SLATE, ls=":")
+    for j, order in enumerate(("E<P", "P<E")):
+        thresholds = [100*float(r["min_reading_change"]) for r in read("axis_orders")
+                      if r["order"] == order and r["group"] == "R6+D1+D2"]
+        col = (TEAL, PURPLE)[j]
+        ax.scatter(thresholds, [2, 1, 0], color=col, s=44, marker="os"[j], zorder=3,
+                   label=("EPZ lower", "Paclitaxel lower")[j])
+    ax.tick_params(axis="y", length=0)
+    ax.set(xlim=(0, 12), ylim=(-.55, 2.55), xticks=[0, 2.5, 5, 7.5, 10, 12],
+           yticks=[2, 1, 0], yticklabels=["Daily log", "Terminal log", "Linear"],
+           xlabel="Signal change (percentage points)")
+    ax.legend(loc="upper center", bbox_to_anchor=(.40, 1.34), ncol=2, handletextpad=.2, fontsize=8.2)
+
+    panel(fig, .505, .84, "C", "A joint reversal at an intermediate dose")
+    fig.text(.505, .800, "Four-day equivalent R6 / deletion ratios from the two anchors", color=SLATE, size=8.7)
+    ax = fig.add_axes([.581, .338, .339, .42])
+    ax.axhline(0, c=SLATE, lw=.9, ls=":")
+    ax.axvline(0, c=SLATE, lw=.9, ls=":")
+    for cond, t, col, mark in (("E", 5, TEAL, "s"), ("P", 4, PURPLE, "o")):
+        lo, hi = signals(("R6", "D1", "D2"), (cond,))
+        for e, alpha in ((.1, .10), (.05, .22)):
+            # Convex hull is exact in log space. Both ratios share the R6 numerator.
+            cloud = np.array([4/t*np.log(r/np.array([a, b]))
+                              for r, a, b in product(*zip(lo[0]-e, hi[0]+e))])
+            pts = cloud[ConvexHull(cloud).vertices]
+            ax.fill(*pts.T, color=col, alpha=alpha, lw=0)
+            ax.plot(*np.vstack((pts, pts[0])).T, color=col, lw=.8)
+        m = (lo[0]+hi[0])/2
+        ax.scatter(*(4/t*np.log(m[0]/m[1:])), s=52, color=col, marker=mark, zorder=4)
+    ax.scatter(0, 0, c=INK, s=51, marker="D", zorder=5)
+    ax.text(-.06, .06, "Vehicle", ha="right", color=INK, size=8.5, weight="bold")
+    ax.text(-1.07, -.25, "Paclitaxel\n10 nM", color=PURPLE, size=8.4, weight="bold")
+    ax.text(.08, .74, "EPZ015666   10 µM", color=TEAL, size=8.4, weight="bold")
+    tick = [.4, .6, 1, 1.5, 2]
+    ax.set(xlim=(-1.13, .97), ylim=(-1.25, .92), xticks=np.log(tick), yticks=np.log(tick),
+           xticklabels=tick, yticklabels=tick, xlabel="R6 / deletion 1", ylabel="R6 / deletion 2")
+    fig.text(.513, .241, "Inner and outer regions show ±0.05 and ±0.10 reading allowances.",
+             color=SLATE, size=8.2)
+    fig.add_artist(Rectangle((.504, .093), .456, .12, transform=fig.transFigure, fc=PALE))
+    fig.text(.519, .178, "If EPZ gives the lower injury, a continuous paclitaxel response", size=8.6)
+    fig.text(.519, .15, "must reach the green region at a dose below 10 nM.", size=8.6)
+    fig.text(.519, .119, "At ±0.10, both ratios must reach at least about 1.17 and 1.11.",
+             color=TEAL, weight="bold", size=8.5)
+    fig.add_artist(Line2D([.04, .96], [.071, .071], color=LIGHT, lw=1.1))
+    fig.text(.04, .033, "Mueller et al. (2021), Fig. 4E–F   /   Estimated plotted means. Regions describe reading uncertainty only. The reversal is a prediction.",
+             color=SLATE, size=8.3)
+    save(fig, "axis")
+
+
 if __name__ == "__main__":
     setup()
     response()
     transfer()
+    joint()
