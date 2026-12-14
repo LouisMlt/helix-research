@@ -15,3 +15,7 @@ To resume, clone the branch, read this file and compare `git rev-parse HEAD` wit
 ## Source decision
 
 [Inventory](inventory.md) selected Zhou S1 Data and Tucker supplement 14. About 4.33 MB of metered access including metadata, under 15 cgroup CPU seconds elapsed. No numerical test outcomes inspected. Download ledger keys Z and C outside the clone and verify their hashes. Next lock the two tests before reading any outcomes.
+
+## Statistical lock
+
+Inventory verified at `28235dd`. [Protocol](protocol.md) fixes two studies, input-only test features, candidate laws, scores and interpretation. No numerical outcome inspected. Next build and push the masked prediction pipeline. Do not open the withheld 4A fates, 2C checks, 6E or 6M combination outcomes until predictions are on GitHub.
