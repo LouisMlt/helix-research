@@ -62,3 +62,7 @@ The [screen rows](../../results/cx006/human_drugs.tsv) show small positive pacli
 ## Provisional growth restriction
 
 [Approximate anchor analysis](growth.md) rejects a shared genotype ordering of division opportunities as the sole source of both reported response directions, even allowing ±0.10 in each reading. The necessary changes in the opportunity ratio are at least 1.84 and 3.32 under a proportional model. Different seeding and missing growth in the two deletion clones matter. The matched pulse readout is too close to the floor to resolve the interaction by digitization. The Fig. 4 assay description is corrected. Rebuild with `python3 -m src.cx006_anchors --fetch`. The molecular manifest refers to the previous report until the integrated release. Next check additional primary molecular interventions and the quantitative signs.
+
+## Molecular intervention follow-up
+
+The [bridge analysis](bridge-protocol.md) specifies tests of mitotic delay and a competing lattice sensor before numerical workbook analysis. Recovered the Girão workbook by a 32,768-byte directory and a 96,887-byte interval. Meiring et al. provide experiment averages alongside cell measurements. No prior fit or change to the original cleavage model.
