@@ -116,6 +116,48 @@ def score(data):
     return out, delays
 
 
+def controls(base, folder, fetch):
+    chases = list(readings("control.jpg", "fig1.tsv", folder, fetch))
+    scored, _ = score(chases)
+    table("control_shape", scored)
+    comparisons = []
+    for test, orig in (("1B", "3A"), ("1E", "3C")):
+        y = next(z[3] for z in chases if z[0] == test)
+        x = next(z[3] for z in base if z[0] == orig and z[1] == "CHX")
+        for model, pred in ((orig, x), ("two_hours", 2**(-TIMES/2))):
+            comparisons.append(dict(target=test, model=model, abs1=abs(pred[0]-y[0]),
+                                    abs2=abs(pred[1]-y[1]), abs4=abs(pred[2]-y[2]),
+                                    rmse=np.mean((pred-y)**2)**.5))
+    table("control_transfer", comparisons)
+    # Opened with the controls. Exploratory counterfactual bound, no likelihood.
+    from itertools import combinations
+    out, pairs = [], []
+    for panel in ("1G", "1I"):
+        ticks = next(z for z in rows(DOC/"fig1.tsv") if z["panel"] == panel)
+        r = next(z for z in scored if z["panel"] == panel)
+        c, ec = r["w"], r["sd4"]
+        drugs = {}
+        for rec in rows(DOC/"inhibitors.tsv"):
+            if rec["panel"] == panel:
+                scale = float(ticks["px_per_unit"])
+                y = 1+(float(ticks["y_one"])-float(rec["y4"]))/scale
+                e = (float(rec["bottom4"])-float(rec["top4"]))/(2*scale)
+                drugs[rec["condition"]] = y, e
+                out.append(dict(panel=panel, drug=rec["condition"], time_h=4, chx=c, relative=y,
+                                sd=e, difference=y-c, outside_unit=max(0, y-1)))
+        for (u, (a, ea)), (v, (b, eb)) in combinations(drugs.items(), 2):
+            def bound(i, j, h):
+                if a-i > 1 or b-j > 1:
+                    return "NA"
+                return max(0., a-i+b-j-1-c-h)
+            pairs.append(dict(panel=panel, first=u, second=v, central=bound(0, 0, 0),
+                              allowance05=bound(.05, .05, .05), allowance10=bound(.1, .1, .1),
+                              SD_box=bound(ea, eb, ec), min_allowance=max(a-1, b-1, 0., (a+b-1-c)/3)))
+    table("inhibitors", out)
+    table("shared_loss", pairs)
+
+
+
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--fetch", action="store_true")
@@ -125,3 +167,4 @@ if __name__ == "__main__":
     scores, examples = score(base)
     table("turnover", scores)
     table("lag_examples", examples)
+    controls(base, args.input, args.fetch)

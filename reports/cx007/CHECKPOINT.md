@@ -33,3 +33,7 @@ Run `python3 -m src.cx007_score --fetch` after the PEtab calibration. Paclitaxel
 ## Turnover analysis after verified a7cb96e
 
 Run `python3 -m src.cx007_turnover --fetch`. [Proof and caveats](loss.md). Both PTX arms exceed a common four-hour ceiling at central readings but ±0.02 restores feasibility. Control and mutant tensions limit specificity. All Fig. 3 curves compatible inside approximate SD boxes. Before opening the Fig. 1 numerical controls, supplement the frozen RMSE comparison with the same shape check for each complete Fig. 1 CHX-only trajectory at 1, 2 and 4 h. No test on incomplete interventions. See the [original protocol](protocol.md). New control image still unexamined. Source transfers below 6 MB, under 120 CPU seconds.
+
+## Control transfer after verified d26c3d8
+
+Same turnover command now includes Fig. 1. [Results](controls.md). The reference half-life beats cross-panel transfer in both systems. Three CHX control trajectories themselves challenge instant equilibration, preventing PTX-specific interpretation. Added post-inspection inhibitor overlap bounds. Next derive discriminating predictions for genotype contrasts and explicit dependence on the measurement model. Meter below 12 MB and 140 CPU seconds.
