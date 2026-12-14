@@ -114,3 +114,7 @@ The [updated scientific report](scientific-report.md) places the conditional rev
 ## Short quantitative note
 
 [New LaTeX source](response-note.tex) and [five-page PDF](response-note.pdf) present the common mechanism prediction, the delay requirement, the mixture constraints and separate human evidence. Both pdfLaTeX builds complete in two passes with unchanged original molecular note. The printed sub-anchor paclitaxel points merit a final resolution check before freezing the complete replay.
+
+## Exploratory check of the implied reversal
+
+The printed sub-anchor points and pixel positions have been inspected. The 1 nM centers suggest a near-unit signal for deletion 1 and about 0.57 for R6. Test the crossing below and above this point separately by bounding the change of each individual response between ordered doses. Below the point, compare the R6 vehicle signal with the deletion 1 signal at 1 nM. Above it, compare R6 at 1 nM with deletion 2 at 10 nM. Avoid relying on deletion readings above one as evidence against the model. Calculate the minimum upward excursion that at least one response would require, stress the reading limits and keep this stronger shape assumption separate from the four-condition fit. This is post hoc model criticism, without a new validation set.
