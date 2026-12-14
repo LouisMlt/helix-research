@@ -41,3 +41,7 @@ Same turnover command now includes Fig. 1. [Results](controls.md). The reference
 ## Staged turnover after verified 6227c79
 
 Run `python3 -m src.cx007_stages` after turnover. [Derivation](stages.md). Early measurements distinguish a synchronized two-step process from a large equilibrium family, even with separate rates and ±0.05 reading allowance. Partial advancement of the initial cohort erases separation. The scientific transfer meter is 18,968,358 bytes including the McShane accepted manuscript. CPU under 150 s since start. Next test an explicit physical mapping to the sign of genotype effects.
+
+## Sign reversal after verified 55c5d4e
+
+Run `python3 -m src.cx007_pool`. [Binding, adaptation and genotype tests](buffer.md). A single quadratic cost on available dimers predicts a unique minimum and a signed memory contrast. A density or signal advantage remains a serious alternative. Mouse data do not locate the minimum. Next complete scientific illustrations, independent tests, prior-art assessment and synthesis, then replay from the remote. CPU used about 100 s.
