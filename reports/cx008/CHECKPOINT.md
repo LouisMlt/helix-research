@@ -51,3 +51,7 @@ Follow-up protocol verified at `8e098ca`. Run `python -m src.cx008_transport /pa
 ## Follow-up score
 
 Predictions verified at `4a6e736` before opening 6O. Run `python -m src.cx008_transport /path/to/cache --score`. Observed 50.0% (range 45–57). Two-misalignment prediction 45.87%, one-loss 43.89%, additive 36.33%. The ≥2 error exceeds 5 pp under the alternative prevalence reading. [Results](../../results/cx008/short_scores.tsv). Next ask which causal interpretations survive, derive prospective contrasts, and verify. All reserved outcomes now known. No new transfers, under 40 CPU seconds.
+
+## Composition bound
+
+Follow-up evaluation verified at `5337f0d`. Run `python -m src.cx008_bounds /path/to/cache`. [Sharp bound](geometry.md) with arbitrary class yields, exact permutation stress and LP checks. A Cal51 discrepancy survives all row alignments. MDA-MB-231 is weaker. Additional prior-art and dose checks bring metered HTTP to 7,239,450 bytes, under 55 CPU seconds. Next derive discriminating tests and challenge the threshold interpretation.
