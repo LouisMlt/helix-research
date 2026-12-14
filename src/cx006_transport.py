@@ -91,10 +91,11 @@ def select(book):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--workbook", type=Path, default=DEFAULT / "S3.xlsx")
+    parser.add_argument("--workbook", type=Path)
+    parser.add_argument("--input", type=Path, default=DEFAULT)
     parser.add_argument("--fetch", action="store_true")
     args = parser.parse_args()
-    wb = source(args.workbook, args.fetch)
+    wb = source(args.workbook or args.input / "S3.xlsx", args.fetch)
     detail, comparison = select(wb)
     wb.close()
     table("human_drugs", detail)

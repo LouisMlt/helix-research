@@ -8,5 +8,10 @@ traces = cx006.run()
 cx006_stress.sensitivity(traces)
 cx006_stress.main()
 PY
-python3 -m unittest discover -s tests -p test_cx006.py -v
+for module in cx006_transport cx006_mixture cx006_anchors cx006_bridge cx006_budget; do
+    python3 -m "src.$module" "$@"
+done
+python3 -m src.cx006_axis
+python3 -m unittest discover -s tests -p 'test_cx006*.py' -v
 python3 -m src.cx006_figure
+python3 -m src.cx006_response_figure

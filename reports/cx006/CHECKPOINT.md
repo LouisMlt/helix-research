@@ -96,3 +96,7 @@ The opposite signs alone allow a single harmful process if its effect saturates 
 ## Joint response constraint
 
 [Derivation and reversal prediction](axis.md) · [Calculation](../../src/cx006_axis.py). Both orderings of a common monotone injury level fail at ±0.05 per signal, allowing unrelated clone response curves and arbitrary shared inhibition. The minimum uniform signal allowance is 0.06356 for per-day log burden. A synthetic mathematical example fits all four conditions at 0.065. At ±0.10 the surviving order predicts a joint intermediate paclitaxel reversal of at least about 1.17 and 1.11 in the R6 to deletion signal ratios if the common path is continuous. Dose resolution and sampling variation matter. Next cross-check by independent linear programming and integrate the report and figures.
+
+## Independent checks
+
+All 17 new tests passed against the committed summaries. Independent HiGHS linear programs agree with the analytic method below and above the threshold for each of the 24 orders. Root finding, exact finite enumeration, the synthetic witness and assay control checks also pass. The unified driver is now `bash scripts/cx006.sh --fetch` or `bash scripts/cx006.sh --input DIRECTORY` for all 26 cached inputs. Fresh retrieval requires 5,415,247 verified scientific response-body bytes. Rebuild the manifest after the integrated report and verify an independent checkout.
