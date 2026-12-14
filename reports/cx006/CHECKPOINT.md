@@ -88,3 +88,7 @@ The [intervention analysis](bridge.md) records the U2OS timing and GEF-H1 experi
 ## Quantitative figures
 
 [Mouse responses and combination limits](../../results/cx006/response.pdf) and [independent human interventions](../../results/cx006/transfer.pdf) are generated from the committed summaries by `python3 -m src.cx006_response_figure`. The rank witness is a contrast of Bliss scores in a separate acute assay. The human panels distinguish experiment summaries, cell pooling, screen differences and within-study midpoint shifts. Next audit the mechanism comparison, test the full reconstruction and compile the integrated report.
+
+## Exploratory common mechanism test
+
+The opposite signs alone allow a single harmful process if its effect saturates differently in the clones. After seeing the anchor readings, test a wider class with arbitrary monotone clone response curves, a nonnegative genotype-independent burden per drug condition and one underlying axis shared between drugs. Use negative log signal per day, then repeat with terminal log signal and linear inhibition as sensitivity checks. Calculate exact feasibility under either ordering of the anchors, the minimum symmetric reading change required, and the implied reversal at an intermediate dose under continuous exposure. Include both high endpoints in a secondary analysis. Use a single R6 interval spanning both drawings. This is exploratory model criticism, without new calibration or prospective evaluation.
