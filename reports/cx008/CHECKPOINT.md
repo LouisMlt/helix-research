@@ -55,3 +55,7 @@ Predictions verified at `4a6e736` before opening 6O. Run `python -m src.cx008_tr
 ## Composition bound
 
 Follow-up evaluation verified at `5337f0d`. Run `python -m src.cx008_bounds /path/to/cache`. [Sharp bound](geometry.md) with arbitrary class yields, exact permutation stress and LP checks. A Cal51 discrepancy survives all row alignments. MDA-MB-231 is weaker. Additional prior-art and dose checks bring metered HTTP to 7,239,450 bytes, under 55 CPU seconds. Next derive discriminating tests and challenge the threshold interpretation.
+
+## Prospective test
+
+Geometry verified at `dfce1d8`. Run `python -m src.cx008_challenge /path/to/cache`. [Matched-mean contrast](discriminator.md) gives opposite signs for clustering two errors. LP profiles show both signs compatible with existing summaries. The literal two-hit interpretation fails on a vehicle comparison. Heterogeneous yields and class risks require attention. Next create original scientific figures, tests, report and PDF, then replay from GitHub. Under 60 CPU seconds and 7.24 MB.
