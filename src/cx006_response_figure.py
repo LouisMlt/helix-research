@@ -1,0 +1,208 @@
+"""Vector figures for the extension. Measurements and derived limits have distinct labels."""
+import matplotlib as mpl
+import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
+from matplotlib.patches import Rectangle
+import numpy as np
+
+from .cx006_budget import duration
+from .cx006_figure import (BLUE, GOLD, INK, LIGHT, PALE, PURPLE, RED, SLATE,
+                           TEAL, grid, head, panel, save, setup)
+from .cx006_mixture import DOSES
+from .cx006_stress import read
+
+
+def frame(title, lead):
+    fig = plt.figure(figsize=(10.5, 9.0))
+    head(fig, title, lead, "CX-006")
+    fig.add_artist(Line2D([.04, .96], [.495, .495], color=LIGHT, lw=1.1))
+    fig.add_artist(Line2D([.04, .96], [.065, .065], color=LIGHT, lw=1.1))
+    return fig
+
+
+def legend_handles(labels, colors):
+    return [Line2D([], [], lw=0, marker=m, ms=6.5, color=c, label=l)
+            for l, c, m in zip(labels, colors, "os^D")]
+
+
+def response():
+    fig = frame("Can a change in cell state explain both drug responses?",
+                "Murine lung adenocarcinoma  /  Selected KP1-R6 derivatives and a separate acute combination assay")
+    panel(fig, .04, .852, "A", "Opposite responses after STMN2 loss",
+          "Approximate plotted means  ·  Whiskers show ±0.05 reading error")
+    ax = fig.add_axes([.103, .60, .362, .173])
+    grid(ax)
+    data = read("mouse_readings")
+    for j, (group, color, marker) in enumerate(zip(("R6", "D1", "D2"), (INK, TEAL, BLUE), "os^")):
+        vs = [next(float(r["value"]) for r in data if r["role"] == role and
+                   r["group"] == group) for role in ("P", "E")]
+        ax.errorbar(np.arange(2)+.18*(j-1), vs, fmt=marker, color=color, yerr=.05,
+                    ms=7, lw=1.2, capsize=3)
+    ax.set(xlim=(-.48, 1.48), ylim=(0, 1.06), xticks=[0, 1], ylabel="Signal / vehicle",
+           xticklabels=["Paclitaxel\n10 nM  ·  4 days", "EPZ015666\n10 µM  ·  5 days"])
+    ax.legend(handles=legend_handles(["R6", "Deletion 1", "Deletion 2"], [INK, TEAL, BLUE]),
+              loc="upper center", bbox_to_anchor=(.50, 1.28), ncol=3, handletextpad=.2)
+    panel(fig, .53, .852, "B", "Extra cycle time needed for a delay alone",
+          "Conditional five-day calculation  ·  Equal vehicle growth and signal")
+    ax = fig.add_axes([.596, .606, .356, .178])
+    grid(ax)
+    xs = np.linspace(6, 12, 151)
+    budget = read("cycle_limits")
+    for clone, color in zip(("D1", "D2"), (TEAL, BLUE)):
+        items = [r for r in budget if r["clone"] == clone and r["scale"] == "dilution"]
+        for j in (0, 2):
+            r = items[j]
+            ax.plot(xs, [duration(float(r["gap"]), x) for x in xs], c=color,
+                    ls="-" if not j else "--", lw=1.8)
+            ax.scatter(float(r["n"]), float(r["required_min"]), marker="s" if clone=="D1" else "^",
+                       s=42, color=color, zorder=5, edgecolor="white", linewidth=.5)
+    reference = next(float(r["control_effect"]) for r in read("mitotic_interaction")
+                     if r["endpoint"] == "anaphase" and r["summary"] == "mean")
+    ax.axhline(reference, lw=1.45, c=RED)
+    ax.axvline(float(items[0]["n"]), zorder=0, lw=1, c=SLATE, ls=":")
+    ax.set(xlim=(6, 12), ylim=(0, 200), xlabel="Effective divisions in treated R6",
+           ylabel="Added time per cycle (min)")
+    ax.text(8.9, 155, "CellTrace scale\n8.72 divisions", color=SLATE, size=8.3)
+    ax.legend(handles=[Line2D([], [], color=INK, label="Central"), Line2D([], [], color=INK,
+              ls="--", label="Adverse ±0.10"), Line2D([], [], color=RED, label="U2OS comparator")],
+              loc="upper center", bbox_to_anchor=(.49, 1.24), ncol=3, columnspacing=.9, fontsize=8)
+    fig.text(.53, .52, "Comparator only  ·  6.9 min after MATCAP RNAi in a separate cell system.",
+             color=SLATE, size=8.3)
+    panel(fig, .04, .45, "C", "Where a static mixture reaches its limit",
+          "Reanalysis of one displayed three-day Bliss matrix  ·  196 pairs")
+    ax = fig.add_axes([.116, .165, .345, .224])
+    z = np.zeros((14, 14), dtype=int)
+    for r in read("bliss_cells"):
+        z[int(r["row"])-1, int(r["col"])-1] = ((r["display"] == "color")
+                                               + int(r["over_25"])+int(r["robust_over_25"]))
+    ax.imshow(z, interpolation="none", cmap=mpl.colors.ListedColormap(
+        ["#EDF1F3", "#9FCFCB", "#FAC56E", RED]), vmin=0, vmax=3, aspect="auto")
+    ticks = np.arange(14)
+    labels = [str(d) for d in DOSES]
+    ax.set(xticks=ticks, yticks=ticks, yticklabels=labels, xticklabels=labels,
+           xlabel="EPZ015666 (µM)", ylabel="Paclitaxel (µM)")
+    ax.tick_params(length=0, labelsize=7.4)
+    plt.setp(ax.get_xticklabels(), rotation=48, ha="right")
+    for loc in ax.spines:
+        ax.spines[loc].set_visible(False)
+    for i in np.arange(14)-.5:
+        ax.axhline(i, lw=.9, c="white")
+        ax.axvline(i, lw=.9, c="white")
+    for i in (12, 13):
+        for j in (2, 10):
+            # Two lowest paclitaxel rows, marked for the rank witness.
+            ax.add_patch(Rectangle((j-.46, i-.46), .92, .92, fill=False, lw=1.35, ec=INK))
+    ax.scatter([1], [11], s=40, marker="*", color="white")
+    for x, name, color in zip((.052, .165, .267, .368), ("Censored", "0 to 25", "Above 25", "Robust >25"),
+                              ("#EDF1F3", "#9FCFCB", "#FAC56E", RED)):
+        fig.add_artist(Rectangle((x, .082), .012, .012, transform=fig.transFigure,
+                                 facecolor=color, edgecolor=LIGHT, lw=.5))
+        fig.text(x+.016, .083, name, size=7.9)
+    panel(fig, .53, .45, "D", "A reversal two fixed profiles cannot fit",
+          "Outlined cells in C  ·  Two fixed profiles require proportional columns")
+    ax = fig.add_axes([.594, .182, .348, .194])
+    grid(ax)
+    cells = read("bliss_cells")
+    for i, col, mark, name in [(13, PURPLE, "o", "12 nM"), (14, BLUE, "s", "6 nM")]:
+        rr = [next(r for r in cells if int(r["row"]) == i and int(r["col"]) == j)
+              for j in (11, 3)]
+        mid = np.array([float(r["points"]) for r in rr])
+        ext = np.array([mid-[float(r["low"]) for r in rr], [float(r["high"]) for r in rr]-mid])+5
+        ax.errorbar([0, 1], mid, yerr=ext, color=col, fmt=mark+"-", ms=6, lw=1.6,
+                    capsize=3.5, label=name+" paclitaxel")
+    ax.set(xlim=(-.18, 1.18), ylim=(-5, 41), ylabel="Bliss score (points)",
+           xticks=[0, 1], xticklabels=["0.049 µM", "12.5 µM"], xlabel="EPZ015666")
+    ax.axhline(0, color=SLATE, lw=.7)
+    ax.legend(loc="upper center", bbox_to_anchor=(.5, 1.21), ncol=2, fontsize=8.1)
+    fig.text(.546, .107, "Whiskers include 360 readings plus ±5 points. Lines connect", size=8.4)
+    fig.text(.546, .09, "the same paclitaxel dose. The star in C marks the peak.", size=8.4)
+    fig.text(.04, .032, "Mueller et al. (2021), Figs. 2G, 4E–F and 5D   /   Girão et al. (2024), Fig. 2c   •   Reading allowances describe the figure only.",
+             color=SLATE, size=8.2)
+    save(fig, "response")
+
+
+def transfer():
+    fig = frame("How far do the molecular and drug effects travel?",
+                "Distinct human cell systems  /  Each panel retains its own intervention, units and comparator")
+    panel(fig, .04, .852, "A", "MATCAP loss and mitotic timing",
+          "U2OS  ·  Added time from nuclear envelope breakdown")
+    ax = fig.add_axes([.106, .602, .352, .18])
+    grid(ax)
+    timing = [r for r in read("mitotic_interaction") if r["summary"] == "mean"][:2]
+    for j, (key, col, marker) in enumerate(zip(("control_effect", "VASH_KO_effect"),
+                                                (BLUE, PURPLE), "os")):
+        vs = [float(r[key]) for r in timing]
+        xx = np.arange(2)+.13*(2*j-1)
+        ax.vlines(xx, 0, vs, color=col, lw=1.7)
+        ax.scatter(xx, vs, s=55, c=col, marker=marker, zorder=3)
+        for x, v in zip(xx, vs):
+            ax.text(x, v+(.6 if v > 0 else -.95), f"{v:+.1f}", size=8.7, ha="center",
+                    weight="bold", color=col)
+    ax.axhline(0, color=INK, lw=.9)
+    ax.set(xlim=(-.5, 1.5), ylim=(-2, 8.6), xticks=[0, 1], xticklabels=["To metaphase", "To anaphase"],
+           ylabel="RNAi − reference (min)")
+    ax.legend(handles=legend_handles(["Control", "VASH1/2 knockout"], [BLUE, PURPLE]),
+              ncol=2, loc="upper center", bbox_to_anchor=(.5, 1.23))
+    fig.text(.04, .524, "Pooled cell means. Experiment assignments are unavailable.", color=SLATE, size=8.3)
+    panel(fig, .53, .852, "B", "GEF-H1 release after paclitaxel",
+          "U2OS  ·  Microtubule / cytoplasm ratio relative to each control")
+    ax = fig.add_axes([.683, .603, .263, .192])
+    ax.axvline(1, color=SLATE, lw=.85)
+    sensors = [r for r in read("gef_changes") if r["endpoint"] == "MT_cytoplasm"]
+    for row, y in zip([sensors[i] for i in [0, 1, 5, 4]], (3, 2, 1, 0)):
+        col = TEAL if y >= 2 else BLUE
+        lo, mid, hi = [float(row[k]) for k in ("min_ratio","ratio","max_ratio")]
+        ax.hlines(y, lo, hi, color=col, lw=1.65)
+        ax.scatter(mid, y, color=col, s=45, zorder=3)
+    ax.axhline(1.5, color=LIGHT, lw=1)
+    ax.set(xticks=[.7, .8, .9, 1, 1.1, 1.2], yticks=[3, 2, 1, 0], ylim=(-.6, 3.6), xlim=(.65, 1.21),
+           yticklabels=["Paclitaxel", "Discodermolide", "MATCAP", "VASH2 / SVBP"],
+           xlabel="Ratio of experiment means")
+    ax.tick_params(axis="y", length=0)
+    fig.text(.53, .524, "Ranges cover all pairings of means from three experiments per arm.", color=SLATE, size=8.1)
+    panel(fig, .04, .45, "C", "Taxane response after MRTX1719 selection",
+          "Human lung cancer  ·  Published six-day differences")
+    ax = fig.add_axes([.16, .15, .3, .226])
+    ax.axvline(0, color=SLATE, lw=1)
+    ax.axhline(2.5, color=LIGHT)
+    ax.axhline(3.5, color=LIGHT)
+    for j, (line, col, sym) in enumerate(zip(("H838", "H1437"), (INK, GOLD), "os")):
+        rows = [r for r in read("human_drugs") if r["line"] == line][:7]
+        ax.scatter([float(r["difference"]) for r in rows], np.arange(6, -1, -1)+.12*(1-2*j),
+                   c=col, marker=sym, s=31, label=line, zorder=3)
+    ax.set(yticks=np.arange(6, -1, -1), yticklabels=[r["label"].split()[0].title() for r in rows],
+           ylim=(-.55, 6.55), xlim=(-.016, .056), xticks=[-.01, 0, .01, .02, .03, .04, .05],
+           xlabel="Selected − control (published units)")
+    ax.tick_params(axis="y", length=0)
+    ax.legend(loc="upper center", bbox_to_anchor=(.5,1.2), ncol=2)
+    fig.text(.04, .085, "Sensitization required a difference below −0.25 and adjusted P < 0.05.", color=SLATE, size=8.3)
+    panel(fig, .53, .45, "D", "Opposite shifts in paclitaxel midpoint",
+          "Distinct enzymes and cell types  ·  Within-study controls")
+    ax = fig.add_axes([.694, .15, .252, .226])
+    ax.axvline(1, color=SLATE, lw=.9)
+    v = {(r["panel"], r["arm"]): float(r["taxol_IC50_nM"]) for r in read("taxane_interventions")}
+    labels = []
+    for i, (tab, drug, ref, name) in enumerate([
+            ("6F","TTL","ctrl50","HCT-116  /  TTL ↓"), ("6F","MCAK","ctrl50","HCT-116  /  MCAK ↓"),
+            ("7E","TTL","control","T-47D  /  TTL ↓"), ("7E","MCAK","control","T-47D  /  MCAK ↓"),
+            ("3A","VASH2","control","H520  /  VASH2 ↑")]):
+        ratio = v[tab, drug]/v[tab, ref]
+        color = TEAL if ratio < 1 else RED
+        ax.hlines(4-i, 1, ratio, color=color, lw=1.6)
+        ax.scatter(ratio, 4-i, s=42, c=color, zorder=4)
+        labels.append(name)
+    ax.set_xscale("log", base=2)
+    ax.set(xlim=(.215,4.35), ylim=(-.5,4.5), yticks=range(4,-1,-1), yticklabels=labels,
+           xticks=[.25,.5,1,2,4], xticklabels=["¼","½","1","2","4"], xlabel="Paclitaxel IC$_{50}$ ratio")
+    ax.tick_params(axis="y", length=0)
+    fig.text(.53, .085, "↓ depletion   ↑ overexpression     •     A lower ratio indicates sensitization.",
+             color=SLATE, size=8.15)
+    fig.text(.04, .032, "Girão et al., Fig. 2   /   Meiring et al., Fig. 3 and Extended Data 4   /   Fu et al., S2–S3   /   Lopes et al., Figs. 6–7   /   Wang et al., Fig. 3",
+             color=SLATE, size=8.2)
+    save(fig, "transfer")
+
+
+if __name__ == "__main__":
+    setup()
+    response()
+    transfer()

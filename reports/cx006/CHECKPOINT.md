@@ -84,3 +84,7 @@ The [growth calculation](growth.md) now connects the viability gap to necessary 
 ## Signalling and competing molecular routes
 
 The [intervention analysis](bridge.md) records the U2OS timing and GEF-H1 experiments, HT1080 RhoA2G traces, HCT-116 midpoint contrasts and opposite H520 VASH2 direction. The signal persists partially in GEF-H1 knockout. Low-dose transfer, an enzyme-specific cancer mechanism and the mediation question remain open. Next verify the bounds, prepare the figures and integrate the release.
+
+## Quantitative figures
+
+[Mouse responses and combination limits](../../results/cx006/response.pdf) and [independent human interventions](../../results/cx006/transfer.pdf) are generated from the committed summaries by `python3 -m src.cx006_response_figure`. The rank witness is a contrast of Bliss scores in a separate acute assay. The human panels distinguish experiment summaries, cell pooling, screen differences and within-study midpoint shifts. Next audit the mechanism comparison, test the full reconstruction and compile the integrated report.
