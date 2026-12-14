@@ -29,3 +29,7 @@ Pre-score decisions on input anomalies. In Zhou 2E, paclitaxel alone has masses 
 ## A predictions locked
 
 Masked reduction verified at `830e0c0`. Run `python -m src.cx008_inherit /path/to/cache`. [Predictions](../../results/cx008/inheritance_predictions.tsv) include all 15 rivals. Symmetric squared damage has the lowest training loss and predicts 4.92% and 36.91% observed death. Anaphase polarity predicts 0.64% and 44.91%. All test outcomes remain sealed. Next finish B with PEtab Select before scoring either test. Under 20 CPU seconds.
+
+## B predictions locked
+
+A verified at `5812290`. Run `python -m src.cx008_select /path/to/cache`. Eight calibrated models and three analytical baselines. Initial PEtab lint refused a numeric-start condition ID. Prefixed all IDs before fitting, no numerical changes. All eight final calibrations passed. Lowest working loss for at least two misaligned chromosomes predicts 49.09% with eribulin in Cal51 and 60.92% with paclitaxel in MDA-MB-231. The measured early-pole predictor instead gives 18.02% and 49.36%. [All predictions](../../results/cx008/combination_predictions.tsv). No reserved numerical outcomes opened. After verifying this push, score both tests without refitting. Metered transfers unchanged and CPU below 35 seconds.

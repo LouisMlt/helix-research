@@ -1,0 +1,2 @@
+observableId	observableFormula	observableTransformation	noiseFormula	noiseDistribution
+death	base+(1-base)*theta*(use_any*q_any+use_two*q_two+use_three*q_three+use_one_loss*q_one_loss+use_two_loss*q_two_loss+use_early*q_early+use_joint*q_joint+use_direct*q_direct)	lin	noise_sd	normal

@@ -1,0 +1,11 @@
+parameterId	parameterScale	lowerBound	upperBound	nominalValue	estimate
+theta	lin	0	1	0.5	1
+noise_sd	lin	0	1	0.05	0
+use_any	lin	0	1	1	0
+use_two	lin	0	1	0	0
+use_three	lin	0	1	0	0
+use_one_loss	lin	0	1	0	0
+use_two_loss	lin	0	1	0	0
+use_early	lin	0	1	0	0
+use_joint	lin	0	1	0	0
+use_direct	lin	0	1	0	0
