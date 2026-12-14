@@ -156,6 +156,8 @@ PEtab Select 0.4.0 with PEtab 0.8.2 and libSBML 5.22.0 handles the common endpoi
 
 The [ledger](access.tsv) accounts for 7,414,832 HTTP bytes in 74 requests including failed attempts (7,325,681 body, 74,570 headers, 14,581 request). The transfer meter uses curl counters, excludes transport overhead and may miss interrupted or redirected bytes. New dependency downloads were zero. Git and GitHub control traffic was separate and unmetered. The CPU meter is the shared cgroup counter relative to 285,958,921 µs, which can include unrelated work and excludes remote compute. Limits were 50 MB decimal and 900 CPU seconds. No GPU or incremental spending.
 
+A fresh single-branch clone of [1385f40](https://github.com/LouisMlt/helix-research/commit/1385f40c24330c0418c4f37541e4bab11e39e530) reconstructed all 41 CX-008 results and the PDF note byte-for-byte from three digest-verified cached workbooks after moving the originals aside. All 78 tests and 307 manifest entries passed and Git was clean. All seven prior branch heads matched the opening record. The GitHub Actions query for that SHA returned no push run. These checks ran locally. At this replay the shared CPU delta was 81.39 s. The verification clone stored a 9,343 KiB Git pack, separate from scientific HTTP. See the [checkpoint](CHECKPOINT.md) for the final status.
+
 ## References
 
 1. Zhou et al. [Diverse microtubule-targeted anticancer agents kill cells by inducing chromosome missegregation on multipolar spindles](https://doi.org/10.1371/journal.pbio.3002339). *PLOS Biology* (2023).

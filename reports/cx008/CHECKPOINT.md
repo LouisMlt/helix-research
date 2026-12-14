@@ -79,3 +79,11 @@ Research note verified at `fdf9ed0`. [Replay instructions and source map](reprod
 ## Full scientific release candidate
 
 Source map verified at `f93f012`. [Scientific report](scientific-report.md), [note](note.pdf), figures, code and manifest ready. Next recreate CX-008 results and note in a clean single-branch clone from GitHub with digest-verified Z, C and cinpm, run the tests and all five manifests, compare remote heads and check for workflow runs.
+
+## Complete · verified reproduction
+
+Remote scientific snapshot [1385f40](https://github.com/LouisMlt/helix-research/tree/1385f40c24330c0418c4f37541e4bab11e39e530) replayed in a fresh single-branch clone after moving the 41 results and note aside. All 41 files and the compiled PDF matched byte-for-byte. The [replay commands](reproduction.md) used the existing pinned environment and digest-verified external files. All 78 local tests and 307 manifest entries passed, including 235 inherited entries. Clean tree, 71 file additions relative to CX-007, no inherited edits. All seven prior branch heads matched. GitHub Actions listed no push run for that SHA. This completion update records verification and updates the report checksum only.
+
+The scientific transfer total is 7,414,832 bytes under the recorded HTTP convention. The fresh clone used a 9,343 KiB pack on disk. Git and GitHub traffic was not metered on the wire. No added dependency traffic, spending or GPU. Shared CPU delta at clean reproduction was 81.39 s. Verification and packaging are comfortably within 900 s.
+
+To resume, verify this branch's SHA against the remote, then follow [reproduction.md](reproduction.md). All outcomes are now known. No claim of independent clinical validation or a unique causal channel. Key unresolved observations are the joint distribution of anaphase error count, actual chromosome inheritance, daughter yield and duration to a second division or death. The [matched-mean discriminator](discriminator.md) is prospective. A selected/control contrast would be needed to connect it to acquired resistance. Preserve the existing branches and historical numerical locks.
