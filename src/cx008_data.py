@@ -41,10 +41,10 @@ def read(name):
         return list(csv.DictReader(f, delimiter="\t"))
 
 
-def books(folder, fetch=False):
+def books(folder, fetch=False, keys=("Z", "C")):
     with (REPORT / "access.tsv").open() as f:
         sources = {r["key"]: r for r in csv.DictReader(f, delimiter="\t")}
-    for key in ("Z", "C"):
+    for key in keys:
         path = folder / key
         s = sources[key]
         if fetch and not path.exists():

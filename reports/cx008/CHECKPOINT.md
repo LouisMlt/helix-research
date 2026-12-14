@@ -43,3 +43,7 @@ Next challenge the two laws in a separately sealed shorter Cal51 paclitaxel bloc
 ## Follow-up lock
 
 First evaluation verified at `346d3fa`. [Freeze 2](transport.md) specifies the Scribano Cal51 challenge, including alternatives and unknown observation time. No numerical Scribano intervention values opened. Next read only the declared inputs in cinpm, verify its digest and push predictions.
+
+## Shorter-window predictions locked
+
+Follow-up protocol verified at `8e098ca`. Run `python -m src.cx008_transport /path/to/cache` with cinpm added. [Sealed estimates](../../results/cx008/short_predictions.tsv) are 45.87% and 43.89% at 48 h. 6K sums support unconditional counts with discrepancies vs 6J of up to 14.2 pp. Both readings are locked. No 6O combination values opened. Next append `--score` after remote verification. Metered transfers 4,372,092 bytes, under 40 CPU seconds.
