@@ -54,3 +54,7 @@ The note build requires pdfLaTeX. With a verified local cache, substitute `bash 
 ## First human comparison after freeze 9aff27e
 
 The [screen rows](../../results/cx006/human_drugs.tsv) show small positive paclitaxel differences in both H838 and H1437, +0.0313 and +0.0265. No stabilizer or vinca meets the Fu et al. two-part hit rule. Neither line shows uniform separation between taxanes and vincas. Rebuild with `python3 -m src.cx006_transport --fetch` or `--workbook PATH` using the CX-004 supplement. The study cannot establish the low-dose direction or STMN2 status. The [mixture extension](mixture-protocol.md) follows visual inspection of Fig. 5D and precedes numerical color extraction. Next check the displayed Bliss signal against a static mixture and test the drug-response restriction.
+
+## Provisional static mixture test
+
+[Mathematics and image calibration](mixture.md) and [code](../../src/cx006_mixture.py) reproduce the printed KP1 Bliss heatmap. A static bounded product mixture has a sharp 25-point ceiling. Five cells stay above it across 360 display variants plus a five-point allowance. A separate off-peak determinant contradicts a two-profile switch even allowing EPZ-dependent induction. Run `python3 -m src.cx006_mixture --fetch`. Verify with independent examples and preserve the readout nonlinearities and replication caveats. Source ledger is provisional. The growth test, sign comparisons and integrated report remain.
