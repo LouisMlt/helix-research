@@ -1,0 +1,2 @@
+alignment	max_low_to_KO	min_low_to_WT	max_low_to_WT	monotone_max	gate_min	gate_max	excess_gate_min	order_break	scale_min	scale_max
+1.098470869	0.8544298135	0.2033621616	0.3646445778	1.051776	1.09722698	1.340855116	1.117576071	0.07849862284	0.544048951	1.170371146

@@ -37,3 +37,9 @@ pro2	2026-12-14	GET	200	0	13251	495	169	c67a0c6bde260625c1b3b80fb75cee987ed50504
 moms	2026-12-14	GET	0	28	0	71	192	NA	https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22completely+monotone%22+AND+%22exponential+decay%22&format=json&pageSize=15
 kpst	2026-12-14	GET	200	0	13805	493	166	81889e8396bdca640eba29bca3eec4ff83540cbcf1a24ec7a3b902ae514b2430	https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22STMN2%22+AND+%22PRMT5%22&format=json&pageSize=15
 excess	2026-12-14	GET	0	28	0	71	193	NA	https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22log-convex%22+AND+%22degradation%22+AND+%22decay%22&format=json&pageSize=15
+age3	2026-12-14	GET	0	28	0	71	170	NA	https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22age-dependent+degradation%22&format=json&pageSize=15
+coc	2026-12-14	GET	200	0	14215	495	232	a00bd1d3fa682b30895bc70f3349aeb719e06b75fff69ef1a6d5523f32d46761	https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22RhoA%22+AND+%22GEF-H1%22+AND+%28%22threshold%22+OR+%22ultrasensitive%22%29+AND+%22actin%22&format=json&pageSize=15
+cc2	2026-12-14	GET	0	28	0	71	211	NA	https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22paclitaxel%22+AND+%22RhoA%22+AND+%22GEF-H1%22+AND+%22concentration%22&format=json&pageSize=15
+ade	2026-12-14	GET	200	0	12762	494	209	74e378a6db2c16b3a576adaf52f08b13638b216f654e508112feb74f0f314eff	https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22perfect+adaptation%22+AND+%22degradation%22+AND+%22sequestration%22&format=json&pageSize=15
+mat	2026-12-14	GET	0	28	0	71	185	NA	https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22completely+monotone%22+AND+%22relaxation%22&format=json&pageSize=15
+lag2	2026-12-14	GET	0	28	0	71	189	NA	https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22proteolysis%22+AND+%22lag%22+AND+%22stathmin%22&format=json&pageSize=15

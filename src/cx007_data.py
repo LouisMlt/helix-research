@@ -45,7 +45,8 @@ def table(name, items):
 
 
 def source(key, folder=CACHE, fetch=False):
-    rec = next(r for r in rows(DOC/"access.tsv") if r["key"] == key)
+    ledger = DOC.parent/"cx006/additional-access.tsv" if key == "g16" else DOC/"access.tsv"
+    rec = next(r for r in rows(ledger) if r["key"] == key)
     require(rec["http"] == "200" and rec["curl"] == "0", "Unavailable source")
     path = folder / key
     if not path.exists() and fetch:

@@ -25,3 +25,7 @@ Software note. A binary-only resolver found no current wheels for PEtab Select o
 ## Whole-drug evaluation after verified 3d6d147
 
 Run `python3 -m src.cx007_score --fetch` after the PEtab calibration. Paclitaxel log RMSE 0.07052 for gate, 0.09582 switch and 0.14899 bulk. All three are practically close and the leading model changes on leaving out experiments. Nocodazole-calibrated polymer loss alone fails to predict the WT response. p-MLC paclitaxel/discodermolide ratios exceed one across every pairing in all three lines. See [next questions](post-test.md). No holdout data have been fitted. New Deng control figure fetched but unexamined. Cumulative transfer 4,700,046 bytes, under 80 CPU seconds used.
+
+## Exploratory order test after verified 2f947ce
+
+[Derivation](ordering.md) and calculations via `python3 -m src.cx007_filter --fetch`. Shared concavity fails on reported pooled summaries, even with arbitrary positive temporal weighting. Shared steep activation survives. The independent dose series supplies a conditional separating observation. Next read Fig. 3 protein ratios and derive a sharp physical restriction before testing Fig. 1 controls. Source search for closest work continuing, below 5 MB.
