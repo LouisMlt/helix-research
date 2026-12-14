@@ -19,3 +19,9 @@ To resume, clone the branch, read this file and compare `git rev-parse HEAD` wit
 ## Statistical lock
 
 Inventory verified at `28235dd`. [Protocol](protocol.md) fixes two studies, input-only test features, candidate laws, scores and interpretation. No numerical outcome inspected. Next build and push the masked prediction pipeline. Do not open the withheld 4A fates, 2C checks, 6E or 6M combination outcomes until predictions are on GitHub.
+
+## Masked reduction
+
+Protocol verified at `40c5d84`. Run `python -m src.cx008_data /path/to/cache` with Z and C. [A inputs](../../results/cx008/daughter_inputs.tsv) contain 671 training and 304 test daughter DNA measurements (verify totals from table), three replicate groups per arm. [B inputs](../../results/cx008/cancer_inputs.tsv) include measured GSK baselines. No test fates opened. Scientific transfers 4,324,376 bytes, under 20 CPU seconds.
+
+Pre-score decisions on input anomalies. In Zhou 2E, paclitaxel alone has masses 1.0581 and 0.9419 for rows within the second and third movie groups. Normalize only through the specified daughter-weight denominator. Stress omitting those rows. Tucker 6L counts do not sum to 100 and generally approximate 6K prevalence. Use 6L directly as unconditional, with an explicit sensitivity renormalizing each nonzero-count vector to 6K. Discrepancies reach 14 pp. The caption and header refer to misaligned chromosome number per division. Do not repair published entries. Next fit and push masked predictions, then evaluate.
