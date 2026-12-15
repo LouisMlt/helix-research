@@ -21,3 +21,9 @@ sha256sum --quiet -c reports/checksums reports/cx003/SHA256SUMS reports/cx006/SH
 ```
 
 Read this log in order. Next preserve the independent lock, choose data on measurement quality and seal the comparisons. Unfinished findings are provisional.
+
+## Independent lock · 07:35:35 UTC
+
+Opening checkpoint verified at `1ab1855`. The independent investigator chose doxorubicin washout in three breast lines, with count-trajectory alternatives. [Original candidate lock](independent/candidate-lock.md), SHA-256 `c8456ff03669400d6dd34bb0d40c0cb2f0e29110f6d856b10111926eb7e41bf5`, collected before revealing any previous science or numerical test outcomes. The neutral brief was the only scientific prompt. A separate context and directory were used on a shared machine, without OS-enforced separation. Ledger rows tagged independent belong to this investigator.
+
+The coordinating search independently located multi-generation AU565 tracking and combination nuclear counts. No reserved numerical outcomes inspected. Next preserve the source inventory and design, then calibrate and seal before scoring.
