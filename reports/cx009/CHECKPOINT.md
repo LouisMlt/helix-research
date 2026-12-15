@@ -1,0 +1,23 @@
+# CX-009 · Population fate and conditional vulnerability
+
+15 December 2026 UTC. Base [8accade](https://github.com/LouisMlt/helix-research/commit/8accadef63c8d682ce32078822197c269c992f58) verified at GitHub. No CX-009 head existed. Assignment SHA-256 `cb88feb3f4495468563dc53b15a1f84ae52e94556603f37d1d906e23d8c68799`. Appendix A matches the previous standalone report. The 307 inherited digest checks passed. No edits to previous research.
+
+## Opening protocol
+
+What predicts the distribution of productive descendants or sustained outgrowth after a perturbation? The previous study predicts recorded death using combination measurements. Neither those fractions nor an anaphase error are reproductive outputs. All earlier evidence is prior knowledge.
+
+The coordinating investigation will look for linked lineages, counts over multiple generations, colony outgrowth or selection with informative denominators. A fresh no-history investigator has received only the [neutral brief](independent/brief.md) and resource and isolation instructions. The filesystem is shared. The independent investigator is restricted by instruction to a neutral directory and has no access to the prior conversation through its prompt. Preserve the initial candidate set remotely before comparison. No numerical test outcomes to be opened before study-specific locks and forecast pushes.
+
+Combined budget 50,000,000 scientific HTTP bytes and 900 CPU seconds. Cgroup opening counter 4,151,667 µs. Initial HTTP allocations 15 MB for the independent investigation and 29 MB for the coordinator, 6 MB held in reserve. The independent allocation includes 150 CPU seconds. No GPU, paid services or additional spending. The common request ledger includes failed transfers. Dependencies and Git tracked separately.
+
+## Resume
+
+```bash
+git clone --single-branch --branch cx009/distribution-driven-therapeutic-discovery https://github.com/LouisMlt/helix-research.git
+cd helix-research
+git rev-parse HEAD
+git ls-remote origin refs/heads/cx009/distribution-driven-therapeutic-discovery
+sha256sum --quiet -c reports/checksums reports/cx003/SHA256SUMS reports/cx006/SHA256SUMS reports/cx007/SHA256SUMS reports/cx008/SHA256SUMS
+```
+
+Read this log in order. Next preserve the independent lock, choose data on measurement quality and seal the comparisons. Unfinished findings are provisional.
