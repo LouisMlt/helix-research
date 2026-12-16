@@ -87,3 +87,7 @@ Lock `955fddc` verified. Run `python -m src.cx009_late /path/to/cache`. [Day-28 
 ## P2 result
 
 `c50bcd1` verified. `python -m src.cx009_shtest /path/to/cache`. [Measured phase test](../../results/cx009/shelter_test.tsv) falls more than 10 pp below the sharp bound in 11/11 prespecified assessable 96 h wells (mean gap 32.5 pp). Thus persistent G1 retention with the common exposed-response ceiling cannot account for the response as measured. Under that ceiling the gap bounds escape from terminal G1. If the ceiling itself is relaxed the number is not an escaping fraction. Next quantify the post-exposure consequence using both measured phase yields, resolve E and audit literature.
+
+## E forecasts
+
+`d382eb1` verified. `python -m src.cx009_early /path/to/cache`. [Forecasts](../../results/cx009/early_predictions.tsv) for 650 tracked families in 26 additional coded workbooks with 11 run–well combinations. The reader stops at frame 96, including known losses. Pooled training attrition and Poisson zero risk are also reported without enforcing known deaths as `raw_pool` and `unconditional_growth`. The adjusted Poisson benchmark respects known losses. Only conditional models have interpretable individual forecasts. No AU00x02 late outcomes inspected. Next score at frame 180.
