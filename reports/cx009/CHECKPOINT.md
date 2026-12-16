@@ -79,3 +79,7 @@ Lock `955fddc` verified. Run `python -m src.cx009_late /path/to/cache`. [Day-28 
 ## P result and orthogonal observation
 
 `0f20f30` verified. `python -m src.cx009_ptest /path/to/cache`. AU009 plate 2 D1 has 1 at baseline followed by 192 zeros, agreeing with the authors' omission. Invalid by protocol. The 95 assessable combinations gave MAE 0.301 for fixed half stress vs 0.413 for occupancy. The [signed test](../../results/cx009/pair_rank.tsv) shows high-dose protection, but no blocker rank reversal. Gross et al. already discuss antagonism and early G1 enrichment. The [next test](shelter-lock.md) uses the as-yet-unseen dual-drug CYCLE fractions to ask whether even maximal retention in G1 can explain the excess population. Next seal those bounds and E forecasts.
+
+## P2 bounds sealed
+
+`19089a9` verified. `python -m src.cx009_shelter /path/to/cache`. [Conditional forecasts](../../results/cx009/shelter_predictions.tsv) require mean G1 fractions around 86% at 30 nM gemcitabine for both blockers. No combination phase values used. Fields `access_lo` and `access_hi` are feasible mean-access bounds only when $x\le R\le1$. Next score against paired-plate CYCLE.
