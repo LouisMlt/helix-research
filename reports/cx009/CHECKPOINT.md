@@ -119,3 +119,7 @@ Lock `955fddc` verified. Run `python -m src.cx009_late /path/to/cache`. [Day-28 
 ## Report draft and provenance
 
 `56e4314` verified. [Reproduction and ledger](reproduction.md) and [report draft](scientific-report.md) include P and P2, the experimental discriminator and chronology. Next finish W, L, S and E comparisons, literature and limitations, then create the manifest and verify the clean replay.
+
+## Complete scientific draft for replay
+
+`bf9228d` verified. The [scientific report](scientific-report.md) now includes all tests, evidence ledger, prior art and clinical limits. All 103 CX-009 checksums and 307 earlier checksums pass locally. Next use the [fresh-checkout procedure](reproduction.md), compare every rebuilt artifact and confirm the remote branch.
