@@ -75,3 +75,7 @@ Lock `955fddc` verified. Run `python -m src.cx009_late /path/to/cache`. [Day-28 
 ## P forecasts and signed ranking
 
 `85661eb` verified. `python -m src.cx009_pair /path/to/cache` reads only vehicle and single-agent columns. [192 forecast rows](../../results/cx009/pair_predictions.tsv) for nine models. [Ranking hypothesis](rank-lock.md) fixes a vehicle-independent contrast chosen from those predictions before any dual-drug endpoint. E workbooks and headers retrieved, no E late outcomes. Joint HTTP 9,810,676 bytes. Next score P and obtain E numerical lock.
+
+## P result and orthogonal observation
+
+`0f20f30` verified. `python -m src.cx009_ptest /path/to/cache`. AU009 plate 2 D1 has 1 at baseline followed by 192 zeros, agreeing with the authors' omission. Invalid by protocol. The 95 assessable combinations gave MAE 0.301 for fixed half stress vs 0.413 for occupancy. The [signed test](../../results/cx009/pair_rank.tsv) shows high-dose protection, but no blocker rank reversal. Gross et al. already discuss antagonism and early G1 enrichment. The [next test](shelter-lock.md) uses the as-yet-unseen dual-drug CYCLE fractions to ask whether even maximal retention in G1 can explain the excess population. Next seal those bounds and E forecasts.
