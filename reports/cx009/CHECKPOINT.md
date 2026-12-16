@@ -103,3 +103,7 @@ Lock `955fddc` verified. Run `python -m src.cx009_late /path/to/cache`. [Day-28 
 ## Source and ordering checks
 
 `aa27633` verified. `python -m src.cx009_audit /path/to/cache`. [Alternate smoothing](../../results/cx009/smooth_check.tsv) uses a 41-frame cubic fit and no cross-plate correction. It preserves the high-dose phase gaps. [Within-plate order](../../results/cx009/wash_order.tsv) shows 7 of 43 schedule pairs reverse rank between days 7 and 14. Joint transfer ledger now 10,758,710 bytes, including targeted prior-art searches. No additional downloads required for replay with verified cache.
+
+## Figures
+
+`1d618f5` verified. `python -m src.cx009_figure` draws the [mechanism and phase constraints](../../results/cx009/shelter.pdf) and [washout and family comparisons](../../results/cx009/transfer.pdf). Vector PDFs, editable SVGs and PNGs supplied. Next verify analytic edge cases and prepare the report, note and clean replay.
