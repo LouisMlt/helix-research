@@ -91,3 +91,7 @@ Lock `955fddc` verified. Run `python -m src.cx009_late /path/to/cache`. [Day-28 
 ## E forecasts
 
 `d382eb1` verified. `python -m src.cx009_early /path/to/cache`. [Forecasts](../../results/cx009/early_predictions.tsv) for 650 tracked families in 26 additional coded workbooks with 11 run–well combinations. The reader stops at frame 96, including known losses. Pooled training attrition and Poisson zero risk are also reported without enforcing known deaths as `raw_pool` and `unconditional_growth`. The adjusted Poisson benchmark respects known losses. Only conditional models have interpretable individual forecasts. No AU00x02 late outcomes inspected. Next score at frame 180.
+
+## E results
+
+`b4ca33d` verified. `python -m src.cx009_etest /path/to/cache`. [Scores](../../results/cx009/early_scores.tsv) favor a constant family attrition hazard for aggregate loss (6.77 pp MAE). The phase-specific shared-risk extreme has the best individual Brier score but aggregate MAE 7.17 pp. [Direct sister diagnostic](../../results/cx009/early_observed.tsv) is positive in 10 of 11 coded arms and zero in one. No therapeutic attribution to these codes. All numerical test blocks are now open. Further work exploratory or conditional.
