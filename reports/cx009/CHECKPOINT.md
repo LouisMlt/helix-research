@@ -43,3 +43,7 @@ Forecasts verified at `3e1e91b` before scoring. Run `python -m src.cx009_wscore 
 ## W2 temporal challenge
 
 `286d56d` verified remotely. [Additional lock](late-lock.md) fixes a temporal test at day 28 on the remaining sufficiently long schedules after seeing W through day 21. Next seal those point and bound predictions. The longer follow-up does not provide new experimental units.
+
+## W2 forecasts
+
+Lock `955fddc` verified. Run `python -m src.cx009_late /path/to/cache`. [Day-28 predictions](../../results/cx009/late_predictions.tsv) on 204 eligible wells include bounds for an arbitrary static mixture and eight point forecasts. [Mean population forecasts](../../results/cx009/late_population.tsv) cover all 17 eligible schedules. No day-28 count outcome inspected. Next score and test compatibility.
