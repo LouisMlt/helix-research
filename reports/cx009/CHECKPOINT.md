@@ -107,3 +107,7 @@ Lock `955fddc` verified. Run `python -m src.cx009_late /path/to/cache`. [Day-28 
 ## Figures
 
 `1d618f5` verified. `python -m src.cx009_figure` draws the [mechanism and phase constraints](../../results/cx009/shelter.pdf) and [washout and family comparisons](../../results/cx009/transfer.pdf). Vector PDFs, editable SVGs and PNGs supplied. Next verify analytic edge cases and prepare the report, note and clean replay.
+
+## Analytical verification
+
+`296c3d3` verified. Twelve additional tests compare analytic bounds to linear programs, check moment extremizers, counting, early censoring, sister coupling, missing-well behavior and key denominators. All 90 tests passed locally. Replay entry point `scripts/cx009.sh --input /path/to/cache`. Use `--fetch` only if missing pinned inputs are required. Next write and typeset the note, document sources, and verify an independent checkout.
