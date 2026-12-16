@@ -47,3 +47,7 @@ Forecasts verified at `3e1e91b` before scoring. Run `python -m src.cx009_wscore 
 ## W2 forecasts
 
 Lock `955fddc` verified. Run `python -m src.cx009_late /path/to/cache`. [Day-28 predictions](../../results/cx009/late_predictions.tsv) on 204 eligible wells include bounds for an arbitrary static mixture and eight point forecasts. [Mean population forecasts](../../results/cx009/late_population.tsv) cover all 17 eligible schedules. No day-28 count outcome inspected. Next score and test compatibility.
+
+## W2 score and follow-up lock
+
+`ec32671` verified before scoring. `python -m src.cx009_lscore /path/to/cache`. [Scores](../../results/cx009/late_scores.tsv) favor a recent trend over the specified half-rate mixture, with no material individual-well gain for a mechanistic model. Keeping wells separate improved error on **schedule means** by 0.154 log2 over extrapolating pooled growth, with positive improvement on each plate omission. [Limits](../../results/cx009/late_bounds.tsv) show 29 of 170 low-artifact trajectories require a change greater than 0.1 log2 in at least one reading for static composition. [Last temporal check](w3-lock.md) fixes a direct challenge against a bias correction. Next push those forecasts and the lineage study design.
