@@ -99,3 +99,7 @@ Lock `955fddc` verified. Run `python -m src.cx009_late /path/to/cache`. [Day-28 
 ## Conditional follow-up
 
 `0272930` verified. New [derivations](demonstrations.md) and `python -m src.cx009_memory /path/to/cache`. [Phase-resolved yields](../../results/cx009/memory.tsv) show both G1 and non-G1 above gemcitabine alone in 11/11 high-dose wells. With palbociclib and 30 nM gemcitabine, even the smaller ratios are 2.57–3.42. A reversal after drug removal requires a large within-phase competence difference or failure of another assumption. No colony outcome is observed. Next finish evidence audit, figures, report and independent replay.
+
+## Source and ordering checks
+
+`aa27633` verified. `python -m src.cx009_audit /path/to/cache`. [Alternate smoothing](../../results/cx009/smooth_check.tsv) uses a 41-frame cubic fit and no cross-plate correction. It preserves the high-dose phase gaps. [Within-plate order](../../results/cx009/wash_order.tsv) shows 7 of 43 schedule pairs reverse rank between days 7 and 14. Joint transfer ledger now 10,758,710 bytes, including targeted prior-art searches. No additional downloads required for replay with verified cache.

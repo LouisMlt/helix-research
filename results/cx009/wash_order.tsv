@@ -1,0 +1,7 @@
+line	plate	pairs	inverted	corrected	introduced
+BT474	GH1919	10	1	0	2
+BT474	GH1920	10	2	1	0
+MCF7	GH1910	6	0	0	0
+MCF7	GH1911	10	3	2	0
+MDA-MB-231	GH1907	1	0	0	0
+MDA-MB-231	GH1908	6	1	1	1
