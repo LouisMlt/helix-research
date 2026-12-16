@@ -95,3 +95,7 @@ Lock `955fddc` verified. Run `python -m src.cx009_late /path/to/cache`. [Day-28 
 ## E results
 
 `b4ca33d` verified. `python -m src.cx009_etest /path/to/cache`. [Scores](../../results/cx009/early_scores.tsv) favor a constant family attrition hazard for aggregate loss (6.77 pp MAE). The phase-specific shared-risk extreme has the best individual Brier score but aggregate MAE 7.17 pp. [Direct sister diagnostic](../../results/cx009/early_observed.tsv) is positive in 10 of 11 coded arms and zero in one. No therapeutic attribution to these codes. All numerical test blocks are now open. Further work exploratory or conditional.
+
+## Conditional follow-up
+
+`0272930` verified. New [derivations](demonstrations.md) and `python -m src.cx009_memory /path/to/cache`. [Phase-resolved yields](../../results/cx009/memory.tsv) show both G1 and non-G1 above gemcitabine alone in 11/11 high-dose wells. With palbociclib and 30 nM gemcitabine, even the smaller ratios are 2.57–3.42. A reversal after drug removal requires a large within-phase competence difference or failure of another assumption. No colony outcome is observed. Next finish evidence audit, figures, report and independent replay.
