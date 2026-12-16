@@ -10,11 +10,11 @@ KEY = ["line", "plate", "gap", "well"]
 MODELS = ["persist", "recent", "long", "logistic", "quadratic", "mix25", "mix50", "mix75"]
 
 
-def samples(cache, reveal=False):
+def samples(cache, reveal=False, offset=0):
     for meta, hours, counts in sheets(cache):
-        if meta["role"] != "test" or hours[-1] < 28*24:
+        if meta["role"] != "test" or hours[-1] < (28+offset)*24:
             continue
-        t = hours/24
+        t = hours/24-offset
         mask = (t >= 0) & (t <= (28 if reveal else 21))
         t = t[mask]
         c = np.array([x for x, use in zip(counts, mask) if use], float)
