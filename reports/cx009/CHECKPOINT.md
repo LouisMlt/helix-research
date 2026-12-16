@@ -111,3 +111,7 @@ Lock `955fddc` verified. Run `python -m src.cx009_late /path/to/cache`. [Day-28 
 ## Analytical verification
 
 `296c3d3` verified. Twelve additional tests compare analytic bounds to linear programs, check moment extremizers, counting, early censoring, sister coupling, missing-well behavior and key denominators. All 90 tests passed locally. Replay entry point `scripts/cx009.sh --input /path/to/cache`. Use `--fetch` only if missing pinned inputs are required. Next write and typeset the note, document sources, and verify an independent checkout.
+
+## Research note
+
+`b8fe36d` verified remotely. Four-page [PDF](note.pdf) and [LaTeX source](note.tex) built with `scripts/cx009-note.sh`, figures included. Next complete the standalone report, include all rankings, record digests and verify from a fresh clone.

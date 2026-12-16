@@ -1,0 +1,122 @@
+\documentclass[a4paper,11pt]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,tabularx,xcolor,microtype,fancyhdr}
+\usepackage[margin=21mm,top=22mm,bottom=22mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{102D40}
+\definecolor{blue}{HTML}{0068A4}
+\definecolor{sea}{HTML}{00766D}
+\definecolor{slate}{HTML}{496477}
+\definecolor{light}{HTML}{EDF5F7}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,
+ pdftitle={Is G1 arrest enough to explain excess cells?},
+ pdfsubject={Gemcitabine response and reproductive output}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{blue}HELIX\quad\color{slate}Quantitative biology}
+\fancyhead[R]{\sffamily\small\color{slate}Population fate\quad / \quad CX-009}
+\fancyfoot[L]{\sffamily\small\color{slate}Research note\quad / \quad 16 December 2026}
+\fancyfoot[R]{\sffamily\small\color{slate}Helix research\quad\textbf{\thepage}}
+\renewcommand{\headrule}{\color{blue}\hrule width\headwidth height .6pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\arraystretch}{1.15}
+\raggedbottom
+\newcommand{\topic}[1]{\par\pdfbookmark[1]{#1}{page\thepage}\noindent{\color{ink}\sffamily\bfseries\fontsize{19}{22}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\subt}[1]{\par\medskip{\sffamily\bfseries\color{blue}\large #1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\band}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\art}[1]{\par\noindent\includegraphics[width=\linewidth]{../../results/cx009/#1.pdf}\par}
+\newcommand{\repo}[2]{\href{https://github.com/LouisMlt/helix-research/blob/cx009/distribution-driven-therapeutic-discovery/#1}{#2}}
+\begin{document}
+\color{ink}
+\topic{Can G1 arrest explain the excess cells?}
+\textbf{Adding a cell-cycle inhibitor can leave more breast cancer cells after gemcitabine.}
+One explanation is that the extra cells remain protected in G1. We derived the smallest G1 population this would require, then tested the prediction on a second readout of public AU565 experiments [1]. Every assessable high-dose combination violated the bound.
+
+\art{shelter}
+
+\small
+\lead{Figure 1.} In A the branches are alternative explanations. In B, positive values mean more nuclei than on gemcitabine alone. Dose spacing is categorical. Each vertical segment in C joins the minimum required G1 fraction to the measured fraction in the same well. D splits the count ratio by the reporter-defined phase at readout. A ratio above one in both phases constrains subsequent regrowth. The 11 comparisons share controls, doses and three biological runs.
+\normalsize
+
+\lead{Two tests with different inputs.} First we withheld all 32 drug pairs and predicted 96-hour counts from the individual drugs. Cell-cycle occupancy predicted a switch in the relative order of lapatinib and palbociclib. That switch failed. Then we used the measured combination counts to predict a lower bound for the still-withheld phase fractions. The mean shortfall was 32.5 percentage points (pp).
+
+\band{\textbf{Consequence.} At 30 nM gemcitabine with 50 nM palbociclib, G1 and non-G1 yields both exceeded those on gemcitabine alone. A reversal after washout would require a substantial difference within a phase or a failure of the counting or growth assumptions. This is a prediction about future reproductive output. The experiments measured neither colonies nor durable recovery of these combinations.}
+
+\newpage
+\topic{A quantitative test of persistent protection}
+\lead{Measurements.} Each yield $Y$ is the median nuclear count at 92--96 h divided by the median at 0--1 h and normalized to the corresponding vehicle. For blocker $A$ and gemcitabine $G$, put $x=Y_G$ and $R=Y_{AG}/Y_A$. Analyze one well per condition in each of three runs. One $100+30$ nM lapatinib--gemcitabine record falls to zero immediately and remains there. It is missing in this analysis and excluded by the source code [1].
+
+\subt{A lower bound that allows loss among protected cells}
+Suppose a share $z$ of the output under $A$ can avoid exposure. It contributes $h\le z$ under the combination. Allow arbitrary phase and loss in the remaining group, whose contribution is at most $x(1-z)$. If protected output stays in G1, its fraction cannot exceed the measured G1 fraction $F$. For $0<x<1$ and $0<R\le1$,
+\[
+ R\le h+x(1-h)
+ \quad\Longrightarrow\quad F\ge h/R\ge L=\max\left(0,\frac{R-x}{R(1-x)}\right).
+\]
+The bound is sharp. For $R>x$ set $z=h=(R-x)/(1-x)$ and put all other output outside G1. For $R\le x$ no protected population is required. With the ceiling fixed, at least $L-F$ of final output must escape G1 when the gap is positive. Alternatively, if the protected cells stay in G1, the exposed group's ceiling must rise to at least $R(1-F)/(1-RF)$.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Blocker and gemcitabine & Runs & Required G1 & Measured G1 & Gap & Smaller yield ratio\\
+\midrule
+Lapatinib + 17 nM &3&71.7\%&40.7\%&31.0 pp&1.14--1.58\\
+Lapatinib + 30 nM &2&85.7\%&41.5\%&44.2 pp&2.13--2.21\\
+Palbociclib + 17 nM &3&78.6\%&47.8\%&30.7 pp&1.66--2.28\\
+Palbociclib + 30 nM &3&85.7\%&57.8\%&27.9 pp&2.57--3.42\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\small Means of run-specific quantities, rounded independently. The final column spans runs. Under adverse shifts of 0.1 log$_2$ in each of $R,x$ and 5 pp in $F$, ten gaps still exceed 10 pp. These are reading allowances, not confidence intervals.
+\normalsize
+
+\subt{A prediction for washout}
+Let $f$ be the G1 fraction on gemcitabine, $D=Y_{AG}/Y_G$ and $d_1=DF/f$, $d_2=D(1-F)/(1-f)$. If a nucleus represents a viable cell and future expected output per cell depends only on terminal phase, the future ratio is a weighted mean of $d_1,d_2$. The weights are the phase contributions to future output on gemcitabine. This covers any common nonnegative linear growth process with nonzero reference output.
+
+For the last row, the ratio is therefore at least 2.57 in each run. To invert it under an additive model, at least one phase would have to lose more than $1-1/\min(d_1,d_2)$ of its per-cell output relative to the same phase on gemcitabine, or 61--71\% across runs. Unmeasured damage, reporter errors and crowding could alter that inference.
+
+\newpage
+\topic{What transfers across populations?}
+\textbf{Three different units matter.} An independent, context-separated investigator chose post-doxorubicin recovery in three breast lines [2]. The coordinating analysis also examined linked AU565 families [3]. These measurements do not supply reproductive rates for the dual-drug wells.
+
+\art{transfer}
+
+\small
+\lead{Figure 2.} In A and B the endpoint is log$_2$(1 + nuclear count), capped at 30,000 nuclei. Lines receive equal weight. B compares a one-week trend calculated on pooled counts to the mean of predictions on separate technical wells. C compares the percentage of families with no live member near 90 h. Negative values favor greater loss with gemcitabine. D uses 650 additional families on coded plates. A common hazard for family loss had the lowest aggregate error. The shared phase model had the lowest individual Brier score.
+\normalsize
+
+\lead{Recovery.} Separating wells reduced day-28 error from 0.579 to 0.426. Re-pairing unrelated wells within schedule reduced it further to 0.337 in an exploratory check. Dispersion can correct underprediction even without persistent differences in growth. The day-35 gain was dominated by one of four schedules.
+
+\lead{Lineages.} In 1,724 tracked families, paired daughter subtrees often disappeared together. Nevertheless, transferring their joint distribution to a reserved run gave 10.68 pp error for whole-family loss, versus 7.09 pp after independent resampling and 4.11 pp using only previous founder deaths. A phase interaction of $+32.1$ pp predicted from the first two runs became $-11.0$ pp in the third. Neither point prediction justifies treatment selection.
+
+\band{\textbf{Why the mean misses family loss.} Let $X,Y$ be the two sister subtree counts. With marginal loss probability $q$ and probability $\delta$ that exactly one subtree is lost, joint loss is $q-\delta/2$. Re-pairing independently gives $q^2$ while leaving the expected number of cells unchanged. This identity concerns the observed horizon only.}
+
+\newpage
+\topic{A discriminator for subsequent regrowth}
+\lead{The actionable distinction.} Compare absolute descendants per original starting population with future output per counted cell within each phase. A reversal after removal of drug, despite both phase yields being higher, would rule out a common phase-only future under the assumptions on page 2. Equalizing the number of cells before follow-up would discard the excess population. Linking phase, viability and family output would separate these questions. No particular release mechanism is established.
+
+\subt{Why the single-drug model matters}
+Across 95 usable dual-drug wells the best prespecified rule applied half the stress drug's log effect to a G1 blocker's log effect, used the stronger effect for two blockers and added effects for two stresses. Its dose-pair-weighted mean absolute error was 0.301 log$_2$ units. Replacing the half by the measured relative occupancy outside G1 gave 0.413. Bliss on total counts gave 0.566. The empirical coefficient cannot be read as a protected fraction.
+
+For example, suppose a unit with fractional access $U\in[0,1]$ retains relative output $x^U$. Convexity at fixed mean $m$ gives $x^m\le R\le1-m(1-x)$. Even maximal heterogeneity at the occupancy proxy for $m$ underestimates $R$ in all six high-dose palbociclib comparisons. The time spent outside G1 can be a poor measure of susceptibility.
+
+\subt{Biological scope}
+Gross et al. already described antagonism and early G1 enrichment [1]. The quantitative lower bound and the washout prediction ask which explanations of that antagonism remain possible. A different study reported protection of murine intestinal organoids with palbociclib pretreatment and no corresponding protection in two RB1-mutant cancer lines [4]. Different tissue, schedule and endpoint prevent use as a matched normal comparator. Human co-exposure has been studied for lapatinib and gemcitabine [5]. There is no demonstration here of selective cancer killing, clinical benefit or acquired resistance.
+
+\subt{Sources and reproducibility}
+\small
+[1] Gross et al. \doi{10.1038/s41467-023-39122-z}{Cancer drug responses using cell cycle phase-specific rate effects.} \textit{Nat Commun} (2023). AU565 combination plates, runs AU009--011.\par
+[2] Howard et al. \doi{10.1371/journal.pcbi.1009104}{Modeling breast cancer dynamics after doxorubicin.} \textit{PLoS Comput Biol} (2022). Twelve plates of nuclear counts.\par
+[3] Mohammadi et al. \doi{10.1038/s42003-022-04208-9}{A lineage tree-based hidden Markov model.} \textit{Commun Biol} (2022). Hand-linked cell families, AU006--008.\par
+[4] Blume et al. \doi{10.1080/15384101.2023.2217003}{CDK4/6 inhibition and protection of normal gut epithelia.} \textit{Cell Cycle} (2023).\par
+[5] van der Noll et al. \doi{10.1007/s10637-015-0281-z}{Phase I and pharmacological trial of lapatinib with gemcitabine.} \textit{Invest New Drugs} (2015).\par
+\band{\repo{reports/cx009/scientific-report.md}{Full report and prior evidence}\quad
+\repo{reports/cx009/demonstrations.md}{Proofs and sensitivity}\quad
+\repo{reports/cx009/reproduction.md}{Data and replay}\\
+This retrospective study used public data. Forecasts were committed before numerical testing. The post-exposure threshold followed scoring.}
+\end{document}
