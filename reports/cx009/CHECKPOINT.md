@@ -83,3 +83,7 @@ Lock `955fddc` verified. Run `python -m src.cx009_late /path/to/cache`. [Day-28 
 ## P2 bounds sealed
 
 `19089a9` verified. `python -m src.cx009_shelter /path/to/cache`. [Conditional forecasts](../../results/cx009/shelter_predictions.tsv) require mean G1 fractions around 86% at 30 nM gemcitabine for both blockers. No combination phase values used. Fields `access_lo` and `access_hi` are feasible mean-access bounds only when $x\le R\le1$. Next score against paired-plate CYCLE.
+
+## P2 result
+
+`c50bcd1` verified. `python -m src.cx009_shtest /path/to/cache`. [Measured phase test](../../results/cx009/shelter_test.tsv) falls more than 10 pp below the sharp bound in 11/11 prespecified assessable 96 h wells (mean gap 32.5 pp). Thus persistent G1 retention with the common exposed-response ceiling cannot account for the response as measured. Under that ceiling the gap bounds escape from terminal G1. If the ceiling itself is relaxed the number is not an escaping fraction. Next quantify the post-exposure consequence using both measured phase yields, resolve E and audit literature.
