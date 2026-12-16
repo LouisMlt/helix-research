@@ -67,3 +67,7 @@ Lock `955fddc` verified. Run `python -m src.cx009_late /path/to/cache`. [Day-28 
 ## L and S result
 
 `74707aa` verified before scoring AU008. `python -m src.cx009_ltest /path/to/cache`. [Scores](../../results/cx009/family_scores.tsv) favor a root-only transfer for complete loss, despite its mechanistic omission of whole-family deaths after division. The phase contrast reverses to −11.05 pp and stays negative under field omission. D3 also fails both component expectations. [Within-run diagnostic](../../results/cx009/family_dependence.tsv) finds the paired-minus-split zero fraction at C4 is much more stable than absolute mortality. This descriptive dependence does not rescue the failed tests. Next challenge this structure in other coded lineages and evaluate drug combinations from single-agent data.
+
+## Independent tests after L
+
+`037da09` verified. [P](pair-lock.md) fixes the single-drug to combination comparison. [E](extension-lock.md) specifies a time-resolved family forecast for additional coded interventions. AU00x02 files are not included in L. No pair or AU00x02 endpoints inspected. Next extract the permitted input features and seal forecasts.
