@@ -55,3 +55,7 @@ Lock `955fddc` verified. Run `python -m src.cx009_late /path/to/cache`. [Day-28 
 ## W3 forecasts and L study lock
 
 `c24667d` verified. `python -m src.cx009_w3 /path/to/cache` generates [last-week forecasts](../../results/cx009/w3_predictions.tsv) using observations through day 28 only. [Lineage protocol](lineage-lock.md) fixes a separate held-out biological run. Next score W3 with `--score` and develop L on AU006/007 only.
+
+## W3 results and S state-specific hypothesis
+
+`6d9a6ef` verified. W3 recent trend MAE 0.375 versus pooled 0.766 and bias-adjusted 0.692. MDA-MB-231 dominates the gain. At day 28 even breaking time links improved calibration, undermining any unique selection interpretation. [Temporal scores](../../results/cx009/w3_scores.tsv). L reader checked on AU006/007 only. [State lock](state-lock.md) fixes a new, training-selected crossover and a second mechanistic falsifier for the same unopened AU008 run. Next compute and push actual forecasts for both L and S.
