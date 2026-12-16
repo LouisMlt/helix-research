@@ -115,3 +115,7 @@ Lock `955fddc` verified. Run `python -m src.cx009_late /path/to/cache`. [Day-28 
 ## Research note
 
 `b8fe36d` verified remotely. Four-page [PDF](note.pdf) and [LaTeX source](note.tex) built with `scripts/cx009-note.sh`, figures included. Next complete the standalone report, include all rankings, record digests and verify from a fresh clone.
+
+## Report draft and provenance
+
+`56e4314` verified. [Reproduction and ledger](reproduction.md) and [report draft](scientific-report.md) include P and P2, the experimental discriminator and chronology. Next finish W, L, S and E comparisons, literature and limitations, then create the manifest and verify the clean replay.
