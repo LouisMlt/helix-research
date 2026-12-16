@@ -39,3 +39,7 @@ The independent lock at `0b5f0e5` was verified before comparison. After a runtim
 ## W outcome comparison
 
 Forecasts verified at `3e1e91b` before scoring. Run `python -m src.cx009_wscore /path/to/cache`. [Scores](../../results/cx009/wash_scores.tsv) show day-14 MAE 0.360 log2 for simple linear growth vs 0.384 with curvature and 0.599 with a static two-rate mixture. No prespecified material gain. Day-21 prediction is substantially harder. No outcomes beyond day 21 have been opened. [Coverage](../../results/cx009/wash_coverage.tsv) accounts for all wells. Next investigate survivor composition and family output in AU565 and seek an exact restriction on delayed regrowth.
+
+## W2 temporal challenge
+
+`286d56d` verified remotely. [Additional lock](late-lock.md) fixes a temporal test at day 28 on the remaining sufficiently long schedules after seeing W through day 21. Next seal those point and bound predictions. The longer follow-up does not provide new experimental units.
