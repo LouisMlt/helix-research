@@ -135,7 +135,7 @@ The informative measurement would follow absolute output per **original** popula
 
 ## 3. What did actual washout reveal?
 
-Howard et al. [2] recorded GFP-positive nuclear objects after doxorubicin pulses. The independent investigator proposed a held-out test of recovery after varying the drug-free interval. We trained on 360 wells from concentration and serial plates and withheld **all six interval plates**, 25 two-pulse schedules × 12 wells. Interval arms used MCF7 at 75 nM, BT474 at 35 nM and MDA-MB-231 at 200 nM. The endpoint was $\log_2(1+\text{count})$ after capping the median nuclear count at 30,000. We used trailing half-day medians or the last available value within one day, with no interpolation forward. We averaged absolute errors over wells, schedules within a line, then equally over cell lines. These are technical wells clustered by plate. A diameter, a live count and a colony count need not track one another.
+Howard et al. [2] recorded GFP-positive nuclear objects after doxorubicin pulses. The independent investigator proposed a held-out test of recovery after varying the drug-free interval. We trained on 360 wells from concentration and serial plates and withheld **all six interval plates**, 25 two-pulse schedules × 12 wells. Interval arms used MCF7 at 75 nM, BT474 at 35 nM and MDA-MB-231 at 200 nM. The endpoint was $\log_2(1+\text{count})$ after capping the median nuclear count at 30,000. We used trailing half-day medians or the last available value within one day, with no interpolation forward. We averaged absolute errors over wells, schedules within a line, then equally over cell lines. These are technical wells clustered by plate. Nuclear counts cannot distinguish clonogenic survival from persistent arrest.
 
 ![Washout predictions in three breast lines and treatment-sensitive lineage outcomes in AU565](../../results/cx009/transfer.png)
 
@@ -147,7 +147,7 @@ Howard et al. [2] recorded GFP-positive nuclear objects after doxorubicin pulses
 |---|---:|---:|
 | Linear, days 1–7 | 0.360 | 1.164 |
 | Ridge with level, slope and curvature | 0.384 | 0.994 |
-| Ridge with level and slope | 0.386 | 0.937 |
+| Ridge with level and slope | 0.387 | 0.937 |
 | Recent trend, days 4–7 | 0.396 | 1.361 |
 | Current count | 0.413 | 0.985 |
 | Ridge increment from level | 0.430 | 0.931 |
@@ -242,7 +242,7 @@ Condition MAE in pp, weighted equally within run then over runs, was **6.77** fo
 
 All data are public, with pinned versions and exact SHA-256 values in the [ledger](access.tsv). The [reproduction guide](reproduction.md) documents selection, environment, commands, source limitations and tests. The analysis used deterministic Python array methods, SciPy numerical solvers, polynomial algebra, openpyxl for the native binary-tree layouts, a separate linear-program verification of sharp bounds and LaTeX for presentation. Discrete empirical laws, analytical restrictions and temporal splits were better matched to these questions than fitting an additional mechanistic likelihood with PEtab Select. All rankings concern the same endpoint within a comparison. No test outcome was used to retune its locked forecast. Reinterpretations and follow-ups are marked separately.
 
-Combined scientific HTTP traffic was **10,758,710 of 50,000,000 bytes** across 231 attempts including failures. No new dependencies, GPU use or incremental spending. Git, platform and low-level network overhead are separate and unmetered. The [checkpoint](CHECKPOINT.md) records CPU use against the 900 s limit and clean-checkout replay status. [Integrity manifest](SHA256SUMS) · [Verification tests](../../tests/test_cx009.py) · [Rebuild script](../../scripts/cx009.sh)
+Combined scientific HTTP traffic was **10,758,710 of 50,000,000 bytes** across 231 attempts including failures. No new dependencies, GPU use or incremental spending. Git, platform and low-level network overhead are separate and unmetered. A fresh GitHub clone at [46e65d5](https://github.com/LouisMlt/helix-research/commit/46e65d58c959203f6a647ece6a2006f581bdf27e) regenerated the 54 tables, six figure files and four-page PDF byte for byte from 145 verified inputs. All 90 tests and 410 checksums passed. The [checkpoint](CHECKPOINT.md) records CPU use against the 900 s limit. This replay verifies computation only. [Integrity manifest](SHA256SUMS) · [Verification tests](../../tests/test_cx009.py) · [Rebuild script](../../scripts/cx009.sh)
 
 The calculations concern public in vitro experiments. The 96-hour evidence is strongest for a **constraint on an explanation**, while the later therapeutic ranking remains unmeasured. The independent washout data show why that distinction matters. Substantial rebound appeared on a longer clock, even when early doubling was rare.
 
