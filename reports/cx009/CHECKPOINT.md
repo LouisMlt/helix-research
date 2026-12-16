@@ -71,3 +71,7 @@ Lock `955fddc` verified. Run `python -m src.cx009_late /path/to/cache`. [Day-28 
 ## Independent tests after L
 
 `037da09` verified. [P](pair-lock.md) fixes the single-drug to combination comparison. [E](extension-lock.md) specifies a time-resolved family forecast for additional coded interventions. AU00x02 files are not included in L. No pair or AU00x02 endpoints inspected. Next extract the permitted input features and seal forecasts.
+
+## P forecasts and signed ranking
+
+`85661eb` verified. `python -m src.cx009_pair /path/to/cache` reads only vehicle and single-agent columns. [192 forecast rows](../../results/cx009/pair_predictions.tsv) for nine models. [Ranking hypothesis](rank-lock.md) fixes a vehicle-independent contrast chosen from those predictions before any dual-drug endpoint. E workbooks and headers retrieved, no E late outcomes. Joint HTTP 9,810,676 bytes. Next score P and obtain E numerical lock.

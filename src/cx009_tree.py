@@ -61,6 +61,8 @@ def load(cache, runs):
             continue
         batch, well, field, *_ = name[:-5].split("_")
         run = int(batch[4])
+        if not batch.endswith("01"):
+            continue
         if run not in runs:
             continue
         arm = "control" if well in ("A5", "A3") else well
