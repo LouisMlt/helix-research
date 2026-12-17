@@ -69,3 +69,7 @@ Re-derived a 0.058756 log₂ radius, greater than short-lag roughness but smalle
 ## 16 · Repair a fragile discriminator
 
 Matching cell density and sibling burden simultaneously can be done in all three OCI experiments by deleting large families preferentially. Explicit witnesses also work with the wider label set. At fixed first two moments, third factorial contributions exceed the upper deletion limit twice, but extreme families dominate. A simpler nonnegative witness is the number of singleton codes per initially assigned well. Independent thinning at 0.65 increases that quantity for all four PBS profiles. Deletion alone never can. Test prospectively useful precision and whether marginal reading is economical for this different endpoint. Retrospective choice of witness and retention remains exploratory.
+
+## 17 · Put a price and a failure condition on the experiment
+
+Computed each well's entire singleton distribution and drew 2,500 paired trials per setting. Initially a wide family-ID pivot needed conversion to four within-well counts. After correction a 0.138 illustrative increase gives 94.6% detection at 12 pairs × 96 wells per arm. Unseen empty wells alone can invalidate this test. Original 12 link reads are insufficient for exact singleton reporting. Reallocate to 46, versus 81 pooled. No support for reading the retrospective singleton difference as a biological effect. Challenge performance under measurement errors and weak transfer next.

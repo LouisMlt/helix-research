@@ -43,3 +43,5 @@ Everything in CX-009 and CX-010 is open, including all versions of those plates.
 `12971fc` verified. `python -m src.cx011_plate ../gate`. Active days 0, 14, 21. Selection and power in [scan](../../results/cx011/scan.tsv). Next test inference and rival discrimination.
 
 `af7552d` verified. `python -m src.cx011_selection ../gate`. First two moments admit a selective whole-family rival. Use the singleton surplus over control as an inequality robust to selective deletion. Test dispersion, zero retention, endogeneity and precision next.
+
+`b0f3c78` verified. `python -m src.cx011_trial ../gate`. Missing blanks increase directional rejection under selective deletion from 2.16% to 40.44% at 12 pairs and 96 wells/arm. Exact singleton reads 46 vs 171. Next stress sampling, information access and trajectory inference.
