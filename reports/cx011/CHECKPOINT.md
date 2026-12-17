@@ -47,3 +47,5 @@ Everything in CX-009 and CX-010 is open, including all versions of those plates.
 `b0f3c78` verified. `python -m src.cx011_trial ../gate`. Missing blanks increase directional rejection under selective deletion from 2.16% to 40.44% at 12 pairs and 96 wells/arm. Exact singleton reads 46 vs 171. Next stress sampling, information access and trajectory inference.
 
 `31ec96d` verified. `python -m src.cx011_mask_stress ../gate`. One-bit tolerance protects the intended adversary. Label collision defeats it. Next challenge noisy transfer.
+
+`764b6b5` verified. `python -m src.cx011_transfer ../gate`. Next formal verification of bounds, report and graphics.

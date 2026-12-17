@@ -77,3 +77,7 @@ Computed each well's entire singleton distribution and drew 2,500 paired trials 
 ## 18 · Reopen observation reliability
 
 Simulated 2,500 32-well panels per scenario with the actual sharp rule. Exact masks cover every tested panel. A single random bit error in each nonempty well brings ordinary coverage down to 68.84%. The one-error union restores coverage but needs 17.67 reviews on average. Neither protects an unverified loading model. A singleton assay requires stronger verification or direct links. Next test when count transfer would have worked.
+
+## 19 · Distinguish forecast error from mechanism
+
+On 2,500 new simulated panels each, nominal transfer works in the well-separated generator but has 21% coverage for coincident profiles. Independent calibration including coincident profiles repairs coverage there at a useless mean width of 0.585. A fate change at constant expected counts evades the narrow count diagnostic 94% of the time. This supports measuring families directly. Verify proofs and algorithms independently before drafting.
