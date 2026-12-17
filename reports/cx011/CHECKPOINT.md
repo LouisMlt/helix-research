@@ -39,3 +39,5 @@ Everything in CX-009 and CX-010 is open, including all versions of those plates.
 `9048274` verified. `python -m src.cx011_siblings ../gate`. Joint sizes decline in OCI even before audits. Test the newly salient uniform-thinning rival by pair sharing and generation composition. No new blind claims.
 
 `26ef20a` verified. `python -m src.cx011_loss ../gate`. Measured sibling burden close to independent thinning. AD230331 generation total variation 0.340 for all labels challenges the simplest loss model. Audit GH1830 next.
+
+`12971fc` verified. `python -m src.cx011_plate ../gate`. Active days 0, 14, 21. Selection and power in [scan](../../results/cx011/scan.tsv). Next test inference and rival discrimination.

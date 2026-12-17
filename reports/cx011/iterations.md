@@ -61,3 +61,7 @@ Sharp joint bounds place all three OCI conditional size ratios below one without
 ## 14 · Two rivals can agree on cell counts
 
 Independent thinning is numerically closer than loss of entire families for sibling burden in all three OCI blocks. A complete family label set changes pair share in AD230331 enough that a nominal well bootstrap no longer separates unity. Generation means differ little but histograms can differ considerably. Neither simple mechanism is established. Use this contrast for design, allow selective loss, and calibrate it on held-out simulations. Next determine the magnitude and selection sensitivity of the inherited geometry.
+
+## 15 · Calibrate the old discrepancy
+
+Re-derived a 0.058756 log₂ radius, greater than short-lag roughness but smaller than typical between-well dispersion by day 11. The fixed nominal cutoff rejects 83.64% of ten-history null panels after the full scan. Independent maximum calibration returns 4.36% at the cost of very low power for an isolated 14% difference. Do not select the old plate for a mechanistic claim. Next assess transfer including stochastic families and the proposed measurement under false rivals.
