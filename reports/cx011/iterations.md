@@ -17,3 +17,7 @@ A complete scan found no aligned multi-history washout plus unselected family ta
 ## 3 · First negative result before scoring
 
 A sharp generation bound cannot buy enough review effort on these sparse wells. Even without labels the predicted savings fall short, and four OCI wells exceed assumed capacity. S9k and S9o contain appended unrelated columns, excluded by missing experiment key. Seven OCI blocks in four experiments, one lacking a labeled JQ-1 arm. Do not repair protocol A post hoc. Seek an additional, minimal coarsened measurement and design a separate masking experiment with a defensible denominator.
+
+## 4 · Replace the inadequate anonymous input
+
+A fifth label and aggregate impossibilities make an original-cell claim unsafe. Additional literature and protocol review suggest a feasible change in the data request. Test the value of retaining two marginal counts by generation when identities are masked, versus collapsing them. The objective remains multicell output. The new denominator is explicitly observed code capacity. No acquisition savings assumed.
