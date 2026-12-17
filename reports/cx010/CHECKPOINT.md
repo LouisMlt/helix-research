@@ -31,3 +31,7 @@ Opening head `6749878` verified. [Ranked sources](inventory.md) selected on stru
 ## R numerical lock
 
 `adfe2a2` verified before fitting. Run `python -m src.cx010_forecast /path/to/cache`. [Forecasts](../../results/cx010/forecasts.tsv) from 14 rules for 162 wells at two landmarks and two horizons. [Contrasts](../../results/cx010/contrasts.tsv) use base column 11 as the one-week group for GH1830. From release, the training-selected indicator predicts +3.71 log₂ for 2/2 minus 2/1 at day 21. Local trend regression predicts −0.02 and schedule plus trend +0.31. Leave-plate-out widths are descriptive and fragile to missing 1-week support. No test counts past day 7 inspected. Next score from saved forecasts through day 21 only.
+
+## First scores
+
+`1f37a00` verified before day-14/21 scoring. `python -m src.cx010_score /path/to/cache`. [Primary errors](../../results/cx010/scores.tsv) show day-21 MAE 0.905 for CH versus 0.991 for trend. The risky comparison transferred on GH1831 (+3.27 log₂ vs predicted +3.58) but failed on raw GH1830 (−0.16 vs +3.71). An unexpected 3/2 history differs strongly from 4/2 and 2/2. All listed test outcomes through day 21 are open, later follow-up remains sealed. Next audit that contrast for artifacts, quantify predictive limits, and design a late test without inspecting those future counts.
