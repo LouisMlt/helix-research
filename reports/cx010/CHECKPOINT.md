@@ -35,3 +35,7 @@ Opening head `6749878` verified. [Ranked sources](inventory.md) selected on stru
 ## First scores
 
 `1f37a00` verified before day-14/21 scoring. `python -m src.cx010_score /path/to/cache`. [Primary errors](../../results/cx010/scores.tsv) show day-21 MAE 0.905 for CH versus 0.991 for trend. The risky comparison transferred on GH1831 (+3.27 log₂ vs predicted +3.58) but failed on raw GH1830 (−0.16 vs +3.71). An unexpected 3/2 history differs strongly from 4/2 and 2/2. All listed test outcomes through day 21 are open, later follow-up remains sealed. Next audit that contrast for artifacts, quantify predictive limits, and design a late test without inspecting those future counts.
+
+## Diagnostics
+
+`0d658a3` verified. `python -m src.cx010_stress /path/to/cache`. The 3/2–4/2 difference is 2.47 log₂ (2.27 in five matched pairs). The two-class joint restriction fails even inside the three histories with a two-week last interval. Headers correct an overgeneralization in the lock. Column 8 is seeded at 4K while 3 and 6 are 3K. Enforce both seed and last gap, giving 24 permutations. Thirty primary wells exceed training seeding support. Follow-up beyond day 21 still sealed. Plan a distinct temporal challenge. Scientific traffic unchanged. Under 50 CPU seconds consumed so far.
