@@ -29,3 +29,7 @@ With no kinetic assumptions, two generation-stratified margins require 12 OCI li
 ## 6 · A directional consequence
 
 After the limited review, the JQ-1 minus PBS differences must be negative in all paired OCI records if the digital four-code margins are valid. The least separated is AD230109 at most −0.019. Check the four-code prediction against hidden records, then test whether the original Family data, alternative denominators, missing material and inspection errors overturn its interpretation. This prediction is conditional on endpoint summaries.
+
+## 7 · Outcome check and scope correction
+
+All 1,229 wells have within-well correspondence between recorded Family and Color. The earlier four-slot interpretation fails in OCI (17 wells exceed four families and seven violate the anonymous interval). With the restricted definition the 25 selected audits gave all 37 blocks within the prescribed width. Unlinked random-pair imputation slightly outperformed the interval midpoint for OCI group means. No claim of point superiority. Three OCI contrasts were negative even using all families per represented well. The two primary samples do not reproduce the direction. The result is a compression and audit decision, not a therapy recommendation. Next test an outcome not defined by the marker codes.

@@ -16,7 +16,7 @@ def records(c,links=False):
     v=[]
     fields=["Experiment","Culture_time","Original_cell","Condition","Well","Generation"]
     if links:
-        fields+=["Family","Cell_color"]
+        fields+=["Family","Color"]
     for ix,k in TABS.items():
         sh=book.worksheets[ix]
         it=iter(sh.values)
