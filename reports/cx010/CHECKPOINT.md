@@ -25,3 +25,5 @@ Opening head `6749878` verified. [Ranked sources](inventory.md) selected on stru
 `5e46a5c` verified. [Audit](audit.md) complete from earlier files. No fresh outcome scored. Next lock whole-plate forecasts and a within-plate history comparison.
 
 `5bd28ab` verified. [R lock](lock.md) fixes the reserved histories, times, models, thresholds and sensitivity analyses. No test recovery measurements inspected. Next extract training and landmark inputs only through day 7. Preserve forecasts before scoring.
+
+`5fb3143` verified. [Risky contrast](recency-lock.md) chosen on GH1820 training data and header plus permitted early features in held plates. No 14/21-day test outcomes inspected. Day-21 BT474 training reduced to two plates by time coverage. Next seal all numerical forecasts.
