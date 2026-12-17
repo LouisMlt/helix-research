@@ -33,3 +33,7 @@ After the limited review, the JQ-1 minus PBS differences must be negative in all
 ## 7 · Outcome check and scope correction
 
 All 1,229 wells have within-well correspondence between recorded Family and Color. The earlier four-slot interpretation fails in OCI (17 wells exceed four families and seven violate the anonymous interval). With the restricted definition the 25 selected audits gave all 37 blocks within the prescribed width. Unlinked random-pair imputation slightly outperformed the interval midpoint for OCI group means. No claim of point superiority. Three OCI contrasts were negative even using all families per represented well. The two primary samples do not reproduce the direction. The result is a compression and audit decision, not a therapy recommendation. Next test an outcome not defined by the marker codes.
+
+## 8 · Predict on new intrinsic histories
+
+Aggregate transfer in one cisplatin movie extrapolates beyond the two age references. Already fails the comparative gate even though the middle allocation is still hidden. A division-weight envelope survives without reference probabilities. Need the recorded fates and review of track discontinuities.
