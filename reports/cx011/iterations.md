@@ -49,3 +49,7 @@ Implemented the two-component PhenoPop likelihood with first-count offsets and t
 ## 11 · Reject a transferable mixture advantage
 
 Nearest dose error 0.145, projection 0.246 and PhenoPop 0.368. Communicate that difference in held yield is distinct from identifying the intended recipe. The resistant reference changes from 8.44 to 9.95 across densities. No support for attributing differences to changing phenotype. Remain focused on measured family output.
+
+## 12 · Challenge the observed direction
+
+Low recovery could change both yield and apparent family success. Family counts include singletons and reach eight or nine. That supports an ordered-pair statistic with known behavior under independent loss. Lock an exploratory sensitivity analysis with the existing audits. It cannot provide a new hidden test.

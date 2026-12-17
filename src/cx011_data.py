@@ -25,7 +25,7 @@ class Cache:
     def __init__(self,path,fetch=False):
         self.path=Path(path)
         self.fetch=fetch
-        keys=["amldat","chdata","bfm","bfmix","GH1830"]
+        keys=["amldat","chdata","bfm","bfmix","GH1830","GH1820","GH1831"]
         self.idx={r["key"]:r for d in ["cx010","cx011"] for r in rows(ROOT/"reports"/d/"access.tsv")
                   if r["key"] in keys}
         check(set(keys)==set(self.idx),"ledger")
