@@ -73,3 +73,7 @@ Matching cell density and sibling burden simultaneously can be done in all three
 ## 17 · Put a price and a failure condition on the experiment
 
 Computed each well's entire singleton distribution and drew 2,500 paired trials per setting. Initially a wide family-ID pivot needed conversion to four within-well counts. After correction a 0.138 illustrative increase gives 94.6% detection at 12 pairs × 96 wells per arm. Unseen empty wells alone can invalidate this test. Original 12 link reads are insufficient for exact singleton reporting. Reallocate to 46, versus 81 pooled. No support for reading the retrospective singleton difference as a biological effect. Challenge performance under measurement errors and weak transfer next.
+
+## 18 · Reopen observation reliability
+
+Simulated 2,500 32-well panels per scenario with the actual sharp rule. Exact masks cover every tested panel. A single random bit error in each nonempty well brings ordinary coverage down to 68.84%. The one-error union restores coverage but needs 17.67 reviews on average. Neither protects an unverified loading model. A singleton assay requires stronger verification or direct links. Next test when count transfer would have worked.
