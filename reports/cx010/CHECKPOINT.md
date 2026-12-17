@@ -49,3 +49,5 @@ Opening head `6749878` verified. [Ranked sources](inventory.md) selected on stru
 `cf6ff63` verified. New [X protocol](transfer-lock.md). All X outcomes unexamined. Metered transfers now 13,178,122 bytes including six additional tables and three prior-art searches. Next seal X from past measurements only. R and L scores remain unchanged.
 
 `9c63daa` verified. `python -m src.cx010_transfer /path/to/cache`. 384/384 eligible, six rules each. [Pairs](../../results/cx010/transfer_pairs.tsv) include 100 nM prior D8 vs C8 (+0.70 log₂ difference in next week's increment). All seven difference bands include zero. No X outcomes opened. Next score from the committed file.
+
+`b3ded0a` verified. `python -m src.cx010_transfer_score /path/to/cache`. All 384 scored. Direct beats snapshot by 0.213 log₂ on GH1815, below 0.25, and beats both simple comparators in 3/6 transfers. The full-plate zero row at elapsed 662.67 h in GH1815 lies between landmarks. Results open through 748.55 h on GH1815, 870 h on the other six including timestamp and drop checks. Next consolidate matched information and limitations. No new history selections count as locked results.

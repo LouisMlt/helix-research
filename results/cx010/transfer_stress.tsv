@@ -1,0 +1,109 @@
+plate	setting	model	n	mae
+1815	shift_6	persist	60	1.069937765
+1815	shift_6	direct	60	0.5226954074
+1815	shift_6	limited	60	0.5085885815
+1815	shift_6	mixture	60	0.7700680968
+1815	shift_6	snapshot	60	0.7053310854
+1815	shift_6	slope	60	0.4203875526
+1815	no_offset	persist	60	1.106673925
+1815	no_offset	direct	60	0.5365209226
+1815	no_offset	limited	60	0.6004382652
+1815	no_offset	mixture	60	0.686495438
+1815	no_offset	snapshot	60	0.7489157576
+1815	no_offset	slope	60	0.4588608679
+1907	no_offset	persist	24	0.5936173912
+1907	no_offset	direct	24	0.6794398174
+1907	no_offset	limited	24	0.2799561704
+1907	no_offset	mixture	24	1.297799403
+1907	no_offset	snapshot	24	0.5789365282
+1907	no_offset	slope	24	0.4658284097
+1908	no_offset	persist	60	0.7967635827
+1908	no_offset	direct	60	0.4434381886
+1908	no_offset	limited	60	0.4656515635
+1908	no_offset	mixture	60	0.8135890599
+1908	no_offset	snapshot	60	0.7048237668
+1908	no_offset	slope	60	0.5128003762
+1910	no_offset	persist	60	0.8974840874
+1910	no_offset	direct	60	0.6639517712
+1910	no_offset	limited	60	0.7534115656
+1910	no_offset	mixture	60	0.6978456219
+1910	no_offset	snapshot	60	0.4830960032
+1910	no_offset	slope	60	0.6269602237
+1911	no_offset	persist	60	0.9931660186
+1911	no_offset	direct	60	0.3170197525
+1911	no_offset	limited	60	0.3828702828
+1911	no_offset	mixture	60	0.824038281
+1911	no_offset	snapshot	60	0.9173617471
+1911	no_offset	slope	60	0.6256814844
+1919	no_offset	persist	60	0.745893656
+1919	no_offset	direct	60	0.5686894022
+1919	no_offset	limited	60	0.5882989757
+1919	no_offset	mixture	60	1.162484937
+1919	no_offset	snapshot	60	0.5300967378
+1919	no_offset	slope	60	0.5472518106
+1920	no_offset	persist	60	0.5737678043
+1920	no_offset	direct	60	0.3103994397
+1920	no_offset	limited	60	0.3915937262
+1920	no_offset	mixture	60	1.027366759
+1920	no_offset	snapshot	60	0.3727451515
+1920	no_offset	slope	60	0.394617343
+1815	omit_0 nM	direct	54	0.5455736507
+1815	omit_0 nM	limited	54	0.5909210312
+1815	omit_0 nM	mixture	54	0.6929941009
+1815	omit_0 nM	persist	54	1.06233637
+1815	omit_0 nM	slope	54	0.4481852899
+1815	omit_0 nM	snapshot	54	0.7444790389
+1815	omit_10 nM	direct	54	0.564946263
+1815	omit_10 nM	limited	54	0.6114342208
+1815	omit_10 nM	mixture	54	0.6872167629
+1815	omit_10 nM	persist	54	1.072656179
+1815	omit_10 nM	slope	54	0.4496407809
+1815	omit_10 nM	snapshot	54	0.7538740228
+1815	omit_20 nM	direct	54	0.5687024646
+1815	omit_20 nM	limited	54	0.6025258162
+1815	omit_20 nM	mixture	54	0.6892298781
+1815	omit_20 nM	persist	54	1.080786072
+1815	omit_20 nM	slope	54	0.4404935144
+1815	omit_20 nM	snapshot	54	0.7623567228
+1815	omit_35 nM	direct	54	0.5516237297
+1815	omit_35 nM	limited	54	0.6078820764
+1815	omit_35 nM	mixture	54	0.6836216694
+1815	omit_35 nM	persist	54	1.079164248
+1815	omit_35 nM	slope	54	0.4520616732
+1815	omit_35 nM	snapshot	54	0.7606317553
+1815	omit_50 nM	direct	54	0.5261304663
+1815	omit_50 nM	limited	54	0.6117659266
+1815	omit_50 nM	mixture	54	0.667311854
+1815	omit_50 nM	persist	54	1.095718992
+1815	omit_50 nM	slope	54	0.467164892
+1815	omit_50 nM	snapshot	54	0.7776924957
+1815	omit_75 nM	direct	54	0.552719028
+1815	omit_75 nM	limited	54	0.6354678867
+1815	omit_75 nM	mixture	54	0.6712355342
+1815	omit_75 nM	persist	54	1.079530022
+1815	omit_75 nM	slope	54	0.4733872279
+1815	omit_75 nM	snapshot	54	0.7605989351
+1815	omit_100 nM	direct	54	0.5339836249
+1815	omit_100 nM	limited	54	0.6111667143
+1815	omit_100 nM	mixture	54	0.68651324
+1815	omit_100 nM	persist	54	1.082865231
+1815	omit_100 nM	slope	54	0.4540895161
+1815	omit_100 nM	snapshot	54	0.7634649159
+1815	omit_125 nM	direct	54	0.5172733105
+1815	omit_125 nM	limited	54	0.5872311426
+1815	omit_125 nM	mixture	54	0.690915404
+1815	omit_125 nM	persist	54	1.144011589
+1815	omit_125 nM	slope	54	0.4430640322
+1815	omit_125 nM	snapshot	54	0.7251289757
+1815	omit_150 nM	direct	54	0.5154689122
+1815	omit_150 nM	limited	54	0.5865320946
+1815	omit_150 nM	mixture	54	0.6973135237
+1815	omit_150 nM	persist	54	1.185113503
+1815	omit_150 nM	slope	54	0.4774263475
+1815	omit_150 nM	snapshot	54	0.7203853114
+1815	omit_300 nM	direct	54	0.4862004616
+1815	omit_300 nM	limited	54	0.5572636441
+1815	omit_300 nM	mixture	54	0.6991939914
+1815	omit_300 nM	persist	54	1.18187278
+1815	omit_300 nM	slope	54	0.4819338311
+1815	omit_300 nM	snapshot	54	0.7179644822
