@@ -35,3 +35,5 @@ Everything in CX-009 and CX-010 is open, including all versions of those plates.
 `f2277de` verified. `python -m src.cx011_mixture_score ../gate`. [Scores](../../results/cx011/mixture_scores.tsv). All current tests unsealed. No dose-transfer advantage for affine projections. Next audit GH1830 and calibrate inference with independent noise sources.
 
 `f13160a` verified. All tests disclosed. [Post-disclosure criteria](challenge.md). Next evaluate recovered sibling burden and differential capture. GH1820 and GH1831 reused by hash.
+
+`9048274` verified. `python -m src.cx011_siblings ../gate`. Joint sizes decline in OCI even before audits. Test the newly salient uniform-thinning rival by pair sharing and generation composition. No new blind claims.
