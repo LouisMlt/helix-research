@@ -41,3 +41,7 @@ Aggregate transfer in one cisplatin movie extrapolates beyond the two age refere
 ## 9 · Biological projection is accurate but redundant
 
 No founder in these groups had more than two recorded living descendants by the endpoint. Direct identity recount agrees with masked totals. One-frame tracking holes at frames 119 and 148 do not hit landmarks. The apoptosis record at 241 changes a singleton, not success. Aggregate time courses do not outperform a terminal projection. Next test the matched parametric rival on an independently sourced mixture panel.
+
+## 10 · Fit a comparable published model
+
+Implemented the two-component PhenoPop likelihood with first-count offsets and two noise levels, including the code's numerical threshold convention. Four converged solutions within 0.02 likelihood units and 0.01 held-dose predicted fold of each other per group. Disagreement with nominal recipes is material even in training. Test transfer to the held concentration before drawing a conclusion.

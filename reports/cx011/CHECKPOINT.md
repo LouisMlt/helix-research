@@ -29,3 +29,5 @@ Everything in CX-009 and CX-010 is open, including all versions of those plates.
 `9c9d94a` verified. `python -m src.cx011_movie ../gate`. [Predictions](../../results/cx011/movie_predictions.tsv) saved before target linkage. Reference fractions 6/82 and 16/100. Projection 1.274 is outside segment. Forecast 0.160, tying terminal projection, cannot attain comparative success. Anonymous bounds 8–20 of 95. Two path reappearances, one mask mismatch at 241 to audit after opening. Next unmask the middle outcome.
 
 `678bef6` verified. `python -m src.cx011_movie_score ../gate`. 17/95 middle-age families had two live descendants. Error 0.019 for the locked projection tied endpoint-only, width 0.156. B completed. C mixture dose still sealed.
+
+`5817b1e` verified. `python -m src.cx011_mixtures ../gate`. [Predictions](../../results/cx011/mixture_predictions.tsv). Only index 7 of `bfmix` withheld. 20–186 L-BFGS-B starts to replicate each optimum. HTTP 12,492,776 bytes after checking the optimization wrapper. Next reveal 1.25 μM.
