@@ -49,3 +49,5 @@ Everything in CX-009 and CX-010 is open, including all versions of those plates.
 `31ec96d` verified. `python -m src.cx011_mask_stress ../gate`. One-bit tolerance protects the intended adversary. Label collision defeats it. Next challenge noisy transfer.
 
 `764b6b5` verified. `python -m src.cx011_transfer ../gate`. Next formal verification of bounds, report and graphics.
+
+`b41f89a` verified. [Proofs](demonstrations.md). Eight CX-011 checks pass. Next graphics, manuscript and clean replay.

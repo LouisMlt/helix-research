@@ -81,3 +81,7 @@ Simulated 2,500 32-well panels per scenario with the actual sharp rule. Exact ma
 ## 19 · Distinguish forecast error from mechanism
 
 On 2,500 new simulated panels each, nominal transfer works in the well-separated generator but has 21% coverage for coincident profiles. Independent calibration including coincident profiles repairs coverage there at a useless mean width of 0.585. A fate change at constant expected counts evades the narrow count diagnostic 94% of the time. This supports measuring families directly. Verify proofs and algorithms independently before drafting.
+
+## 20 · Verify without the primary algorithms
+
+Brute force over labeled bins reproduces both tree endpoints. Integer contingency tables reproduce the masked range. Enumeration confirms the conditional ratio and purchase budget. A separate LP dual proves the active plate constraints. Fixed the Hill gradient test fixture to pass ten training concentrations, then central differences agreed. All eight checks pass. Mathematical contribution is the decision procedure and its application. The rank, span and marginal identities themselves have precedents. Next design the presentation around the failure of whole-family interpretation.
