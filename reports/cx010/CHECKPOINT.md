@@ -27,3 +27,7 @@ Opening head `6749878` verified. [Ranked sources](inventory.md) selected on stru
 `5bd28ab` verified. [R lock](lock.md) fixes the reserved histories, times, models, thresholds and sensitivity analyses. No test recovery measurements inspected. Next extract training and landmark inputs only through day 7. Preserve forecasts before scoring.
 
 `5fb3143` verified. [Risky contrast](recency-lock.md) chosen on GH1820 training data and header plus permitted early features in held plates. No 14/21-day test outcomes inspected. Day-21 BT474 training reduced to two plates by time coverage. Next seal all numerical forecasts.
+
+## R numerical lock
+
+`adfe2a2` verified before fitting. Run `python -m src.cx010_forecast /path/to/cache`. [Forecasts](../../results/cx010/forecasts.tsv) from 14 rules for 162 wells at two landmarks and two horizons. [Contrasts](../../results/cx010/contrasts.tsv) use base column 11 as the one-week group for GH1830. From release, the training-selected indicator predicts +3.71 log₂ for 2/2 minus 2/1 at day 21. Local trend regression predicts −0.02 and schedule plus trend +0.31. Leave-plate-out widths are descriptive and fragile to missing 1-week support. No test counts past day 7 inspected. Next score from saved forecasts through day 21 only.
