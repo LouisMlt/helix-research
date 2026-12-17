@@ -8,6 +8,7 @@ from .cx009_data import ROOT, rows, check, sources
 REP = ROOT/"reports/cx010"
 OUT = ROOT/"results/cx010"
 PANELS = [1817,1818,1819,1820,1825,1826,1827,1828,1829,1830,1831,1832,1835,1902]
+EXTRA = [1815,1910,1911,1919,1920,1907,1908]
 
 
 def table(k, data):
@@ -22,7 +23,7 @@ def read(k):
 class Inputs:
     def __init__(self, path, fetch=False):
         self.path = Path(path)
-        keys = {"GH"+str(n) for n in PANELS}
+        keys = {"GH"+str(n) for n in PANELS+EXTRA}
         self.index = {r["key"]: r for r in rows(REP/"access.tsv") if r["key"] in keys}
         self.index.update({k:v for k,v in sources() if k in ["G9","G10","G11","X9","X10","X11","map"]})
         check(len(self.index) == len(keys)+7,"missing keys")
