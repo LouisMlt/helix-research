@@ -1,0 +1,13 @@
+# Can culture counts predict rebuilding? · recovery record
+
+Opened 17 December 2026 UTC. Live base `0e645c5de9fbde28970934e39adceccc33066de3`, ten earlier heads, no pre-existing CX-011 branch. Separate clean checkout, 486 inherited checksum entries passed. Assignment SHA-256 `94fc87033cc0940999d666cfa74684f0736b2a734e0bbac049826e0c3003d1cb`.
+
+```bash
+git clone --single-branch -b cx011/testing-shared-recovery-profiles https://github.com/LouisMlt/helix-research.git
+cd helix-research
+git rev-parse HEAD
+git ls-remote origin refs/heads/cx011/testing-shared-recovery-profiles
+sha256sum --quiet -c reports/checksums reports/cx00{3,6,7,8,9}/SHA256SUMS reports/cx010/SHA256SUMS
+```
+
+Everything in CX-009 and CX-010 is open, including all versions of those plates. The day-11 discrepancy and the day-21 coordinate, interval and row sensitivity are discovery evidence. Prior abstracts and methods from those studies and the supplied leads are known. No new outcomes opened. No new scientific transfers yet. Allowance 50,000,000 bytes for new scientific HTTP. Cgroup CPU starts at 3,608,396 µs, no time quota. €0, no GPU, separate unmetered Git and transport overhead. No interruption. Follow [iteration record](iterations.md) below in chronological order. Next audit prior art and candidate data before choosing a claim.
