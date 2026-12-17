@@ -1,0 +1,19 @@
+# Treatment history and regrowth · CX-010
+
+17 December 2026 UTC. Assignment SHA-256 `d4e54889a549c59f0f7ffbe09c916ea3cfdbedaefc375513390ec43b07ff8be9`. Verified live [base](https://github.com/LouisMlt/helix-research/tree/1fa121022226329264807bc1cfb9f593d8af4a80). Clean inherited checkout and all 410 checksums passed. No existing CX-010 head. Separate working copy. Preserve the nine prior heads and frozen work.
+
+**Prior knowledge.** Informed follow-up to the [pinned report](../cx009/scientific-report.md). All previous outcomes are open. Known AU565 antagonism, high-dose G1 shortfall, phase-specific excess, conditional 2.57-fold prediction, failed dose rank and lineage tests, unmatched washout schedules and well re-pairing results. The supplied 24–96 h crossing, including the AU011 sensitivity, is already known. The three literature leads in the assignment include known qualitative conclusions on continued blockade, withdrawal and synchronization. No new test endpoints opened. No new investigator.
+
+**Ledger.** Start 3,551,667 µs cgroup usage. Additional allowance 900 CPU seconds, 50,000,000 scientific HTTP bytes, GPU none, €0. [Requests](access.tsv) initially empty. Separate Git transfer unmetered. Reuse earlier verified cache and environment. No new dependencies.
+
+## Recovery
+
+```bash
+git clone --branch cx010/treatment-history-and-regrowth --single-branch https://github.com/LouisMlt/helix-research.git
+cd helix-research
+git rev-parse HEAD
+git ls-remote origin refs/heads/cx010/treatment-history-and-regrowth
+sha256sum --quiet -c reports/checksums reports/cx003/SHA256SUMS reports/cx006/SHA256SUMS reports/cx007/SHA256SUMS reports/cx008/SHA256SUMS reports/cx009/SHA256SUMS
+```
+
+Read successive entries below. Next evaluate candidate records from metadata, audit the inherited crossing and seal the new study before testing.
