@@ -57,3 +57,5 @@ Opening head `6749878` verified. [Ranked sources](inventory.md) selected on stru
 `522d442` verified. Two original vector figures and PNG previews generated with `python -m src.cx010_figure`. Regrowth separates the illustrative mechanism from the measured trajectories. Forecasts includes failures in the seven-plate transfer. Next run numerical checks, assemble the research note and replay.
 
 `add7ec6` verified. [Replay instructions](reproduction.md). All 101 tests passed, including 11 new offline cases. `python -m src.cx010_validate /path/to/cache` independently checked 60 release wells, 384 weekly forecasts and the day-21 coordinate LP at both tolerances. Next complete the note and report, manifest and clean replay.
+
+`d21d754` verified. [Editable LaTeX](note.tex) and [PDF](note.pdf) built with `scripts/cx010-note.sh`. Original vector schematic, measurements and forecast figures embedded. Next archive the full report and manifest, then replay on a fresh remote clone.

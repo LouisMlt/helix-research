@@ -1,0 +1,104 @@
+\documentclass[a4paper,11pt]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,tabularx,xcolor,microtype,fancyhdr}
+\usepackage[margin=21mm,top=22mm,bottom=22mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{102D40}
+\definecolor{blue}{HTML}{0068A4}
+\definecolor{sea}{HTML}{00766D}
+\definecolor{slate}{HTML}{496477}
+\definecolor{light}{HTML}{EDF5F7}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,
+ pdftitle={Can treatment history predict regrowth?},
+ pdfsubject={Doxorubicin washout in breast cancer cell cultures}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{blue}HELIX\quad\color{slate}Quantitative biology}
+\fancyhead[R]{\sffamily\small\color{slate}Drug response \quad / \quad Regrowth}
+\fancyfoot[L]{\sffamily\small\color{slate}Research note\quad / \quad 17 December 2026}
+\fancyfoot[R]{\sffamily\small\color{slate}Helix research\quad\textbf{\thepage}}
+\renewcommand{\headrule}{\color{blue}\hrule width\headwidth height .6pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\arraystretch}{1.15}
+\raggedbottom
+\newcommand{\topic}[1]{\par\pdfbookmark[1]{#1}{page\thepage}\noindent{\color{ink}\sffamily\bfseries\fontsize{19}{22}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\subt}[1]{\par\medskip{\sffamily\bfseries\color{blue}\large #1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\band}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\art}[1]{\par\noindent\includegraphics[width=\linewidth]{../../results/cx010/#1.pdf}\par}
+\newcommand{\repo}[2]{\href{https://github.com/LouisMlt/helix-research/blob/d21d7545581d22f85998714c19b15bbe418a00ab/#1}{#2}}
+\begin{document}
+\color{ink}
+\topic{Can treatment history predict regrowth?}
+\textbf{Two breast cancer cultures can have similar nuclear counts when a drug is removed and very different counts three weeks later.} In one experiment, moving only the first of three scheduled doxorubicin pulses by a week marked a large difference in recovery. A rule trained on other cultures missed it. The next measurement to prioritize is how many of the remaining cells produce sustained families.
+
+\art{regrowth}
+\small
+\lead{Figure 1.} In A the labels give the weeks between treatment starts. B illustrates a hypothesis. C shows daily measurements relative to each well at release, with the mean on the log scale in bold. The shaded week was reserved for a later forecast. D asks whether one mixing fraction accounts for all preceding days. Thin intervals show the effect of deleting each plate row in turn. These are deterministic ranges. Each history has one column on one plate.
+\normalsize
+
+\lead{The observation.} In 3/2 and 4/2 the last two treatments were on the same dates. At release these groups averaged 3,727 and 3,412 fluorescent objects per well. After 21 days the respective averages were 8,584 and 2,142. Pooling six wells per history gives \textbf{2.30 versus 0.63 objects per release object}. Both groups had lost more than half their release count by day 7.
+
+\lead{A rival explanation.} If only viable cells contributed to the readout and each produced the same expected output, the viable fraction in 4/2 could be at most $0.63/2.30\simeq 27\%$. This conditional ceiling is directly testable. Retained nuclei from nonreproductive cells can invalidate it.
+
+\band{\textbf{The limitation.} The large difference emerged during analysis. A column effect, culture selection, delayed loss or a change in the fraction of cells able to divide could explain it. Nuclear counts alone cannot distinguish any of these from an effect of past exposure within a cell.}
+
+\newpage
+\topic{A forecast that could fail}
+\lead{At release.} The primary test held out a complete plate of 60 MCF7 wells. Adding prior exposure and timing to a model of relative abundance, seeding and recent trend reduced mean absolute error from 0.991 to 0.905 log$_2$ units. The gain fell short of a prespecified quarter doubling. The same addition increased error on two further plates.
+
+\art{forecasts}
+\small
+\lead{Figure 2.} In A the rule learned a penalty for a one-week gap in MCF7. No BT474 training history had that gap. B compares forecasts of the same endpoint using either release or day 21 information. Direct extrapolation extends the last three days of log growth. The limited rule allows for crowding. C and D use seven further plates. The matched control in D requires a current count within 0.15 log$_2$ units. Fewer wells qualify. The two comparisons thus differ in composition as well as matching.
+\normalsize
+
+\lead{Later in recovery.} In the 24 selected wells, direct extrapolation called 23 of 24 doublings or failures to double correctly. That result did not generalize. In 384 further wells it caught only 75 of 139 doublings. The primary transfer gain was 0.213 log$_2$, below the same threshold. Matching both schedule and count left a mean advantage of just 0.037 log$_2$ for the well's own slope.
+
+\lead{The failed interval rule.} After one previous pulse, the advantage of a two-week over a one-week gap was $3.27$ log$_2$ in MCF7. After two previous pulses, the prediction was $+3.71$ for 2/2 versus 2/1. The observed difference was $-0.16$.
+
+\band{\textbf{Interpretation.} A second count can help forecast the next week. It cannot certify which individual residual cells will reproduce. All plates came from the same experimental program.}
+
+\newpage
+\topic{A test for two hidden cell fates}
+Suppose every object present at drug removal belongs to one of two classes. Each class can have any time course, including delayed division and loss, provided its mean output is common across histories and contributions add. The normalized yield in history $h$ must then satisfy
+\[
+ R_h(t)=p_h f(t)+(1-p_h)g(t),\qquad f(0)=g(0)=1.
+\]
+Only the starting mixture $p_h$ changes. Of three such trajectories, one must lie between the other two \emph{with the same weight at every time}. This simple restriction can be tested without labeling cells.
+
+\subt{A quantitative prediction for an independent readout}
+We used daily pooled counts and allowed every reading to vary independently by a factor $2^{\pm 0.10}$. Through day 21 only 4/2 could be the middle history. Linear programming gave
+\[
+ R_{4/2}(t)=wR_{3/2}(t)+(1-w)R_{2/2}(t),\qquad
+ \boxed{0.108\le w\le 0.261}.
+\]
+This coordinate describes where the middle population lies between the others. Neither extreme has to be a pure cell type. At $\pm0.25$ log$_2$ the range widens to $0.023$--$0.475$. Removing the row containing a fast-growing 4/2 well changes the original interval to $0.002$--$0.078$. By day 33 no weight satisfies the tighter allowance. Crowding and an abrupt count loss complicate that later result.
+
+\band{\textbf{Untested implication.} If a second output per release object also has common class-specific means, the same $w$ must apply. For example, if 50\% of 3/2 objects and 10\% of 2/2 objects founded sustained families, the model would require about 14--20\% in 4/2. These percentages are illustrative. No lineage data entered the calculation.}
+
+\subt{What would change the conclusion?}
+Repeat the three histories in independent cultures with randomized plate positions. Retain the count per starting population. At removal, link each counted object to viability and subsequent family size, including zero offspring. Record death, delayed division, crowding and losses to follow-up separately. Fit the count interval on each repeat before reading out family formation.
+
+An independent endpoint can distinguish a change in the fraction of cells founding families from a change in the number of descendants per successful founder. The same count can arise from either.
+
+If family formation falls outside the predicted interval beyond measurement and culture variation, the two shared profiles are inadequate. A richer current state, altered environment or additional classes would still be possible. If the contrast disappears under randomization, investigate handling and culture preparation first. No clinical schedule follows from these data.
+
+\subt{Context and reproducibility}
+\small
+\doi{10.1371/journal.pcbi.1009104}{PLOS Computational Biology (2022)} established interval effects and delayed recovery.
+\doi{10.1038/s41598-018-30467-w}{Scientific Reports (2018)} tested known mixtures.
+\doi{10.3389/fmolb.2022.972146}{Frontiers in Molecular Biosciences (2022)} examined pulse schedules.
+\doi{10.1080/15384047.2024.2321769}{Cancer Biology \& Therapy (2024)} updated forecasts from weekly images.
+
+\repo{reports/cx010/reproduction.md}{Code, public inputs and numerical replay}
+\quad$\cdot$\quad
+\repo{reports/cx010/demonstrations.md}{Derivations}
+\quad$\cdot$\quad
+\repo{reports/cx010/inventory.md}{Sources and limitations}
+
+\end{document}
