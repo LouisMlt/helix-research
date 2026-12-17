@@ -57,3 +57,7 @@ Low recovery could change both yield and apparent family success. Family counts 
 ## 13 · Decompose the multicell signal
 
 Sharp joint bounds place all three OCI conditional size ratios below one without purchases. Matched random strata need 23.2 ± 0.20 (MCSE) audits versus 12. But sibling ratios 0.738, 0.478 and 0.608 closely resemble density ratios 0.731, 0.469 and 0.678. Reopen interpretation. Compare with uniform independent removal from PBS calibrated by total density. That rival preserves relative division composition and within-well pair sharing in expectation at the level of ratios of moments. Test the direction of median-independent mean generation change and the full histograms, without a post hoc significance claim. Include all labels.
+
+## 14 · Two rivals can agree on cell counts
+
+Independent thinning is numerically closer than loss of entire families for sibling burden in all three OCI blocks. A complete family label set changes pair share in AD230331 enough that a nominal well bootstrap no longer separates unity. Generation means differ little but histograms can differ considerably. Neither simple mechanism is established. Use this contrast for design, allow selective loss, and calibrate it on held-out simulations. Next determine the magnitude and selection sensitivity of the inherited geometry.

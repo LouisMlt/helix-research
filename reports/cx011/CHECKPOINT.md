@@ -37,3 +37,5 @@ Everything in CX-009 and CX-010 is open, including all versions of those plates.
 `f13160a` verified. All tests disclosed. [Post-disclosure criteria](challenge.md). Next evaluate recovered sibling burden and differential capture. GH1820 and GH1831 reused by hash.
 
 `9048274` verified. `python -m src.cx011_siblings ../gate`. Joint sizes decline in OCI even before audits. Test the newly salient uniform-thinning rival by pair sharing and generation composition. No new blind claims.
+
+`26ef20a` verified. `python -m src.cx011_loss ../gate`. Measured sibling burden close to independent thinning. AD230331 generation total variation 0.340 for all labels challenges the simplest loss model. Audit GH1830 next.
