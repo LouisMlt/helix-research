@@ -4,7 +4,7 @@ from .cx011_data import Cache
 from . import (cx011_bound, cx011_margin, cx011_review, cx011_score, cx011_movie,
                cx011_movie_score, cx011_mixtures, cx011_mixture_score, cx011_siblings,
                cx011_loss, cx011_plate, cx011_selection, cx011_trial, cx011_mask_stress,
-               cx011_transfer, cx011_figure, cx011_calibration, cx011_control)
+               cx011_transfer, cx011_figure, cx011_calibration, cx011_control, cx011_sensitivity)
 
 STAGES = {
     "anonymous":cx011_bound.masked, "margins":cx011_margin.plan, "review":cx011_review.review,
@@ -13,7 +13,8 @@ STAGES = {
     "siblings":cx011_siblings.siblings, "loss":cx011_loss.loss, "plate":cx011_plate.plate,
     "selection":cx011_selection.select, "trial":cx011_trial.trial, "masks":cx011_mask_stress.stress,
     "transfer":cx011_transfer.transfer, "recovery":cx011_calibration.forecast,
-    "control":cx011_control.calibration, "figures":lambda _:cx011_figure.figures()
+    "control":cx011_control.calibration, "sensitivity":cx011_sensitivity.sensitivity,
+    "figures":lambda _:cx011_figure.figures()
 }
 
 

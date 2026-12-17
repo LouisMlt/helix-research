@@ -85,3 +85,17 @@ H'_1=\sum_{s\ge1} H_s s q(1-q)^{s-1}.
 $$
 
 Apply this same equation to predicted counts in all codes, including zeros. In an assigned well with sizes $c_i$, the singleton count has generating function $\prod_i(1-p_i+p_i z)$ where $p_i=c_i q(1-q)^{c_i-1}$ for occupied codes and zero otherwise. For whole deletion use $p_i=\mathbf1_{c_i=1}p_{c_i}$. Average over control wells before drawing new wells. Omitting blanks divides each arm's mean by its own nonempty probability. That can reverse the inequality. A positive change with fixed loading refutes the deletion-only rival at the population level. It cannot identify thinning uniquely. Slower growth, disrupted family links, differential recovery and splitting a family across two codes can also create singletons.
+
+## 6. A bound for the observation artefact
+
+Let both arms start with the same distribution of latent families. In the treated arm allow deletion of any intact families independently of subsequent detection conditional on true counts. Survivors retain exactly their control sizes. Each cell is detected independently at a constant arm-specific rate. Write $t=q_J/q_P$ for the **relative sensitivity of the readout**. Neither rate is the illustrative relative biological cell retention.
+
+For $t\le1$ couple by first detecting at the PBS rate, then independently retaining each detection with probability $t$. Additional deletion of entire families cannot create a singleton. The maximum possible observed increase is thus bounded by
+
+$$
+B(t)=\sum_{s\ge1}H^{P,\rm obs}_s s\,t(1-t)^{s-1}-H^{P,\rm obs}_1 .
+$$
+
+This upper bound is attained without family deletion. For $t>1$ thin the treated detections back to control sensitivity. Each observed singleton survives with probability $1/t$, and larger recovered families can add more. At that common rate the population after complete-family deletion can have at most the control number of singletons. Consequently $H_1^{J,\rm obs}\le tH_1^{P,\rm obs}$. For $|t-1|\le\delta$, maximize the polynomial on $[1-\delta,1]$ using the endpoints and its stationary points and compare with $\delta H_1^{P,\rm obs}$. [Calculations](../../results/cx011/capture_sensitivity.tsv) include both a common ratio for equal-weight templates and the maximum over individual templates.
+
+This is conditional on the observed control **population** distribution and the stated detection model. Estimated probabilities, random well effects, false positives and erroneous family labels require independent calibration. Use an upper uncertainty limit on the bound or independent complete images. A plug-in constant from these templates has no unconditional coverage guarantee. For actual blur or loss of tracks, carry through possible scores at preparation level and decline any decision that changes across completions.

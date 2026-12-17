@@ -59,3 +59,5 @@ Everything in CX-009 and CX-010 is open, including all versions of those plates.
 `b49f8c2` verified. All newly locked inputs scored. One 4/3 flow versus microscopy record invalidates exact known denominators. Three candidate links match both family counts, experiment keys differ. Preserve only as sensitivity. Next paper and brief.
 
 `7231ddf` verified. `scripts/cx011-paper.sh` produced seven pages and a one-page brief with no overfull boxes. Next red-team the experimental decision and complete the reproducible report.
+
+`77cb025` verified. Conditional artefact ceiling 0.037 for four templates under a ±5% relative detection assumption. `scripts/cx011.sh --input ../gate --start trial` through figures. Nine independent tests pass. Next clean reconstruction and report.

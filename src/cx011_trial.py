@@ -92,12 +92,12 @@ def design(c):
                 rows.append(dict(scenario=scenario,retained=q,drop_blank=int(omit),pairs=n,
                     wells_per_arm=wells,draws=len(z),effect=effect,between=samp.std(),
                     mean_width=2*half.mean(),coverage=np.mean(abs(avg-effect)<=half),
-                    positive=pos.mean(),negative=neg.mean(),unresolved=np.mean(~(pos|neg)),
+                    positive=pos.mean(),above_037=np.mean(avg-half>.037),negative=neg.mean(),unresolved=np.mean(~(pos|neg)),
                     new_coverage=np.mean(abs(samp[:,-1]-avg)<=half*np.sqrt(n+1)),
                     new_width=2*half.mean()*np.sqrt(n+1)))
     table("trial",rows)
     rows=[]
-    for delta in [.05,.10,.14,.20]:
+    for delta in [.05,.10,.103,.14,.20]:
         for sd in [.10,.15,.20,.25,.30]:
             n=2
             while True:

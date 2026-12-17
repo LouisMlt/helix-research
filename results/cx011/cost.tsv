@@ -1,0 +1,5 @@
+endpoint	baseline	prior	stratified	break_even
+multicell	count	132	12	0.5454545455
+multicell	pooled	31	12	0.08636363636
+singleton	count	171	46	0.5681818182
+singleton	pooled	81	46	0.1590909091

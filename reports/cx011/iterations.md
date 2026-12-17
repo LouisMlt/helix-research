@@ -101,3 +101,7 @@ Observed 615 of 1,087 nominal cells in the calibration, including 4 of 3 in one 
 ## 24 · Review first typeset draft
 
 Checked the page renders, corrected two reference titles and added experiment-level ratios and sharp counterexamples. The first draft could still mislead if an acquisition difference alone produces a singleton excess or if preserving generation margins costs more than checking joint records. Reopen the practical decision. Quantify a detection-only artefact and the cost threshold before release.
+
+## 25 · Update the decision under measurement uncertainty
+
+Derived a coupling bound for both directions of arm-specific detection error. Independent polynomial and distribution calculations agree. At a 0.037 margin, power falls from 94.6% to 73.64% at 12 pairs. Plan 19 for a 0.14 effect and 0.15 paired SD under this margin. Generation margins must cost less than 8.6% of a joint read per well to beat pooled margins for the multicell task. Revised the manuscript and brief. These thresholds are conditional, not universal. Next clean replay and final claim audit.

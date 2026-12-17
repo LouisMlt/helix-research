@@ -115,3 +115,16 @@ class Verification(unittest.TestCase):
         self.assertEqual((k.third>k.third_max).sum(),4)
         self.assertEqual(read("singleton_reads").query(
             "source=='OCI' and method=='by_gen' and width_goal==0").reads.sum(),46)
+
+    def test_scoring_sensitivity(self):
+        from src.cx011_sensitivity import excess,maximum
+        a=np.array([[0,1,2,7],[1,1,8,2]])
+        f=excess(a)
+        grid=np.linspace(0,.35,5001)
+        self.assertAlmostEqual(maximum(f,.35),max(f(grid)),places=6)
+        for q in [.78,.90,1]:
+            u,_=spectrum(a,"cell",q)
+            self.assertAlmostEqual(f(1-q),u@np.arange(5)-(a==1).sum()/len(a))
+        self.assertLess(read("capture_sensitivity").query("tolerance==.05").worst.max(),.037)
+        self.assertEqual(read("recovery_score").iloc[0].inadmissible,1)
+        self.assertEqual(read("crosswalk").candidate.notna().sum(),3)
