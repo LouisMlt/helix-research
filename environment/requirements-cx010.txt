@@ -1,0 +1,2 @@
+-r requirements-cx006.txt
+xlrd==2.0.1
