@@ -65,3 +65,7 @@ Independent thinning is numerically closer than loss of entire families for sibl
 ## 15 · Calibrate the old discrepancy
 
 Re-derived a 0.058756 log₂ radius, greater than short-lag roughness but smaller than typical between-well dispersion by day 11. The fixed nominal cutoff rejects 83.64% of ten-history null panels after the full scan. Independent maximum calibration returns 4.36% at the cost of very low power for an isolated 14% difference. Do not select the old plate for a mechanistic claim. Next assess transfer including stochastic families and the proposed measurement under false rivals.
+
+## 16 · Repair a fragile discriminator
+
+Matching cell density and sibling burden simultaneously can be done in all three OCI experiments by deleting large families preferentially. Explicit witnesses also work with the wider label set. At fixed first two moments, third factorial contributions exceed the upper deletion limit twice, but extreme families dominate. A simpler nonnegative witness is the number of singleton codes per initially assigned well. Independent thinning at 0.65 increases that quantity for all four PBS profiles. Deletion alone never can. Test prospectively useful precision and whether marginal reading is economical for this different endpoint. Retrospective choice of witness and retention remains exploratory.

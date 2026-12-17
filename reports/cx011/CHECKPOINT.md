@@ -41,3 +41,5 @@ Everything in CX-009 and CX-010 is open, including all versions of those plates.
 `26ef20a` verified. `python -m src.cx011_loss ../gate`. Measured sibling burden close to independent thinning. AD230331 generation total variation 0.340 for all labels challenges the simplest loss model. Audit GH1830 next.
 
 `12971fc` verified. `python -m src.cx011_plate ../gate`. Active days 0, 14, 21. Selection and power in [scan](../../results/cx011/scan.tsv). Next test inference and rival discrimination.
+
+`af7552d` verified. `python -m src.cx011_selection ../gate`. First two moments admit a selective whole-family rival. Use the singleton surplus over control as an inequality robust to selective deletion. Test dispersion, zero retention, endogeneity and precision next.
