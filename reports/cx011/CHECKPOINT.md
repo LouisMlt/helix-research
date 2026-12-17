@@ -51,3 +51,5 @@ Everything in CX-009 and CX-010 is open, including all versions of those plates.
 `764b6b5` verified. `python -m src.cx011_transfer ../gate`. Next formal verification of bounds, report and graphics.
 
 `b41f89a` verified. [Proofs](demonstrations.md). Eight CX-011 checks pass. Next graphics, manuscript and clean replay.
+
+`f8c7ead` verified. `scripts/cx011.sh --input ../gate` stages and `--start figures` now available. Figures inspected. Next manuscript and experimental brief.

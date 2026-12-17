@@ -85,3 +85,7 @@ On 2,500 new simulated panels each, nominal transfer works in the well-separated
 ## 20 · Verify without the primary algorithms
 
 Brute force over labeled bins reproduces both tree endpoints. Integer contingency tables reproduce the masked range. Enumeration confirms the conditional ratio and purchase budget. A separate LP dual proves the active plate constraints. Fixed the Hill gradient test fixture to pass ten training concentrations, then central differences agreed. All eight checks pass. Mathematical contribution is the decision procedure and its application. The rank, span and marginal identities themselves have precedents. Next design the presentation around the failure of whole-family interpretation.
+
+## 21 · Distinguish illustration from measured results
+
+Rendered three original vector figures and inspected the PDF renderings. Explicitly separated observed contrasts and conditional deletion limits from pilot simulations. The singleton width goal uses different information from the locked multicell comparison. Keep these distinctions in the paper. Next prepare the full text and verify public reproducibility.
