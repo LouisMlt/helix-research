@@ -21,3 +21,5 @@ Everything in CX-009 and CX-010 is open, including all versions of those plates.
 `be6668f` verified. [A2](partial-lock.md) separates four recorded codes from the unknown loading denominator. HTTP 12,490,228 bytes. Only pass coarse projections to the next stage. All detailed link outcomes still sealed.
 
 `cacf078` verified. `python -m src.cx011_margin ../gate`. [Frozen plan](../../results/cx011/margin_plan.tsv). 12/220 OCI joint reads versus 31 unstratified or 132 totals. Allowing one bit flip in every well requires 94. All four canonical label outcomes and Family fields remain unscored. Open only the 25 selected wells across all sources for the primary by-generation rule.
+
+`c17f288` verified. `python -m src.cx011_review ../gate` opened only the 25 selected joint color records at well level. [Sealed predictions](../../results/cx011/sealed_groups.tsv). In all three complete OCI comparisons the JQ-1 interval is below PBS. Fourth experiment lacks JQ-1 in the input. Family and remaining joint links are sealed. Next evaluate and check for mismatches.

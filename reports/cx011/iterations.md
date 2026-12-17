@@ -25,3 +25,7 @@ A fifth label and aggregate impossibilities make an original-cell claim unsafe. 
 ## 5 · Partial margins produce a practical test
 
 With no kinetic assumptions, two generation-stratified margins require 12 OCI link reads to guarantee five percentage points of width if codes and row alignment are correct. A single error allowance materially changes the budget. This is a credible compression result but does not yet show that the code definition agrees with the family field. Next use only the selected reads.
+
+## 6 · A directional consequence
+
+After the limited review, the JQ-1 minus PBS differences must be negative in all paired OCI records if the digital four-code margins are valid. The least separated is AD230109 at most −0.019. Check the four-code prediction against hidden records, then test whether the original Family data, alternative denominators, missing material and inspection errors overturn its interpretation. This prediction is conditional on endpoint summaries.
