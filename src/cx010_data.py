@@ -25,8 +25,8 @@ class Inputs:
         self.path = Path(path)
         keys = {"GH"+str(n) for n in PANELS+EXTRA}
         self.index = {r["key"]: r for r in rows(REP/"access.tsv") if r["key"] in keys}
-        self.index.update({k:v for k,v in sources() if k in ["G9","G10","G11","X9","X10","X11","map"]})
-        check(len(self.index) == len(keys)+7,"missing keys")
+        self.index.update({k:v for k,v in sources() if "Inter-Treatment_Interval_pt" in k or k in ["G9","G10","G11","X9","X10","X11","map"]})
+        check(len(self.index) == len(keys)+13,"missing keys")
         self.fetch = fetch
 
     def get(self,k):

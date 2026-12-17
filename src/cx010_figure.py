@@ -133,7 +133,7 @@ def endpoints(a,x,y1,y2,c1,c2):
 def evidence():
     fig=plt.figure(figsize=(10.2,7.75))
     head(fig,"What did the forecasts get right?",
-         "Each comparison uses predictions saved before its outcome was scored. A new time window reuses wells.",
+         "Forecasts were saved before scoring. Panels C and D include one new plate (1815) and six reused experiments.",
          "DATA + FORECASTS")
     panel(fig,.04,.852,"A","The last interval did not transfer reliably",
           "Day 21   •   two weeks minus one week between pulses")
@@ -159,7 +159,7 @@ def evidence():
           ylabel=r"Mean absolute error ($\log_2$)",ylim=(0,2.88),yticks=[0,1,2])
     a.text(.98,.95,"All but release use day 21",ha="right",va="top",size=8.5,color=SLATE,transform=a.transAxes)
     panel(fig,.04,.44,"C","Direct slope beat count on four plates",
-          "Next seven days   •   all 384 wells from additional plates")
+          "Next seven days   •   60 new and 324 reused well records")
     panel(fig,.525,.44,"D","Matching on count reduced the gain",
           "Mean extra error after exchanging slopes within schedule")
     p=[1815,1910,1911,1919,1920,1907,1908]

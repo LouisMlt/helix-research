@@ -1180,7 +1180,7 @@ L 705.024 525.078
    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102d40" x="29.376" y="26.226" transform="rotate(-0 29.376 26.226)">What did the forecasts get right?</text>
   </g>
   <g id="text_68">
-   <text style="font-size: 9.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #496477" x="29.376" y="45.756" transform="rotate(-0 29.376 45.756)">Each comparison uses predictions saved before its outcome was scored. A new time window reuses wells.</text>
+   <text style="font-size: 9.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #496477" x="29.376" y="45.756" transform="rotate(-0 29.376 45.756)">Forecasts were saved before scoring. Panels C and D include one new plate (1815) and six reused experiments.</text>
   </g>
   <g id="text_69">
    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #00766d" x="705.024" y="23.994" transform="rotate(-0 705.024 23.994)">DATA + FORECASTS</text>
@@ -1210,7 +1210,7 @@ L 705.024 525.078
    <text style="font-weight: 700; font-size: 10.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #102d40" x="52.1424" y="312.48" transform="rotate(-0 52.1424 312.48)">Direct slope beat count on four plates</text>
   </g>
   <g id="text_78">
-   <text style="font-size: 8.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #496477" x="29.376" y="328.104" transform="rotate(-0 29.376 328.104)">Next seven days   •   all 384 wells from additional plates</text>
+   <text style="font-size: 8.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #496477" x="29.376" y="328.104" transform="rotate(-0 29.376 328.104)">Next seven days   •   60 new and 324 reused well records</text>
   </g>
   <g id="text_79">
    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0068a4" x="385.56" y="312.48" transform="rotate(-0 385.56 312.48)">D</text>
