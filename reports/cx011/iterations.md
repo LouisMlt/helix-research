@@ -9,3 +9,7 @@ The inherited study supports a conditional interpolation range on one selected c
 ## 1 · Search for independent evidence and prior claims
 
 Span transfer and dye-dilution precursor mass have close prior methods. Retire both as originality claims. Citation chaining found independent family-linked leukemia records and a separate cisplatin movie. No matched washout with complete pedigrees. Test a methods contribution in which count and generation restrict successful recovery and determine which family links need inspection. Check the original interpolation on the independent movie. Primary sources and limitations in [inventory](inventory.md).
+
+## 2 · Turn a biological question into scoreable decisions
+
+A complete scan found no aligned multi-history washout plus unselected family table. Chose separate tasks with different denominators. A tests a cost decision on recovered cells, B attempts the common-profile transfer, C tests a controlled mixture. Absolute tolerances and failures are now [fixed](design.md). Independent sampling uncertainty is still missing.

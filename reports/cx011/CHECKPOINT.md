@@ -13,3 +13,5 @@ sha256sum --quiet -c reports/checksums reports/cx00{3,6,7,8,9}/SHA256SUMS report
 Everything in CX-009 and CX-010 is open, including all versions of those plates. The day-11 discrepancy and the day-21 coordinate, interval and row sensitivity are discovery evidence. Prior abstracts and methods from those studies and the supplied leads are known. No new outcomes opened. No new scientific transfers yet. Allowance 50,000,000 bytes for new scientific HTTP. Cgroup CPU starts at 3,608,396 µs, no time quota. €0, no GPU, separate unmetered Git and transport overhead. No interruption. Follow [iteration record](iterations.md) below in chronological order. Next audit prior art and candidate data before choosing a claim.
 
 `53d239b` verified. [Inventory](inventory.md) closed before claim choice. 12,462,535 HTTP bytes. MultiGen family outcomes, post-frame HCT116 and PhenoPop numerical arrays unopened. Next establish exact bounds, benchmark protocols and masked comparisons.
+
+`5c212af` verified. [Protocols A–C](design.md). Next write and verify the anonymous method. Family identities in A, middle-age endpoints in B and mixture challenge in C remain sealed.
