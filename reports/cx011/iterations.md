@@ -93,3 +93,7 @@ Rendered three original vector figures and inspected the PDF renderings. Explici
 ## 22 · Reopen the acquisition assumption
 
 Methods mention a recovery control. Reinspection identified 41 separate microscopy counts with a second recorded column. A fixed binomial model now makes a numerical prediction for these rows. There is also a sorted-cell sheet. Neither is an independent treatment test. Check both before allowing the proposed model into the experimental brief.
+
+## 23 · Directly confront the acquisition rival
+
+Observed 615 of 1,087 nominal cells in the calibration, including 4 of 3 in one row. The fixed binomial model fails support. Diagnostics after exclusion are sensitivities. In S9e three pairs of family totals match the OCI blocks uniquely, giving possible denominators 175 PBS and 190 JQ-1. Under this unverified mapping, all three singleton differences are positive but heterogeneous and the third conventional clonogenicity direction differs from the multicell direction. Prioritize a verified assignment ledger and matched images. No retrospective drug conclusion. Next write and review the manuscript.

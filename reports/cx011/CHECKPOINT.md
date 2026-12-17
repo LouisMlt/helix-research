@@ -55,3 +55,5 @@ Everything in CX-009 and CX-010 is open, including all versions of those plates.
 `f8c7ead` verified. `scripts/cx011.sh --input ../gate` stages and `--start figures` now available. Figures inspected. Next manuscript and experimental brief.
 
 `92c66c2` verified. Manuscript review identified a supplementary control. [Recovery lock](recovery-lock.md) records new scope. MultiGen column and S9e numbers still unopened. `python -m src.cx011_calibration ../gate`. Next score both controls.
+
+`b49f8c2` verified. All newly locked inputs scored. One 4/3 flow versus microscopy record invalidates exact known denominators. Three candidate links match both family counts, experiment keys differ. Preserve only as sensitivity. Next paper and brief.
