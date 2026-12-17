@@ -45,3 +45,7 @@ No founder in these groups had more than two recorded living descendants by the 
 ## 10 · Fit a comparable published model
 
 Implemented the two-component PhenoPop likelihood with first-count offsets and two noise levels, including the code's numerical threshold convention. Four converged solutions within 0.02 likelihood units and 0.01 held-dose predicted fold of each other per group. Disagreement with nominal recipes is material even in training. Test transfer to the held concentration before drawing a conclusion.
+
+## 11 · Reject a transferable mixture advantage
+
+Nearest dose error 0.145, projection 0.246 and PhenoPop 0.368. Communicate that difference in held yield is distinct from identifying the intended recipe. The resistant reference changes from 8.44 to 9.95 across densities. No support for attributing differences to changing phenotype. Remain focused on measured family output.
