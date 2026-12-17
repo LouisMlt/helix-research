@@ -89,3 +89,7 @@ Brute force over labeled bins reproduces both tree endpoints. Integer contingenc
 ## 21 · Distinguish illustration from measured results
 
 Rendered three original vector figures and inspected the PDF renderings. Explicitly separated observed contrasts and conditional deletion limits from pilot simulations. The singleton width goal uses different information from the locked multicell comparison. Keep these distinctions in the paper. Next prepare the full text and verify public reproducibility.
+
+## 22 · Reopen the acquisition assumption
+
+Methods mention a recovery control. Reinspection identified 41 separate microscopy counts with a second recorded column. A fixed binomial model now makes a numerical prediction for these rows. There is also a sorted-cell sheet. Neither is an independent treatment test. Check both before allowing the proposed model into the experimental brief.
