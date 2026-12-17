@@ -1,0 +1,33 @@
+\documentclass[a4paper,11pt]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,tabularx,xcolor,microtype,fancyhdr}
+\usepackage[margin=21mm,top=22mm,bottom=22mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{102D40}
+\definecolor{blue}{HTML}{0068A4}
+\definecolor{sea}{HTML}{00766D}
+\definecolor{slate}{HTML}{496477}
+\definecolor{light}{HTML}{EDF5F7}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,
+ pdftitle={What does a smaller culture lose?},
+ pdfsubject={Partial identification of family output}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{blue}HELIX\quad\color{slate}Quantitative biology}
+\fancyhead[R]{\sffamily\small\color{slate}Cell lineages \quad / \quad Measurement}
+\fancyfoot[L]{\sffamily\small\color{slate}Methods study\quad / \quad 17 December 2026}
+\fancyfoot[R]{\sffamily\small\color{slate}Helix research\quad\textbf{\thepage}}
+\renewcommand{\headrule}{\color{blue}\hrule width\headwidth height .6pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\arraystretch}{1.15}
+\raggedbottom
+\newcommand{\topic}[1]{\par\pdfbookmark[1]{#1}{page\thepage}\noindent{\color{ink}\sffamily\bfseries\fontsize{19}{22}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\subt}[1]{\par\medskip{\sffamily\bfseries\color{blue}\large #1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\band}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\art}[1]{\par\noindent\includegraphics[width=\linewidth]{../../results/cx011/#1.pdf}\par}

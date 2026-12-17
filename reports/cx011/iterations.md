@@ -97,3 +97,7 @@ Methods mention a recovery control. Reinspection identified 41 separate microsco
 ## 23 · Directly confront the acquisition rival
 
 Observed 615 of 1,087 nominal cells in the calibration, including 4 of 3 in one row. The fixed binomial model fails support. Diagnostics after exclusion are sensitivities. In S9e three pairs of family totals match the OCI blocks uniquely, giving possible denominators 175 PBS and 190 JQ-1. Under this unverified mapping, all three singleton differences are positive but heterogeneous and the third conventional clonogenicity direction differs from the multicell direction. Prioritize a verified assignment ledger and matched images. No retrospective drug conclusion. Next write and review the manuscript.
+
+## 24 · Review first typeset draft
+
+Checked the page renders, corrected two reference titles and added experiment-level ratios and sharp counterexamples. The first draft could still mislead if an acquisition difference alone produces a singleton excess or if preserving generation margins costs more than checking joint records. Reopen the practical decision. Quantify a detection-only artefact and the cost threshold before release.

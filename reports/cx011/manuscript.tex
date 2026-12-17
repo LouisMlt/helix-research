@@ -1,0 +1,145 @@
+\input{style}
+\newcommand{\dataref}[2]{\href{https://github.com/LouisMlt/helix-research/blob/7231ddf254b6a933f7d551f02dcac03bb2e608ca/#1}{#2}}
+\linespread{1.08}
+\begin{document}
+\color{ink}
+\topic{What does a smaller culture lose?}
+{\sffamily\large\color{blue}Bounding family output from partial records and testing for loss within families\par}
+{\small Helix research \quad Computational methods \quad CX-011 \quad Research manuscript for review\par}
+
+\subt{Abstract}
+Fewer cells after treatment could mean that some families disappeared or that many retained fewer descendants. We evaluated whether population counts could distinguish these explanations. In an independent cisplatin movie, a trajectory forecast of the fraction with multiple descendants tied a terminal-count forecast. We therefore asked how much information about kinship must be retained. Two counts of overlapping label groups, recorded separately by division class, give sharp bounds on the number of families with multiple recovered cells. We tested the procedure by masking the joint labels in published human haematopoietic records. In 220 leukemia cell-line wells, 12 joint reads limited uncertainty to five percentage points per experimental arm. Totals alone required 132. These counts measure access to linked records. The study did not measure acquisition cost.
+
+Both whole-family deletion and loss within families could explain two observed moments. They differ in a simpler prediction. \textbf{Deleting intact families cannot increase the number of one-cell families per assigned well.} Independent cell loss can. At an illustrative 65\% retention, four control profiles predict an average increase of 0.138 one-cell families per well. Failure to record empty wells can produce a false increase. A paired assay with pre-harvest imaging would test this prediction and distinguish recovery artefact from change before collection.
+
+\art{families}
+{\small\lead{Figure 1. Equal cell totals, different family outcomes.} Each row denotes one founder label. Crossed circles represent losses. Removing two complete families or removing individual cells leaves five cells. Only the second example creates singletons. The diagrams show possible outcomes, not observations or division trees.\par}
+
+\band{\textbf{Scope.} We quantify recovered families. A one-cell family can be an undivided cell or the sole recovered descendant of a larger lineage. Neither implies long-term reproductive survival.}
+
+\newpage
+\topic{When can counts predict a family outcome?}
+\lead{The biological question.} At a common landmark, index every viable founder, including those leaving zero descendants. Let $C$ denote its final family size. Total output combines the probability of multiple descendants with the size of those families,
+\[
+ E[C]=\Pr(C=1)+\Pr(C\ge2)E[C\mid C\ge2].
+\]
+Even a perfectly measured mean of 0.628 permits 15.7\% success with four descendants per success or 3.925\% with sixteen, with other families extinct. Both mechanisms can have identical earlier expected counts by diverging only after the last earlier visit.
+
+\subt{A conditional transfer test}
+Assume that histories differ only in proportions $P$ of $k$ types at the landmark. Their expected contributions $F$ can include delays, transitions or death. For measurements per original cell, $Y=PF$ and $\operatorname{rank}[\mathbf 1,Y]\le k$. With two types and separated references, the same coordinate must interpolate every shared linear readout, including the probability above. Conditional family size generally has different weights. References must bracket the target to justify interpolation. Identical counts can conceal different probabilities.
+
+If measured counts and an intercept span the column space of $P$, a new shared readout is determined whenever the reference rows span the target row. This is a familiar regression result [1,2]. Our experiments test its usefulness. They cannot establish pure states or distinguish selection from induction before the landmark.
+
+\subt{Three opportunities for the restriction to fail}
+\lead{Discovery.} In MCF7 plate GH1830 [3], three histories with a common final pulse yielded 2.303, 0.628 and 0.308 fluorescent objects per release object on day 21. Their middle coordinate predicted 0.404 on day 11. The observed value was 0.347. A raw-reading radius of 0.05876 on the $\log_2$ scale reconciles all days. A simulated search over dates and triples often produced larger discrepancies under a shared model. There is only one column per history.
+
+\lead{Independent fate test.} In HCT116 [4], 277 landmark cells shared cisplatin exposure. For cells 6--12 hours from a prior division, the sealed trajectory forecast was 0.160 using young and old reference fates. The recorded result was $17/95=0.179$. Projection exceeded the segment and was clipped. The terminal-only forecast tied it. The descriptive resampling span was 0.077--0.233. Ages belong to one movie, not separate treatment histories.
+
+\lead{Mixtures.} Withholding the 1.25\,$\mu$M imatinib condition in four Ba/F3 mixtures [5], mean absolute errors in final over first counts were 0.145 for nearest dose, 0.246 for trajectory projection and 0.368 for a two-component PhenoPop refit. Starting densities and exposure before first imaging limit transport. These data test yield prediction, not kinship.
+
+\newpage
+\topic{How much kinship information is enough?}
+\lead{Data and masking.} Donada et al. [6] report MultiGen division synchrony. We used the authors' endpoint labels and generation assignments to study a different outcome. The authors used 5\,nM JQ-1 for 72 hours and reported altered synchrony without a significant clonogenicity difference. In OCI-8227 the workbook has 1,544 recovered cells and 577 distinct recorded families in 220 represented wells. Seventeen wells exceed four families. A first, anonymous division-tree method assumed four founding slots, missed seven wells and required 155 joint reads against 161 with totals alone. We abandoned that assumption before interpreting its results.
+
+We specified a second, coarser recording experiment before opening individual family assignments. Restrict the target to codes CF, CV, VC and VI. Retain all represented wells, including 22 with none of these codes. This excludes 392 cells labelled Y or Y+. The target is multicell codes per four possible codes in a represented well. Original loading and the number of empty wells are unknown.
+
+\subt{Two marginal counts, one unknown integer}
+Recode the four labels as $00,01,10,11$. For each generation $g$, disclose total $n_g$ and counts $a_g,b_g$ with first or second bit set, separately. These bits are digital groupings of annotations. The assignment of generation itself may require joint information in the laboratory. With totals $n,a,b$ summed over generations, every compatible code histogram has the form
+\[
+ c=(n-a-b+x,\ b-x,\ a-x,\ x),\qquad
+ \sum_g(a_g+b_g-n_g)_+\le x\le\sum_g\min(a_g,b_g).
+\]
+Every integer between the limits occurs because each generation contributes an integer interval. These are classical contingency constraints [7]. Enumerate the histograms to obtain sharp extremes of multicell count $K=\sum_i\mathbf1\{c_i\ge2\}$, singleton count $S=\sum_i\mathbf1\{c_i=1\}$ and ordered relative pairs $T=\sum_i c_i(c_i-1)$. For example, $n=4,a=b=2$ permits two pairs or four singletons. Merely evaluating the endpoints misses the latter.
+
+\lead{Choosing records.} Across independent feasible sets, uncertainty widths add. An accurate joint read removes exactly one well's width. Reading in descending width therefore minimizes the number needed to guarantee a target width under equal costs. A single additional scalar per chosen well, its $11$ count, suffices. For conditional output retain extremes of $n-S$ at each cumulative $K$ before dividing by positive $K$.
+
+\band{\textbf{When to use this procedure.} Use it if marginal summaries are available and retrieving, checking or disclosing joint labels is costly. If complete joint counts are readily available, tally them directly. The published workbook permits a retrospective masking test. It provides no evidence of saved laboratory time.}
+
+\newpage
+\topic{What the linked records show}
+\art{evidence}
+{\small\lead{Figure 2. The measurement decision.} A compares optimal review counts at fixed precision for each endpoint. B shows the saved limits before remaining links were revealed and the subsequent values (dots). The lines describe possible recorded outcomes, not confidence intervals. C shows that selective removal of whole families can match observed relative burden in all three OCI comparisons. D distinguishes the two simple models at equal expected cell yield. Shading indicates the side allowed by pure deletion. Labels abbreviate experiment IDs. S9k and S9o are primary AML sheets.\par}
+
+\lead{Masked test.} All 37 recorded group values in 1,229 wells were inside their saved ranges after 25 reads. This is a consistency check on data reduction, as masking and truth share a source. The OCI tests needed 12 reads, versus 31 without generation strata and 102 with one bit. Uniform random matching within strata slightly beat interval midpoints for group point error (0.0112 versus 0.0120). Its point predictions give no worst-case guarantee.
+
+\lead{Measured contrasts.} In all three complete OCI pairs, multicell frequency and output per multicell code were lower with JQ-1. One primary AML sample reversed direction and the other was unresolved with partial links. Different continuing treatments need not share future profiles. These comparisons do not establish efficacy, nor do they contradict the original division-synchrony result.
+
+\newpage
+\topic{Why count one-cell families?}
+\lead{An apparent discriminator.} For expected family counts $H_s$ of each size $s$ per assigned well, write $M_j=\sum_s(s)_j H_s$ with falling factorials. Then $R=M_2/M_1$ is the mean number of other relatives of a randomly sampled cell. Retaining individual cells independently with probability $q$ multiplies $M_j$ by $q^j$. Keeping intact families independently with probability $q$ multiplies all positive moments by $q$. Both leave the same expected cell yield. Their predicted relative $R$ values are $q$ and 1.
+
+In the three OCI pairs the relative burdens were 0.738, 0.478 and 0.608. The corresponding relative cell counts per represented well were 0.731, 0.469 and 0.678. A tempting inference is independent cell loss. However, the division distribution in AD230331 differed by a total variation distance of 0.268 despite a mean shift of only $-0.033$ divisions. A uniform thinning law would preserve population composition.
+
+\subt{The strongest counterexample}
+Let whole families of size $s$ be retained with any probability $u_s$. For a fixed number of retained cells, keeping the smallest families first minimizes $M_2$ because an additional cell from size $s$ costs $s-1$ ordered relatives. Interpolating this rule with size-independent retention reproduces both observed moments in every OCI pair, including when all labels are used. The empirical third moment exceeds the largest compatible value twice. It is sensitive to rare large families and finite sampling.
+
+\lead{A one-sided test.} Pure deletion of any form gives $H'_1=u_1H_1\le H_1$. Independent retention instead gives
+\[
+ H'_1=\sum_{s\ge1}s q(1-q)^{s-1}H_s .
+\]
+At $q=0.65$, four PBS templates predict changes from $+0.051$ to $+0.185$ per well versus $-0.222$ on average for unselective family loss. This choice illustrates the measured range of relative counts. It is not a measured recovery probability. The singleton analysis was developed after disclosure. Exact singleton reporting would need 46 OCI reviews with stratification versus 81 pooled and 171 from totals alone.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+OCI pair & $\Delta K/4$ & Size ratio & $R$ ratio & Allowed $R$ ratio under deletion\\
+\midrule
+AD230109 & $-0.062$ & 0.805 & 0.738 & $[0.697,1.262]$\\
+AD230331 & $-0.124$ & 0.868 & 0.478 & $[0.287,1.727]$\\
+AD230406 & $-0.109$ & 0.829 & 0.608 & $[0.604,1.358]$\\
+\bottomrule
+\end{tabular}\par
+\end{center}
+{\small Differences use JQ-1 minus PBS per four slots. Ratios divide JQ-1 by PBS. Size refers to recovered cells per multicell code. Limits condition on the two observed mean counts per represented well.\par}
+
+\lead{Why the old data cannot decide.} Three pairs of recovered family totals match sorted-cell rows in Fig. S9e, but experiment identifiers differ. Under that tentative mapping, changes in all-label singletons per sorted cell would be $+0.020,+0.005,+0.084$. No assignment ledger verifies the mapping. Separately, a recovery control yielded 615 cells against 1,087 counted by microscopy, including four against three in one well. The latter is impossible under exact-denominator independent loss. Verify both observations before assigning a biological interpretation.
+
+\newpage
+\topic{A prospective test and its limits}
+\lead{Design.} Randomize matched portions of independently prepared OCI-8227 cultures across locations and treatment. Track four verified distinct founders per well, retain blank wells and record images before harvest. Count singletons at 72 hours in blinded images and again after recovery. An excess present only after recovery implicates measurement. A reproducible excess before harvest would challenge deletion alone. Slower growth or heterogeneous survival could still account for it. Verify sustained success with continued observation of the original units under common follow-up.
+
+\art{precision}
+{\small\lead{Figure 3. Simulated paired preparations.} A shows detection of independent cell thinning at 65\% retention. B retains every singleton while deleting larger families at a rate giving the same expected yield. Excluding empty wells creates apparent increases. Each point uses 2,500 trials. The four empirical control templates are illustrative distributions, not an estimate of population variation.\par}
+
+\lead{Precision.} Each simulated pair drew one of the four control templates uniformly and two independent well samples conditional on that template. We calculated the exact within-well singleton distribution before sampling. The decision requires a positive lower endpoint of the two-sided paired 95\% $t$ interval. At 12 pairs and 96 wells per arm, detection was 94.6\%. Under selective deletion with unchanged singleton mean, positive decisions occurred in 2.16\% of trials with blanks and 40.44\% without them. The real between-preparation variance, blank fraction and track loss require a pilot.
+
+\lead{Other limits.} In mask simulations one corrupted bit per nonempty well lowered multicell coverage to 68.84\%. Allowing one error restored coverage with greater effort. Label collisions defeat the guarantee. The method is applicable where the measured tags can be trusted or audited. A separate control for tag assignment is essential. The original paper describes division and synchrony within families. A change in the distribution of recovered family sizes could coexist with those findings.
+
+\band{\textbf{Conclusion.} Count transfer did not earn a predictive advantage in the independent challenges. The practical result is a way to limit linkage review and a test of deletion alone. No treatment-history experiment with a verified release denominator and independent sustained-family outcomes was found.}
+
+\newpage
+\topic{Methods, provenance and literature}
+\lead{Scientific record.} The original forecast, revised masking test and partial review were saved in separate commits before remaining family fields were used for scoring. Published figures and summary findings were known. The cisplatin and mixture forecasts were saved before their respective scores. All later rival comparisons and the proposed singleton test are exploratory. Recovery control predictions used the published rate. The analysis is a secondary study of public records.
+
+\lead{Comparisons.} The three test systems have different estimands. We compared absolute error on held-out points and width at guaranteed coverage on linked records. No significance tests treating cells as independently prepared cultures were used. The repeated simulation designs target at most one percentage point Monte Carlo standard error per estimated rate. Biological uncertainties are much larger. A single cell line or plate does not represent a clinical population. All data exclusions, fit deviations and sampling assumptions are documented in the supplement.
+
+\subt{Selected sources}
+\small
+[1] Squires et al. \href{https://arxiv.org/abs/2011.03127}{Causal Imputation via Synthetic Interventions}. Section 4, donor row span.
+
+[2] Kleverov et al. \doi{10.1186/s13059-025-03910-1}{Non-negative matrix factorization and deconvolution as a dual simplex problem}. \textit{Genome Biology}. Geometry and non-uniqueness.
+
+[3] Johnson et al. \doi{10.1088/1478-3975/abb09c}{Integrating transcriptomics and bulk time course data into a mathematical framework to describe and predict therapeutic resistance in cancer}. \textit{Physical Biology}. See also \doi{10.1371/journal.pcbi.1009104}{doxorubicin recovery and treatment intervals}. GH1830, Brock Lab source data.
+
+[4] Chakrabarti et al. \doi{10.1038/s41467-018-07788-5}{Hidden heterogeneity and circadian-controlled cell fate inferred from single cell lineages}. \textit{Nature Communications}. Supplementary Data 1 and guide.
+
+[5] Köhn-Luque et al. \doi{10.1016/j.crmeth.2023.100417}{Phenotypic deconvolution in heterogeneous cancer cell populations using drug-screening data}. \textit{Cell Reports Methods}. Ba/F3 experimental mixtures and PhenoPop code.
+
+[6] Donada et al. \doi{10.1038/s41467-026-75250-y}{Clonal memory of cell division in humans diverges between healthy haematopoiesis and acute myeloid leukaemia}. \textit{Nature Communications}. Figures 2, 5e, S1d and S9, associated source workbook and \doi{10.3791/64918}{MultiGen protocol}.
+
+[7] \doi{10.3233/SJU-2001-18411}{Fréchet bounds for contingency tables and disclosure}. See also \doi{10.1038/ncomms3406}{Hawkins et al. on precursor cohorts} and \doi{10.1186/1471-2105-8-196}{Yates et al. on CFSE population dynamics}.
+
+[8] Wu et al. \doi{10.1038/s41540-025-00560-8}{A statistical framework for detecting therapy-induced resistance from drug screens}. \textit{npj Systems Biology and Applications}. Explicit branching assumptions can make covariance informative.
+
+\normalsize
+\subt{Reproducible supplement}
+\dataref{reports/cx011/demonstrations.md}{Proofs and counterexamples}\quad
+\dataref{reports/cx011/inventory.md}{Literature and data ledger}\quad
+\dataref{reports/cx011/design.md}{Original design}\quad
+\dataref{reports/cx011/partial-lock.md}{Masked test}
+
+\href{https://github.com/LouisMlt/helix-research/tree/7231ddf254b6a933f7d551f02dcac03bb2e608ca/results/cx011}{Numerical tables and figures}\quad
+\dataref{scripts/cx011.sh}{Executable workflow}\quad
+\dataref{tests/test_cx011.py}{Independent checks}
+\end{document}
