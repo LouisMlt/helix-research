@@ -5,3 +5,7 @@ Each pass records the consequential gap, test or deliverable, result, interpreta
 ## 0 · Starting evidence
 
 The inherited study supports a conditional interpolation range on one selected column trio. A row deletion moves it sharply. It contains neither independent cell fates at removal nor a calibrated uncertainty model. No causal mechanism follows. Preserve the trio for discovery only. Begin with the closest published comparisons, including attempts to disprove novelty.
+
+## 1 · Search for independent evidence and prior claims
+
+Span transfer and dye-dilution precursor mass have close prior methods. Retire both as originality claims. Citation chaining found independent family-linked leukemia records and a separate cisplatin movie. No matched washout with complete pedigrees. Test a methods contribution in which count and generation restrict successful recovery and determine which family links need inspection. Check the original interpolation on the independent movie. Primary sources and limitations in [inventory](inventory.md).
