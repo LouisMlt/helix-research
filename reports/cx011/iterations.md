@@ -21,3 +21,7 @@ A sharp generation bound cannot buy enough review effort on these sparse wells. 
 ## 4 · Replace the inadequate anonymous input
 
 A fifth label and aggregate impossibilities make an original-cell claim unsafe. Additional literature and protocol review suggest a feasible change in the data request. Test the value of retaining two marginal counts by generation when identities are masked, versus collapsing them. The objective remains multicell output. The new denominator is explicitly observed code capacity. No acquisition savings assumed.
+
+## 5 · Partial margins produce a practical test
+
+With no kinetic assumptions, two generation-stratified margins require 12 OCI link reads to guarantee five percentage points of width if codes and row alignment are correct. A single error allowance materially changes the budget. This is a credible compression result but does not yet show that the code definition agrees with the family field. Next use only the selected reads.
