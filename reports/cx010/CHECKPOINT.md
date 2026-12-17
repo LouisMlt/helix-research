@@ -39,3 +39,5 @@ Opening head `6749878` verified. [Ranked sources](inventory.md) selected on stru
 ## Diagnostics
 
 `0d658a3` verified. `python -m src.cx010_stress /path/to/cache`. The 3/2–4/2 difference is 2.47 log₂ (2.27 in five matched pairs). The two-class joint restriction fails even inside the three histories with a two-week last interval. Headers correct an overgeneralization in the lock. Column 8 is seeded at 4K while 3 and 6 are 3K. Enforce both seed and last gap, giving 24 permutations. Thirty primary wells exceed training seeding support. Follow-up beyond day 21 still sealed. Plan a distinct temporal challenge. Scientific traffic unchanged. Under 50 CPU seconds consumed so far.
+
+`a9d1319` verified. [L lock](late-lock.md) fixes the new temporal challenge, including a within-column doubling prediction. No counts after test day 21 inspected. Next generate and seal forecasts.
