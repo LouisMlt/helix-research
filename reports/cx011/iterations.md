@@ -13,3 +13,7 @@ Span transfer and dye-dilution precursor mass have close prior methods. Retire b
 ## 2 · Turn a biological question into scoreable decisions
 
 A complete scan found no aligned multi-history washout plus unselected family table. Chose separate tasks with different denominators. A tests a cost decision on recovered cells, B attempts the common-profile transfer, C tests a controlled mixture. Absolute tolerances and failures are now [fixed](design.md). Independent sampling uncertainty is still missing.
+
+## 3 · First negative result before scoring
+
+A sharp generation bound cannot buy enough review effort on these sparse wells. Even without labels the predicted savings fall short, and four OCI wells exceed assumed capacity. S9k and S9o contain appended unrelated columns, excluded by missing experiment key. Seven OCI blocks in four experiments, one lacking a labeled JQ-1 arm. Do not repair protocol A post hoc. Seek an additional, minimal coarsened measurement and design a separate masking experiment with a defensible denominator.

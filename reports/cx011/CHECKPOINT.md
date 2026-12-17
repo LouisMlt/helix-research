@@ -15,3 +15,5 @@ Everything in CX-009 and CX-010 is open, including all versions of those plates.
 `53d239b` verified. [Inventory](inventory.md) closed before claim choice. 12,462,535 HTTP bytes. MultiGen family outcomes, post-frame HCT116 and PhenoPop numerical arrays unopened. Next establish exact bounds, benchmark protocols and masked comparisons.
 
 `5c212af` verified. [Protocols A–C](design.md). Next write and verify the anonymous method. Family identities in A, middle-age endpoints in B and mixture challenge in C remain sealed.
+
+`9ff2cd5` verified. `python -m src.cx011_bound ../gate`. [Frozen intervals](../../results/cx011/regions.tsv) and [well selections](../../results/cx011/anonymous.tsv). The four-slot OCI calculation needs 155 vs 161 audits. The 20% goal already fails. Four capacity failures. Detected a CTY field and Y/Y+ among the OCI Color categories, unlike the text's four-label protocol. Only vocabulary, group labels and a few non-family examples viewed, no family counts or assignments. The phenotype field Cell_color is not the kinship dye. Next address the ambiguous denominator without reading Family.
