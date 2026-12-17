@@ -37,3 +37,7 @@ All 1,229 wells have within-well correspondence between recorded Family and Colo
 ## 8 · Predict on new intrinsic histories
 
 Aggregate transfer in one cisplatin movie extrapolates beyond the two age references. Already fails the comparative gate even though the middle allocation is still hidden. A division-weight envelope survives without reference probabilities. Need the recorded fates and review of track discontinuities.
+
+## 9 · Biological projection is accurate but redundant
+
+No founder in these groups had more than two recorded living descendants by the endpoint. Direct identity recount agrees with masked totals. One-frame tracking holes at frames 119 and 148 do not hit landmarks. The apoptosis record at 241 changes a singleton, not success. Aggregate time courses do not outperform a terminal projection. Next test the matched parametric rival on an independently sourced mixture panel.

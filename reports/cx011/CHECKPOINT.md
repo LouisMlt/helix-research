@@ -27,3 +27,5 @@ Everything in CX-009 and CX-010 is open, including all versions of those plates.
 `bc3e412` verified ahead of scoring. `python -m src.cx011_score ../gate`. [Readout test](../../results/cx011/sealed_test.tsv) includes all 37 blocks. A failed in seven OCI wells. A2 includes all labels in scope, direction down in three paired cell-line experiments but positive in S9k and unresolved in S9o. B target and C challenge still sealed.
 
 `9c9d94a` verified. `python -m src.cx011_movie ../gate`. [Predictions](../../results/cx011/movie_predictions.tsv) saved before target linkage. Reference fractions 6/82 and 16/100. Projection 1.274 is outside segment. Forecast 0.160, tying terminal projection, cannot attain comparative success. Anonymous bounds 8–20 of 95. Two path reappearances, one mask mismatch at 241 to audit after opening. Next unmask the middle outcome.
+
+`678bef6` verified. `python -m src.cx011_movie_score ../gate`. 17/95 middle-age families had two live descendants. Error 0.019 for the locked projection tied endpoint-only, width 0.156. B completed. C mixture dose still sealed.
