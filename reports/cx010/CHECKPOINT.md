@@ -21,3 +21,5 @@ Read successive entries below. Next evaluate candidate records from metadata, au
 ## Inventory
 
 Opening head `6749878` verified. [Ranked sources](inventory.md) selected on structure and exposure records. No reserved recovery values opened. Joint scientific transfers 11,924,087 bytes including HEAD probes. Next audit AU565 and seal a washout protocol. Keep GH1830 raw and the auxiliary challenge plates unopened beyond their predictors.
+
+`5e46a5c` verified. [Audit](audit.md) complete from earlier files. No fresh outcome scored. Next lock whole-plate forecasts and a within-plate history comparison.
