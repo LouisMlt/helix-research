@@ -15,3 +15,5 @@ Read [iterations](iterations.md) in order. All inherited studies and readings ar
 `c2fda9d` verified. First-pass [derivation and locked tests](pilot-theory.md). 20,395,390 recorded scientific bytes. Xie response and qPCR columns, Shibata sister outcomes still closed. Next check metadata and prepare masked forecasts. No primary claim yet.
 
 `8b6f963` verified. `python -m src.cx012_forecast ../gate`. [Predictions](forecast.md) at 569 groups. Only Fig3d, week 1, sizes, headers and dose settings opened. Next score the held outcomes.
+
+`f1e7591` verified. `python -m src.cx012_score ../gate`. All original numeric outcomes open. Area is strongly correlated with apparent excess noise. Further work must not assume underlying molecules follow foci. Next test an inheritance threshold with actual biological limitations.

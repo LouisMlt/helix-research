@@ -12,3 +12,7 @@ Oncogene overdose is familiar and a cell-specific mutation needs no shared cost.
 ## 2. Numerical locks
 
 Twelve baseline clones imply a range of excess allocation noise. Fixed the foci-model forecast for every distinct total in the new series and both weekly trajectories. Week one alone cannot fix per-division retention. Test transfer to the held sheets and check observation artifacts.
+
+## 3. Confront the forecasts
+
+The common allocation term wins all four clones at baseline, improving mean loss 12.7%. Similar gains under JQ1. But area correlation reaches 0.80 and matching area erases most excess, challenging literal interpretation. There are no zeros, indicative of conditioning or detection. In HeLa the 0.354 week-four ratio beats a flat forecast under geometric decay, but week two rebounds. Drug interaction ratios 0.575 and 0.455 at the two highest doses coexist with larger normalized residual signal than parental. Prior qualitative results replicated. Nothing here establishes a universal loss regime.
