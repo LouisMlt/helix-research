@@ -80,3 +80,7 @@ The full-curve equivalence assumes fixed molecular mixing. Expansion of the four
 ## 19. Recheck the strongest statements
 
 Independent integer verification from rounded witnesses bounds every interior ratio for decline by 0.993005, exterior by 0.511393 and every growth ratio on the retained band below by 1.011075. No reliance on a floating-point root or an artificial tail rule for the sign. Post-draft work on old template strands and circular DNA suggests no equivalent sign law. Multiple maturation times can indeed defeat fixed-time ambiguity. The paper now says so.
+
+## 20. Recover without local analysis outputs
+
+Repeated the work from a clean GitHub clone with checked source workbooks, all analysis outputs and paper PDFs removed from their expected locations. Exact matches, 9 focused and 120 total tests. No prior study modified. Supplied proofs identify where the claims depend on the source of the pulse, sampling of families, active-state definition, independent transmission and loss heterogeneity.

@@ -49,3 +49,5 @@ Read [iterations](iterations.md) in order. All inherited studies and readings ar
 `8ae34b6` verified. `python -m src.cx012_timing`. Revised 9-page paper and 1-page brief. No hidden observations used. Next verify signs via independent extended precision, review priority and complete replay.
 
 `9ea86ad` verified. `python -m src.cx012_exact` certificates passed. Post-draft review appended to originality. Final scientific HTTP 27,427,608 bytes in 188 ledger entries. Next replay an independent remote checkout and complete the technical record.
+
+`55239ea99a61c3c5a829804ae6eb4b3dc6ccc4a3` was recloned from GitHub. All 31 regenerated results and both PDFs matched exactly. All 120 tests passed. [Technical record](supplement.md), [replay](reproduce.md), [hashes](SHA256SUMS). Read the post-draft objections before any translation to a specific tumour. No further outcomes opened. Next verify report links and remote state.
