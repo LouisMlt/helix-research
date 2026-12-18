@@ -68,3 +68,7 @@ Tomographic switching and a transport solver recover generic ambiguity. Ranking 
 ## 16. Make the physical prediction inspectable
 
 Illustrate an explicit matched pair of divisions with 12 total templates, conserved pulse and identical acute activities. Separate the generation-12 envelope, active family fractions and the high-legacy assumption. Reviewed rasterizations of both vector figures.
+
+## 17. Draft and identify a loophole
+
+The distinction between two marginal assays and a linked observation needs a stronger objection. If elapsed time changes the relative weight of old and new protection, a second unlinked assay might expose what every dose at the original time obscures. Determine its signal and feasibility before finalizing the biological decision.

@@ -1,0 +1,156 @@
+\input{style}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\begin{document}
+{\sffamily\color{blue}\bfseries RESEARCH ARTICLE \quad / \quad MATHEMATICAL ONCOLOGY\par}
+\vspace{2mm}
+{\sffamily\bfseries\color{ink}\fontsize{24}{27}\selectfont
+When the same acute drug response hides opposite futures for resistant cells\par}
+\vspace{2mm}
+{\sffamily\large\color{slate}How inherited activity is distributed across unequal DNA divisions\par}
+\vspace{2mm}
+
+\lead{Abstract}A cancer cell can inherit protection twice, first as molecules already made and then through the DNA that can make more. When resistance depends on extrachromosomal DNA, these two sources need not favour the same daughter. We ask whether weakening transmission of that DNA will control every resistant population that looks vulnerable in an acute assay.
+
+We construct two populations with identical distributions of sister DNA counts, inherited protective activity and total activity when each is measured separately. Even their signed DNA--protein covariance and every acute activity-based dose curve agree. What differs is whether protective activity fluctuates most in the divisions that separate the sisters furthest in DNA dosage. A daughter with many templates can found a disproportionate share of future families. At a saturating checkpoint, unreliable protection can waste that advantage.
+
+In a finite model retaining 91\% of replicated templates per division, the two patterns produce 1.07 and 0.76 active descendants per founder after 12 generations. At 91.5\%, their long-run growth rates lie on opposite sides of replacement. The crossing is sensitive to small changes in transmission. The ordering is more robust. We derive a sign criterion, an exact cancellation case and bounds that permit the association to change every generation.
+
+\band{\textbf{Prediction.} Under a steep early requirement for protection, a population in which inherited activity varies more in the most unequal DNA divisions can be easier to suppress. Measure the two imbalances in the \emph{same} divisions. The prediction is conditional. Public data challenge several premises and do not establish this mechanism in a tumour.}
+
+\subt{Why ask about families?}
+A PRMT5-inhibitor-resistant lung cancer model showed collateral paclitaxel sensitivity [1]. Clonal succession and altered target binding can create such opportunities [2,3]. An unrelated binding change can also leave every available second challenge ineffective. Resistance alone therefore guarantees no liability. We study a restricted biological question in which the source of resistance itself is at risk during each division.
+
+\newpage
+\topic{A cell inherits both a product and its source}
+
+Extra copies of a resistance gene can occur on extrachromosomal DNA (ecDNA), which can separate unequally at mitosis [4--6]. Consider continued methotrexate selection in a cell whose growth depends on amplified dihydrofolate reductase (DHFR). A second perturbation impairs transmission of active templates. A daughter may inherit sufficient enzyme for the first checkpoint even as she loses the means to replenish it. A chromosomally integrated repeat or an independent bypass defeats this specific strategy.
+
+\art{inheritance}
+
+{\small\lead{Figure 1. An exact exchange.}Rings denote functional templates. Each left daughter receives one of two inherited amounts with equal probability. Her sister receives the remainder of nine units. With five templates the left daughter has mean activity $4.25+5/4=5.5$ and with nine she has $6.5$. The pair total is always 12. Swapping the spreads preserves every unordered pair distribution for each measurement separately. The numbers here illustrate conservation. Figure 2 uses a distribution of template counts.\par}
+
+\subt{What an acute assay would miss}
+In either column, the probability of an activity gap of zero, two or four units is $1/4,1/2,1/4$. Thus even a perfect acute assay measuring the distribution of \emph{both} daughters' responses at every concentration cannot separate the columns if response depends only on activity. The template-rich sister is favoured equally often. Yet the column determines how reliable protection is in exactly those divisions that can generate a daughter rich enough in templates to sustain later growth.
+
+\newpage
+\topic{A lineage calculation with a conserved pulse}
+
+\lead{Endpoint}Start with one viable founder at the decision, under continuing primary pressure. Count active descendants $T$ generations later, retaining families with zero output. At each checkpoint a cell produces two active daughters with probability $F(z)/2$ and otherwise stops contributing. A daughter is counted at birth. Permanent exit from the active compartment may represent death or prolonged arrest. Recovery from quiescence needs a separate state. The clock counts generations, not calendar days.
+
+\lead{Transmission}A mother with $i$ independent templates makes two potential replicas of each. Each replica reaches the left or right daughter with probability $p/2$ each and is otherwise lost. Thus the retained total $N$ is binomial with parameters $2i,p$. Conditional on $N$, one daughter has $j\sim\mathrm{Bin}(N,1/2)$ and the other has $N-j$. The challenge is specified by its measured per-division retention. Equal nominal drug dose need not produce equal $p$.
+
+\lead{Activity}Set the steady contribution of one template to one activity unit. Write $r$ for the fraction of activity from the previous generation at the early growth decision and $\beta=1-r$. Daughters of a dividing mother have
+\[
+ Z_L=ri+\beta j+t,\qquad Z_R=ri+\beta(N-j)-t,\qquad |t|\le ri .
+\]
+This is a fixed maternal pool plus daughter synthesis, evaluated at comparable volumes and demand. A large $r$ requires an early decision before much new synthesis. The mother rebuilds the pool before dividing. A persistent older pool, feedback or different volumes can alter the prediction.
+
+\lead{From daughters to descendants}Let $P_{ij}$ be the probability that a uniformly chosen daughter gets $j$ templates. Conditional on division, let $K_{ij}=P_{ij}\E[F(Z)\mid i,j]$. For pre-equilibrated founders,
+\[
+ Y_T(i)=F(i)(K^{T-1}{\bf 1})_i .
+\]
+This is a standard branching calculation. The essential unknown is the joint inheritance law inside the conditional expectation. Sister independence is unnecessary for the mean. It would be incorrect for the probability of a surviving family.
+
+\subt{What is held fixed?}
+For each $i,N$, group equal masses of divisions with different positive DNA half-gaps $a<b$. Orient the first daughter with signed deviation $s=-a$ or $b$ from $N/2$. Let $t=c\pm q$ with a fair sign, $c=\beta(a-b)/2$. The alternative widths $q=\ell,d$ satisfy $|c|<\ell<d$ and $|c|+d\le ri$. Compare assigning $d$ to $a$ versus $b$. Leave other divisions unchanged.
+
+\newpage
+\topic{When does the association change the sign?}
+
+The two centres of total activity are $z-w$ and $z+w$, where $z=ri+\beta N/2$ and $w=\beta(a+b)/2$. The fair signs make the unordered pairs at either width identical after reflection. Pulse amounts also agree after pooling. Since $\beta s+t$ is the centred total activity, its variance and those of $s,t$ fix their signed covariance when $\beta>0$ (choose a random daughter). Both widths favour the richer sister half the time. This proves the matching claims without fitting a response curve.
+
+\subt{The reproductive value of protection}
+Write $v(s)$ for the expected continuation after the daughter's decision at copy count $N/2+s$. Let the penalty for extra spread be
+\[
+ J(z)=\tfrac12\big[F(z+\ell)+F(z-\ell)-F(z+d)-F(z-d)\big].
+\]
+For concave $F$ over this interval, $J\ge0$. Subtract the four daughter contributions under the two placements, with equal weights. The advantage $\Delta$ per random daughter of placing the wider spread at the \emph{smaller} DNA gap is exactly
+\[
+ 4\Delta=[v(b)-v(a)]J(z+w)-[v(-a)-v(-b)]J(z-w).
+\]
+Extra noise can cost more on the high side because of what those daughters could subsequently produce. But growth may already be so saturated there that the marginal penalty is smaller. On the first decision $v=1$ and the difference vanishes. The sign need not be constant as the horizon lengthens.
+
+\band{\textbf{An exact exception.} Take $v(s)=e^{us}$, $u>0$, and $F(z)=A-Ce^{-\lambda z}$ on the relevant range, $C,\lambda>0$. The ratio of value increments is $e^{u(a+b)}$ and the ratio of upper to lower penalties is $e^{-2\lambda w}$. Thus $\operatorname{sign}(\Delta)=\operatorname{sign}(u-\beta\lambda)$. Stronger saturation can reverse the preferred placement.}
+
+At equality $v(s)F(z+\beta s+t)=Ae^{us}-Ce^{-\lambda(z+t)}$. Even the complete pairing is then irrelevant to this step. This is a local statement about continuation. We compute the actual finite continuations below. We do not replace them with exponentials.
+
+\subt{An accessible discriminator}
+For sister template counts $X_L,X_R$ and inherited amounts $P_L,P_R$, associate $(X_L-X_R)^2$ with $(P_L-P_R)^2$ within matched mothers. Exchanging the widths changes their cross moment by a quantity proportional to $(b^2-a^2)(d^2-\ell^2)$. Signed correlation misses it. This one statistic discriminates the specified alternatives. General populations may require the full joint measurement.
+
+\newpage
+\topic{A difference large enough to change a decision}
+\art{replacement}
+
+{\small\lead{Figure 2. Calculations, not measured tumour responses.}
+A and C follow the same founder type under continuous pressure. Random choice selects the placement afresh with equal probability. B bounds expected output by allowing either assignment separately in every matched group at every generation. Points are calculated, lines guide the eye. The band describes uncertainty about biological allocation, not sampling error. D varies the inherited fraction and reconstructs the exchange at each value. The ratio compares wide spread at small and large gaps. At $r=1$ new expression is absent at the decision and the narrow pulse is equal.\par}
+
+\subt{Worked regime}
+The founder has 60 active templates. We use $F(z)=0.1+1.8z^h/(50^h+z^h)$ with $h=12$, $r=0.75$ and a maximum 62:38 split of the inherited pool. Conditional on each total, match opposite quantiles of nonzero half-gaps. Set $\ell=1.02|c|$, $d=0.24ri-|c|$. Use equal sharing for ties, unmatched mass and infeasible exchanges. The pulse coefficient of variation is about 15\% at the founder. These are exploratory stress parameters. The steep gate and inherited fraction are unmeasured.
+
+\newpage
+\topic{A shared response can leave surviving families}
+
+\lead{Two different decisions}At $p=0.91$, the two fixed assignments give 1.074 and 0.759 active descendants per founder at generation 12. Random assignment gives 0.909. Treating the random prediction as a guarantee would misclassify the first population. More generally, maximizing or minimizing the two alternatives separately within each matched block at every step gives the intervals below. The class holds the blocks and the pulse law fixed. It does not include every molecular route.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Retention & Output at 2 & Range at 12 & Range at 24\\
+\midrule
+90.5\% & 2.619 & 0.430--0.654 & 0.054--0.128\\
+91.0\% & 2.625 & 0.743--1.095 & 0.211--0.465\\
+91.5\% & 2.631 & 1.257--1.796 & 0.779--1.595\\
+92.0\% & 2.638 & 2.081--2.884 & 2.713--5.181\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At $p=0.915$, step-12 output under the two fixed placements falls from 392.2 and 391.0 at $p=1$ to 1.764 and 1.282. With a parental comparator unaffected by template loss, both easily meet a 20\% margin for extra proportional suppression. Both still exceed one descendant per founder. Only 17.3\% and 13.5\% of founders leave any active descendants. A mean can be carried by a minority of growing families.
+
+\lead{Opposite long-run fates}For the same example, restricting the first population to lineages retaining between 40 and 180 copies gives a growth factor above 1.011. A positive exponential weighting bounds growth of the second below 0.994 even with unlimited copies. Conditional on independent family evolution, one allows sustained proliferation with positive probability, the other loses all active lineages almost surely. Proofs and numerical witnesses accompany the article.
+
+\subt{What survives changes to the example?}
+Changing retention by only 0.001 can erase the rate crossing. Allowing retention to fluctuate by 0.015 around 0.915 between mothers raises the smaller 24-step yield from 0.79 to 1.06. A second age of inherited activity can also lift it above replacement. Yet the direction of the 12-step contrast survives all 48 specified joint sensitivity settings. Ratios span 1.095--1.459. At a shallow gate ($h=3$) the example gives only 1.029. Restricting the exchange to 15\% of eligible divisions gives 1.045. These are meaningful failure regimes, not precision estimates for a drug.
+
+\newpage
+\topic{What public observations can and cannot tell us}
+
+\lead{Drug response}After four weeks of BET protein degradation and washout, Xie et al. [7] reported reduced DHFR ecDNA and methotrexate resensitization. Reanalysis of their Fig. 5 source data gives a week-four treated/control copy ratio of 0.354 with a rebound at week two. At the highest common dose, the treated/control viability ratio is 0.334 in amplified cells and 0.733 in parental cells. Yet the residual normalized signal is higher in amplified cells (0.161 versus 0.088). This is a four-day metabolic assay after pretreatment. It cannot measure active descendants under continued pressure. Detachment counts and percentages did not support reconstruction of per-cell retention.
+
+\lead{Measurement artefacts}Using 12 clones in Shibata et al. [8], a model of shared allocation predicted squared sister imbalance better than independent or fixed-packet models in all four reserved clones. Its advantage at baseline was 12.7\%. Restricting both samples to comparable nuclear areas reduced it below 1\%. Counting foci can mix cell size, imaging and true molecular segregation. Independent work also shows that several circles can be trapped together and transcribe less [9].
+
+\lead{Is the inherited pulse plausible?}Cytoplasmic tracer partition [10] gave approximate median coefficients of variation near 15\% in Caco2 and below 1\% in HCT116. An earlier 24\% example failed this comparison. Even 15\% variation in amount could vanish after volume correction. In glioblastoma, extrachromosomal EGFR dosage varies [11], and membrane receptors can segregate together [12]. These are separate observations. Alternate receptor signalling may protect the daughter with fewer templates. In neuroblastoma low-copy senescent cells can survive [13]. A monotone copy benefit must be tested in each setting.
+
+\subt{Which experiment merits attention?}
+First establish that early protective activity depends strongly on the inherited pool, that checkpoint growth changes steeply over its observed range, and that continued selection rewards high template counts. If these conditions hold, match mother load, total functional transmission and volume. Measure old protein and template imbalance together and follow complete families. Predict later output before opening it. If activity is replenished early, or if the whole compatible interval is already below replacement, this particular measurement has low priority.
+
+\band{\textbf{Scope.} A cost-free binding mutant, an integrated repeat or an alternative survival pathway can escape. Neither proportional suppression relative to parental cancer cells nor a modelled loss of cycling lineages establishes safety, eradication or a treatment recommendation.}
+
+\newpage
+\topic{Sources and research record}
+\small
+\lead{Relation to theory}Protein segregation, phenotypic delay and biased lineage expansion are established mechanisms [14--16]. The calculation uses those ideas and ordinary branching processes. Its proposed contribution is a constraint on how the placement of variation affects the response to impaired template inheritance, including when that placement cannot matter. Independent measurements of the separate distributions can be exact and still fail to resolve this decision.
+
+\subt{References and reading guide}
+\newcommand{\refitem}[4]{\par\noindent\hangindent=8mm\makebox[8mm][l]{[#1]}\doi{#2}{#3}\enspace #4\par}
+\refitem{1}{10.1073/pnas.2024055118}{Mueller et al., PNAS (2021).}{PRMT5 inhibition and collateral response, Figs. 4--5.}
+\refitem{2}{10.1016/j.cell.2016.01.045}{Zhao et al., Cell (2016).}{Clonal intermediates and target inhibition, Figs. 1--4.}
+\refitem{3}{10.1038/s41467-020-15596-z}{Acar et al., Nature Communications (2020).}{Clonal steering and barcodes.}
+\refitem{4}{10.1128/mcb.1.12.1084-1093.1981}{Kaufman et al., Molecular and Cellular Biology (1981).}{Loss and stabilization of DHFR amplification.}
+\refitem{5}{10.1038/s41588-022-01177-x}{Lange et al., Nature Genetics (2022).}{Random ecDNA segregation and selection.}
+\refitem{6}{10.1038/s41586-024-07861-8}{Hung et al., Nature (2024).}{Coordinated inheritance of distinct ecDNAs.}
+\refitem{7}{10.1038/s41556-026-01982-0}{Xie et al., Nature Cell Biology (2026).}{Chromosome attachment and resistance, Fig. 5 and Extended Data Fig. 9.}
+\refitem{8}{10.1038/s41467-026-76566-5}{Shibata et al., Nature Communications (2026).}{Segregation in COLO320DM, Figs. 3 and 6.}
+\refitem{9}{10.1038/s41588-026-02782-w}{Br\"uckner et al., Nature Genetics (2026).}{Micronuclear trapping and fitness.}
+\refitem{10}{10.7554/eLife.104528}{Caudo et al., eLife.}{Asymmetric division in colon cells, Fig. 2d.}
+\refitem{11}{10.1158/2159-8290.CD-24-1555}{Noorani et al., Cancer Discovery.}{Spatial heterogeneity in glioblastoma.}
+\refitem{12}{10.1172/jci.insight.130510}{Hitomi et al., JCI Insight (2021).}{Receptor inheritance and therapeutic resistance.}
+\refitem{13}{10.1158/2159-8290.CD-24-1738}{Montuori et al., Cancer Discovery.}{Dosage diversity and senescent survivors.}
+\refitem{14}{10.1103/PhysRevLett.122.068101}{Lin, Min and Amir, Physical Review Letters (2019).}{Optimal segregation of proteins.}
+\refitem{15}{10.1371/journal.pcbi.1007930}{Carballo-Pacheco et al., PLOS Computational Biology (2020).}{Phenotypic delay.}
+\refitem{16}{10.1088/1478-3975/aab0e6}{Rochman et al., Physical Biology (2018).}{Lineage bias and growth.}
+
+\subt{Availability}
+The accompanying technical supplement contains the exposure definition, full numerical bounds, source-data provenance, earlier failures and code for both figures. All calculations use public observations or specified theoretical inputs. No new experiments were performed.
+\end{document}
