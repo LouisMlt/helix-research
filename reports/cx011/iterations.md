@@ -109,3 +109,7 @@ Derived a coupling bound for both directions of arm-specific detection error. In
 ## 26 · Reconstruct from the remote branch
 
 A clean checkout recreated all numerical tables, figures and typeset documents without copies of prior results on their execution paths. Byte comparisons and 110 tests passed. The [reproduction guide](reproduction.md) ties the held-out results to immutable commits. Cloud session interruption after replay did not affect the results. Next finish the explicit claim audit and report.
+
+## 27 · Restore all observed OCI cells without changing the locked estimand
+
+A quarter of the cell-line records had additional labels. Checked a post-score alternative rather than treating those cells as missing at random. One extra disjoint count per well suffices here. Reproduced all 577 family tallies, 12 joint reviews for the absolute 0.20-family width and 46 exact singleton reviews. All three full-label singleton counts per represented well increased but the assigned denominator remains uncertain. Updated the manuscript and tests. Next final replay and claim review.

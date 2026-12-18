@@ -15,7 +15,7 @@ python -m pip install -r environment/requirements-cx011.txt
 python -m unittest discover -s tests -p test_cx011.py
 ```
 
-The manifest accompanies the final report, after computational freeze. The isolated nine-check suite uses committed tables and synthetic inputs only. Python 3.12.14 on Linux x86-64, NumPy 2.3.5, pandas 2.2.3, SciPy 1.17.0, Matplotlib 3.10.8, Pillow 13.0.0, openpyxl 3.1.5 and xlrd 2.0.1. The Python stack permits both binary Excel formats and MATLAB inputs, analytic derivatives, HiGHS and reproducible vector graphics. Shell controls execution and TeX typesets the paper. No original proprietary runtime required.
+The manifest accompanies the final report, after computational freeze. The isolated ten-check suite uses committed tables and synthetic inputs only. Python 3.12.14 on Linux x86-64, NumPy 2.3.5, pandas 2.2.3, SciPy 1.17.0, Matplotlib 3.10.8, Pillow 13.0.0, openpyxl 3.1.5 and xlrd 2.0.1. The Python stack permits both binary Excel formats and MATLAB inputs, analytic derivatives, HiGHS and reproducible vector graphics. Shell controls execution and TeX typesets the paper. No original proprietary runtime required.
 
 ## Fetch and replay
 
@@ -51,6 +51,7 @@ Use `scripts/cx011.sh --help` for resume points and `--start` or `--through` for
 | [plate](../../src/cx011_plate.py), [transfer](../../src/cx011_transfer.py) | `compatibility`, `witness`, `noise`, `scan` and `transfer_stress` |
 | [trial](../../src/cx011_trial.py), [masks](../../src/cx011_mask_stress.py) | `singleton_reads`, `trial`, `sizing` and `mask_stress` |
 | [recovery](../../src/cx011_calibration.py), [control](../../src/cx011_control.py), [sensitivity](../../src/cx011_sensitivity.py) | `recovery_lock`, `recovery_score`, `crosswalk`, `capture_sensitivity`, `cost` |
+| [auxiliary](../../src/cx011_augmented.py) | `auxiliary` covers all OCI cells given a fifth total |
 | [figures](../../src/cx011_figure.py) | `families`, `evidence` and `precision` in PDF, SVG and 300 dpi PNG |
 
 All tabular outputs use TSV with a header. Missing values are `NA`. Wells in masked tables use a truncated SHA-256 of the compound block and physical key. Group fields retain workbook identifiers. Scripts consume only per-study endpoints described in the protocols. The sole new downloads were for source discovery and evidence, tracked in the access ledger. Git operations are separate.

@@ -128,3 +128,14 @@ class Verification(unittest.TestCase):
         self.assertLess(read("capture_sensitivity").query("tolerance==.05").worst.max(),.037)
         self.assertEqual(read("recovery_score").iloc[0].inadmissible,1)
         self.assertEqual(read("crosswalk").candidate.notna().sum(),3)
+
+    def test_auxiliary(self):
+        z=read("auxiliary").query("method=='by_gen'")
+        self.assertEqual((z.cells.sum(),z.auxiliary.sum()),(1544,392))
+        self.assertEqual((z.reviews.sum(),z.exact_single_reads.sum()),(12,46))
+        self.assertTrue(z.multi.between(z.multi_low,z.multi_high).all())
+        for _,q in z.groupby("experiment"):
+            if len(q)==2:
+                p,j=[q[q.arm==arm].iloc[0] for arm in ("PBS","JQ-1")]
+                self.assertLess(j.multi_high,p.multi_low)
+                self.assertGreater(j.single,p.single)

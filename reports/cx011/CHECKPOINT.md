@@ -63,3 +63,5 @@ Everything in CX-009 and CX-010 is open, including all versions of those plates.
 `77cb025` verified. Conditional artefact ceiling 0.037 for four templates under a ±5% relative detection assumption. `scripts/cx011.sh --input ../gate --start trial` through figures. Nine independent tests pass. Next clean reconstruction and report.
 
 `f5a90e61463a160d1e2363ba451182ab80ae8475` verified. Fresh single-branch clone, all 47 result files and both papers moved aside. `scripts/cx011.sh --input ../gate` and `scripts/cx011-paper.sh` reproduced all 49 byte for byte. All 110 tests passed. 223,868,018 µs cgroup at replay close. Cloud environment resumed 18 December 2026 UTC after replay. Worktree and prior checkout intact. No new data transfers. Next finish review and report.
+
+`82b4828` verified. All 392 additional cells map to at most one auxiliary family in each OCI well. `scripts/cx011.sh --input ../gate --start auxiliary`. Same 12 reviews after adding the auxiliary total. 111 tests. No fresh outcome. Repeat clean replay after this extension.
