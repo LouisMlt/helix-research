@@ -20,3 +20,7 @@ The common allocation term wins all four clones at baseline, improving mean loss
 ## 4. Reformulate the loss process
 
 The simple independent model misses variation among mitoses. A concave transform yields a distribution-sensitive bound in units recoverable even when totals at zero are unknown. Ask whether two patterns of coverage with the same marginal can generate different persistence. Prospective check in new detachment columns, retaining the previous knowledge of drug direction. Need exact viability conditions and an originality challenge.
+
+## 5. Confront a failed scale prediction
+
+HeLa has seven zero counts among 33 treated metaphases and zero reported zero percentages among 33 values. Other panels have different lengths. No paired molecular estimates, zero-truncated likelihood, or bootstrap of reconstructed cells justified. Even imposing compatible first moments, Cauchy gives 0.722 as an upper plug-in scale, below 1.177. The hypothesized HeLa demonstration fails. SNU16 allows but does not establish a crossing. Preserve this failure and find a direct molecular interpretation of the separate detachment distributions.

@@ -19,3 +19,5 @@ Read [iterations](iterations.md) in order. All inherited studies and readings ar
 `f1e7591` verified. `python -m src.cx012_score ../gate`. All original numeric outcomes open. Area is strongly correlated with apparent excess noise. Further work must not assume underlying molecules follow foci. Next test an inheritance threshold with actual biological limitations.
 
 `4595b01` verified. [New lock](detachment-lock.md). All Xie detachment tables still closed. 22,550,878 HTTP bytes. Open Extended 9 and Figs. 1–2 next. Hold Figs. 3–4.
+
+`bf008f2` verified. `python -m src.cx012_detach ../gate`. No eligible matched panels. Extended 9 and Figs. 1–2 open. Detachment Figs. 3–4 still closed. Next derive an observation law that needs no reconstructed pairs.
