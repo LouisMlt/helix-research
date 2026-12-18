@@ -39,3 +39,5 @@ Read [iterations](iterations.md) in order. All inherited studies and readings ar
 `9b74566` verified. `python -m src.cx012_decision`. [Decision interval](../../results/cx012/decision.tsv) at 91% retention straddles replacement at 12 steps. Next finish independent reduction, forward search and verification.
 
 `bd80a31` verified. 182 scientific requests, 27,227,797 bytes. `python -m unittest discover -s tests -p test_cx012.py` passed 8 checks. `python -m src.cx012_robust ../gate`. Wrappers staged for paper and figures, not yet runnable end to end. Next record reductions before drafting.
+
+`0ee6ace` verified. [Priority challenge](originality.md) and [search record](inventory.md) before manuscript. Next prepare primary figures and paper, then challenge the draft independently of these novelty decisions.

@@ -60,3 +60,7 @@ Allow every admissible equal-mass block to choose a different assignment, even b
 ## 14. Give the microscopy rival a stronger test
 
 Optimizing the clipped packet prediction over each active set did not rescue it. But using the nuclear area fraction as the binomial allocation probability lowers 0 h loss to 0.0157, versus 0.0332. That uses simultaneous images. With 0.8–1.25 area ratio in both fit and score, the original advantage over binomial is under 1% at all times. Physical inference from extra foci noise is rejected. Independent checks of the tilt, sister outcome distributions, sign, positive witnesses, survival mean and backward envelopes passed.
+
+## 15. Reduce the theory
+
+Tomographic switching and a transport solver recover generic ambiguity. Ranking recipient fitness and ordinary branching recover the fixed split result. Retain the conditional result linking the spread of inherited protection in high-imbalance divisions to replacement, its cancellation law, and the calibrated limits on use. A prior equivalent or failure of a conservation check would reopen it.
