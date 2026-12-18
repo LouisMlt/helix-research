@@ -15,7 +15,7 @@ done
 for stage in forecast score detach robust; do
     python -m "src.cx012_$stage" "$data"
 done
-for stage in lineage study checks decision figure; do
+for stage in lineage study checks decision timing figure; do
     python -m "src.cx012_$stage"
 done
 python -m unittest discover -s tests -p test_cx012.py

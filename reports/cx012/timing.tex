@@ -1,0 +1,32 @@
+\topic{A second observation time can break the tie}
+
+Would a second acute measurement be cheaper than following the same daughters? At fixed inheritance, varying drug concentration changes the response function. Varying time may instead change the mixture of old and new protection. The distinction has a testable consequence.
+
+\subt{A change in the weight of new synthesis}
+Let $s=(X_L-X_R)/2$ be the signed template half-gap and $t$ the inherited activity half-gap. Rescale measured activity to units of surviving maternal activity. Let $g$ denote the relative gain of new synthesis at another time. Without joining activity and DNA images, estimate the fourth moment of the activity half-gap among matched sister pairs,
+\[
+ M(g)=\E[(t+g s)^4].
+\]
+Write $\delta$ for the population with the wider spread on small DNA gaps minus the other. The pulse and template marginals agree. So does $\E[s^3t]$, because the conditional mean of $t$ is independent of the width choice. Hence the difference is at most quadratic in $g$. It vanishes both at zero and at the original gain $\beta$ by the matching construction. For $\beta>0$ this gives
+\[
+ \boxed{\delta M(g)=6g(g-\beta)\,\delta\E[s^2t^2].}
+\]
+The cross moment is smaller when the wider pulse falls on smaller DNA gaps. The predicted fourth-moment contrast is therefore \emph{positive before} and \emph{negative after} the matched gain if gain increases. Any common change in scale must first be calibrated.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Gain $g$ & Small-gap spread & Large-gap spread & Ideal pairs per group\\
+\midrule
+0.125 & 4,825 & 4,622 & 12,644\\
+0.250 & 4,936 & 4,936 & no contrast\\
+0.500 & 5,323 & 6,949 & 579\\
+0.750 & 6,140 & 11,019 & 181\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+{\small Calculated fourth moments in activity units to the fourth power for the example in Fig.~2. Counts use the exact variance of the fourth power, a normal approximation, two-sided 5\% size and 80\% power. They omit measurement noise and clustering.\par}
+
+\subt{Where this alternative fails}
+It requires stable molecular allocation across sampled cohorts, a common gain, no intervening selection or replication, and a way to resolve sister activity. Fourth moments are sensitive to outliers. A dose that alters protein turnover can already change the effective gain. In that case equality of the acute curves is no longer guaranteed. A single mixed moment cannot identify unrestricted inheritance laws.

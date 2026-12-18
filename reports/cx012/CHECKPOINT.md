@@ -45,3 +45,5 @@ Read [iterations](iterations.md) in order. All inherited studies and readings ar
 `65f2d2f` verified. `python -m src.cx012_figure`, two original vector drawings and 320 dpi exports. Run scripts/cx012.sh with data next. Paper source follows.
 
 `b3a96e1` verified. `scripts/cx012-paper.sh` produced 8 and 1 pages. No TeX warnings or overfull boxes. Reviewed page images. Next attack the matched-activity premise by allowing a second expression time.
+
+`8ae34b6` verified. `python -m src.cx012_timing`. Revised 9-page paper and 1-page brief. No hidden observations used. Next verify signs via independent extended precision, review priority and complete replay.

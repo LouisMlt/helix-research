@@ -108,3 +108,10 @@ class Inheritance(unittest.TestCase):
         self.assertTrue((a.wins==4).all() and len(a)==3)
         self.assertFalse(read("detachment").eligible.any())
         self.assertAlmostEqual(read("response").relative.min(),.45541488407)
+
+    def test_gain_change(self):
+        a=read('timing').set_index('new_gain')
+        np.testing.assert_allclose(a.difference,a.prediction,atol=2e-10)
+        self.assertGreater(a.loc[.125,'difference'],0.)
+        self.assertLess(a.loc[.5,'difference'],0.)
+        self.assertEqual(a.loc[.75,'per_group_80'],181)

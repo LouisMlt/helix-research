@@ -72,3 +72,7 @@ Illustrate an explicit matched pair of divisions with 12 total templates, conser
 ## 17. Draft and identify a loophole
 
 The distinction between two marginal assays and a linked observation needs a stronger objection. If elapsed time changes the relative weight of old and new protection, a second unlinked assay might expose what every dose at the original time obscures. Determine its signal and feasibility before finalizing the biological decision.
+
+## 18. An additional observable
+
+The full-curve equivalence assumes fixed molecular mixing. Expansion of the fourth moment gives an exact sign switch with relative expression gain. The later observation can need far fewer pairs than an earlier one, provided no selection has intervened. This breaks any claim that multimodal imaging is the only exit. Amended the abstract, numerical example and experiment.
