@@ -33,3 +33,5 @@ Read [iterations](iterations.md) in order. All inherited studies and readings ar
 `d93d6bf` verified. New [scale forecast](scale-lock.md) before Caudo Fig. 2d. Initial and revised exchanges implemented. No new outcome access. Next confront pulse width, prove sign and test biology.
 
 `7b94f23` verified before Caudo. [External result and proof](scale.md). All Caudo outcomes used now open. Xie Figs. 3–4 still closed. 26,553,691 HTTP bytes. Next verify multi-generation contrast including survival, dose and structural uncertainty.
+
+`6c87775` verified. `python -m src.cx012_study && python -m src.cx012_checks`. Pair enumeration and mean transition agree. 26,553,691 HTTP bytes, cgroup about 146 CPU seconds since baseline. Next derive decision bounds across unknown placements and test memory.

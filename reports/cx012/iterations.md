@@ -48,3 +48,7 @@ With half-depth 50, slope 6, 50% legacy, the first exchange moves output little 
 ## 11. Narrow the scope and derive the boundary
 
 Neither tumour line reaches 19% median tracer CV. The 24% analogy fails. Earlier functional checkpoints can amplify smaller splits, but have to be measured. A variance exchange gives a sign in terms of copy value increments and acute curvature. For exponential continuation there is an exact cancellation class. Check realistic finite recursions, where continuation need not be exponential.
+
+## 12. Check persistence without an imposed ceiling
+
+At illustrative 15% pulse CV, an early maternal contribution of 0.75 and a steep dose gate, both populations are suppressed by more than the starting margin at generation 12. Their 24-generation outputs straddle one. A positive upper witness gives a rate below 0.994 even on unbounded copy space and a restricted lower witness exceeds 1.011. An initial factor-of-two error in the independent mean check was caught and corrected before use. The 48-point stress grid preserves ordering but only 17 ratios exceed 1.25 at generation 12. Rare bypass and low asymmetry weaken the application. Resolve which decisions survive without knowing the pairing.
