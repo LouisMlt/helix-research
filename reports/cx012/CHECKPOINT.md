@@ -31,3 +31,5 @@ Read [iterations](iterations.md) in order. All inherited studies and readings ar
 `776656e` verified. [Coupling hypothesis](exchange.md) prior to numerical comparison. Fixed-share exploratory laws in `src/cx012_pulse.py`. New literature including asymmetric receptor inheritance, segregation optimization and growth bias. 25,777,630 HTTP bytes. Test matched activity laws next.
 
 `d93d6bf` verified. New [scale forecast](scale-lock.md) before Caudo Fig. 2d. Initial and revised exchanges implemented. No new outcome access. Next confront pulse width, prove sign and test biology.
+
+`7b94f23` verified before Caudo. [External result and proof](scale.md). All Caudo outcomes used now open. Xie Figs. 3–4 still closed. 26,553,691 HTTP bytes. Next verify multi-generation contrast including survival, dose and structural uncertainty.

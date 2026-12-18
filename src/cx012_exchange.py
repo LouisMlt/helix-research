@@ -33,7 +33,8 @@ def blocks(n,scheme="opposite"):
 def pairs(n,p,scheme="opposite"):
     N,a,b,w=blocks(n,scheme)
     v=binom.pmf(np.arange(2*n+1),2*np.arange(n+1)[:,None],p)
-    i,j=np.where(v[:,N.astype(int)]*w>1.e-19)
+    i,j=np.column_stack([np.where(v[k:k+25,N.astype(int)]*w>1.e-19)+np.array([[k],[0]])
+                         for k in range(0,n+1,25)])
     return i,N[j]/2,a[j],b[j],w[j]*v[i,N[j].astype(int)]
 
 
@@ -62,21 +63,21 @@ def exchange(n,p,m=50,h=6,r=.5,limit=.35,f=1.,scheme="opposite",subset=0):
 
 
 def noise(n,p,m=50,h=6,r=.5,limit=.40,f=1.,scheme="opposite",align=-1,
-          shift=.0,extra=.0):
+          shift=.02,center=1.):
     # exchange large and small spread, centered at -(a+b)/2 in signed coordinates
     x=np.arange(n+1)
     K=matrix(n,p)
     base=K*hill(r*x[:,None]+(1-r)*x,m,h)
     i,z,a,b,w=pairs(n,p,scheme)
     a=align*a
-    c=-(a+b)/2
-    d=limit*r*i/(1-r)-abs(c)
+    c=-center*(a+b)*(1-r)/2
+    d=limit*r*i-abs(c)
     low=abs(c)*(1+shift) if shift>0 else np.zeros_like(c)
     ok=d>low
     i,z,a,b,w,c,d,low=[t[ok] for t in (i,z,a,b,w,c,d,low)]
     w=w*f
     freq=np.bincount(i,2*w,minlength=n+1)
-    rms=np.sqrt(np.bincount(i,w*(2*c*c+d*d+low*low)*((1-r)/(r*i))**2,minlength=n+1))
+    rms=np.sqrt(np.bincount(i,w*(2*c*c+d*d+low*low)*(1/(r*i))**2,minlength=n+1))
     out=[]
     for mode in [1,-1]:
         M=base.copy()
@@ -84,8 +85,8 @@ def noise(n,p,m=50,h=6,r=.5,limit=.40,f=1.,scheme="opposite",align=-1,
             for sign in (-1,1):
                 j=(z+sign*gap).astype(int)
                 val=r*i+(1-r)*j
-                v=val+(1-r)*sign*c
-                change=(hill(v+(1-r)*spread,m,h)+hill(v-(1-r)*spread,m,h))/2-hill(val,m,h)
+                v=val+sign*c
+                change=(hill(v+spread,m,h)+hill(v-spread,m,h))/2-hill(val,m,h)
                 M+=np.bincount(i*(n+1)+j,np.where(j>n,0,.5*w*change),
                                minlength=(n+1)**2)[:(n+1)**2].reshape(M.shape)
         out.append(M)

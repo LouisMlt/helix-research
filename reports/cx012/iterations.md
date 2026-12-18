@@ -44,3 +44,7 @@ Fixed 65:35 pulse, 50% rank concordance at every load, retention 0.92. A probe a
 ## 10. Magnitude is the problem
 
 With half-depth 50, slope 6, 50% legacy, the first exchange moves output little at generation 12. Reallocating variance rather than direction preserves all dose curves and can amplify the effect substantially, but requires substantial heterogeneity or a steep response. Lock an independent scale objection. Explore the information and sign implied by this exchange.
+
+## 11. Narrow the scope and derive the boundary
+
+Neither tumour line reaches 19% median tracer CV. The 24% analogy fails. Earlier functional checkpoints can amplify smaller splits, but have to be measured. A variance exchange gives a sign in terms of copy value increments and acute curvature. For exponential continuation there is an exact cancellation class. Check realistic finite recursions, where continuation need not be exponential.
