@@ -105,3 +105,7 @@ Checked the page renders, corrected two reference titles and added experiment-le
 ## 25 · Update the decision under measurement uncertainty
 
 Derived a coupling bound for both directions of arm-specific detection error. Independent polynomial and distribution calculations agree. At a 0.037 margin, power falls from 94.6% to 73.64% at 12 pairs. Plan 19 for a 0.14 effect and 0.15 paired SD under this margin. Generation margins must cost less than 8.6% of a joint read per well to beat pooled margins for the multicell task. Revised the manuscript and brief. These thresholds are conditional, not universal. Next clean replay and final claim audit.
+
+## 26 · Reconstruct from the remote branch
+
+A clean checkout recreated all numerical tables, figures and typeset documents without copies of prior results on their execution paths. Byte comparisons and 110 tests passed. The [reproduction guide](reproduction.md) ties the held-out results to immutable commits. Cloud session interruption after replay did not affect the results. Next finish the explicit claim audit and report.
