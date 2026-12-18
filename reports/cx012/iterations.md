@@ -28,3 +28,7 @@ HeLa has seven zero counts among 33 treated metaphases and zero reported zero pe
 ## 6. Switch to a measurable lineage law
 
 The detached-count proxy fails. A per-unit probability of transmitting zero, one or two active copies yields an exact change of measure. Protein inherited before circle loss can bridge a shortage. Summing functional output over a path may instead establish a delay-independent barrier. Need to test finite horizons, actual fitness signs, and possible reduction to classical amplification and mutation-selection work.
+
+## 7. A real decision gap in the proof
+
+At 90% retention, a smooth growth requirement of 50 units and Hill slope 6, the initial upper bound excludes sustained growth for one unit of cargo (0.836). For cargo pairs direct calculation predicts growth (1.102) but a conservative interval proof gives only 0.972. An unknown protein delay could seem decisive. Replace the floor argument with a pathwise use of protein conservation and growth curvature. Keep weak-retention and shallow-response failures visible.

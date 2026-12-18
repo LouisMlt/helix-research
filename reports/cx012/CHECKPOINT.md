@@ -23,3 +23,5 @@ Read [iterations](iterations.md) in order. All inherited studies and readings ar
 `bf008f2` verified. `python -m src.cx012_detach ../gate`. No eligible matched panels. Extended 9 and Figs. 1–2 open. Detachment Figs. 3–4 still closed. Next derive an observation law that needs no reconstructed pairs.
 
 `baefdb8` verified. [Analytic proposal](lineage-theory.md) before numerical work. No new outcome access to detachment Figs. 3–4. 23.37 MB before follow-up search. Next test finite cases and seek historical amplification rivals.
+
+`7cd41b4` verified. `python -m src.cx012_lineage`. Upper and lower brackets and numerical failures preserved. 24,360,801 bytes. Refine carryover result and reconstruct literature rivals next.
