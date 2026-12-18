@@ -11,3 +11,5 @@ sha256sum --quiet -c reports/cx011/SHA256SUMS
 ```
 
 Read [iterations](iterations.md) in order. All inherited studies and readings are prior knowledge. No merges. Next reconstruct the strongest alternatives to the candidate mechanisms.
+
+`c2fda9d` verified. First-pass [derivation and locked tests](pilot-theory.md). 20,395,390 recorded scientific bytes. Xie response and qPCR columns, Shibata sister outcomes still closed. Next check metadata and prepare masked forecasts. No primary claim yet.
