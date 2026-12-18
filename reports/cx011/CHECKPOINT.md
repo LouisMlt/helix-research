@@ -65,3 +65,28 @@ Everything in CX-009 and CX-010 is open, including all versions of those plates.
 `f5a90e61463a160d1e2363ba451182ab80ae8475` verified. Fresh single-branch clone, all 47 result files and both papers moved aside. `scripts/cx011.sh --input ../gate` and `scripts/cx011-paper.sh` reproduced all 49 byte for byte. All 110 tests passed. 223,868,018 µs cgroup at replay close. Cloud environment resumed 18 December 2026 UTC after replay. Worktree and prior checkout intact. No new data transfers. Next finish review and report.
 
 `82b4828` verified. All 392 additional cells map to at most one auxiliary family in each OCI well. `scripts/cx011.sh --input ../gate --start auxiliary`. Same 12 reviews after adding the auxiliary total. 111 tests. No fresh outcome. Repeat clean replay after this extension.
+
+## Final state · 18 December 2026 UTC
+
+Scientific and computational freeze `d13eb152daafef53ca8c0bb62e5766091cd608a2` verified remotely. The current documentation commit contains this checkpoint. Recover its exact SHA with the commands below. Original ten heads unchanged at the check. No merge. All outcome gates are open.
+
+**Best supported contribution.** Sharp group bounds and a minimum equal-cost review set worked on an archive of measured families. In OCI, 12 joint reads suffice at the five-point multicell width goal with the supplied margins. The all-label sensitivity needs an additional separate count. No data established an independent sustained-family prediction from treatment histories. Selective family deletion can reproduce two moments, motivating a singleton test with blanks, reliable detection and independent preparations. [Report and outstanding biological dependencies](scientific-report.md).
+
+**Verification.** A second clean single-branch clone passed all inherited manifests. Moved all 48 result files and both compiled documents out before replay. Rebuilt every file byte for byte from the seven verified inputs, 111 tests passed, including ten focused checks. No tracked changes. The final manifest covers 90 files, excluding the checkpoint and manifest themselves. See [reproduction](reproduction.md) for exact versions, sources and stage choices.
+
+```bash
+git clone --single-branch -b cx011/testing-shared-recovery-profiles https://github.com/LouisMlt/helix-research.git
+cd helix-research
+test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/cx011/testing-shared-recovery-profiles | cut -f1)"
+sha256sum --quiet -c reports/cx011/SHA256SUMS
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r environment/requirements-cx011.txt
+scripts/cx011.sh --input ../helix-inputs --fetch
+scripts/cx011-paper.sh
+python -m unittest discover -s tests
+sha256sum --quiet -c reports/cx011/SHA256SUMS
+git status --short
+```
+
+**Ledger.** New scientific HTTP traffic 12,492,776 bytes across 128 requests including failures and recorded headers, 37,507,224 bytes unused. Reused three hashed external plates. No GPU or incremental spending. Cgroup CPU observations approximate 220 s through first clean replay and 71 s from cloud resumption through second verification, excluding interruption and final packaging. These measurements include shared process overhead. No CPU or elapsed time cutoff. No lost work at the 17–18 December platform interruption. Pending scientific review only. No raw inputs in Git.

@@ -2,7 +2,7 @@
 
 [Main report](scientific-report.md) · [Methods paper](manuscript.pdf) · [Source and citation audit](inventory.md) · [Checkpoints](CHECKPOINT.md)
 
-Use the scientific branch. No edits to previous results or the base branch are required. The opening base is `0e645c5de9fbde28970934e39adceccc33066de3`. For an immutable run, check out the commit quoted with your download. Results and code for the measurement and detection analyses are already present at `f5a90e61463a160d1e2363ba451182ab80ae8475`.
+Use the scientific branch. No edits to previous results or the base branch are required. The opening base is `0e645c5de9fbde28970934e39adceccc33066de3`. For an immutable run, check out the commit quoted with your download. The final computational freeze is `d13eb152daafef53ca8c0bb62e5766091cd608a2`.
 
 ```bash
 git clone --single-branch -b cx011/testing-shared-recovery-profiles https://github.com/LouisMlt/helix-research.git

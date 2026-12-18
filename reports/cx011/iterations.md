@@ -113,3 +113,7 @@ A clean checkout recreated all numerical tables, figures and typeset documents w
 ## 27 · Restore all observed OCI cells without changing the locked estimand
 
 A quarter of the cell-line records had additional labels. Checked a post-score alternative rather than treating those cells as missing at random. One extra disjoint count per well suffices here. Reproduced all 577 family tallies, 12 joint reviews for the absolute 0.20-family width and 46 exact singleton reviews. All three full-label singleton counts per represented well increased but the assigned denominator remains uncertain. Updated the manuscript and tests. Next final replay and claim review.
+
+## 28 · Final scientific and reproducibility review
+
+Rebuilt the augmented study from a second clean checkout at `d13eb152daafef53ca8c0bb62e5766091cd608a2`. All 48 result files and both PDFs matched byte for byte. All 111 tests passed, including ten focused checks. No change to prior studies. The [claim table](scientific-report.md#6-review-of-the-manuscript-and-claims) retains failed claims and the strongest known counterexample for each major conclusion. No independent common-washout experiment with complete founder tracking was identified. The justified manuscript is a methods contribution with an explicit future discrimination test. The next biological step is a verified assignment ledger with matched pre-harvest images. No hidden outcomes remain.
