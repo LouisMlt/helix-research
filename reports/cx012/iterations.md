@@ -36,3 +36,7 @@ At 90% retention, a smooth growth requirement of 50 units and Hill slope 6, the 
 ## 8. Separate protein conservation from inheritance
 
 Jensen removes the asymptotic loss in the lower certificate on the high band. But protein can be conserved across *both* sisters and nevertheless subsidize the better template lineage. A scan over split size, retention, initial load and memory finds opposing early and late orders. Direct matrix evaluation is too routine to be the discovery. Seek which co-inheritance information is provably indispensable, including when concordance is measured.
+
+## 9. Challenge the apparent discriminant
+
+Fixed 65:35 pulse, 50% rank concordance at every load, retention 0.92. A probe at 60/50 with slope 6 found 1.12 vs 0.31 descendants at generation 12 depending on pulse orientation in extreme divisions. But covariance distinguishes these populations. Setting covariance to zero in the fixed-split model greatly reduced the effect (0.66 vs 0.59) and left different early activity. Construct a stricter impossibility with matched entire paired activity distributions. Reject if the biological decision no longer changes.

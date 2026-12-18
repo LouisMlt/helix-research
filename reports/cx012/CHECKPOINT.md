@@ -27,3 +27,5 @@ Read [iterations](iterations.md) in order. All inherited studies and readings ar
 `7cd41b4` verified. `python -m src.cx012_lineage`. Upper and lower brackets and numerical failures preserved. 24,360,801 bytes. Refine carryover result and reconstruct literature rivals next.
 
 `a6815ad` verified. [Carryover](protein.md) resolves much of the earlier gap. The stronger conjecture concerns sister allocation. Code and finite tests next. Figs. 3–4 still closed.
+
+`776656e` verified. [Coupling hypothesis](exchange.md) prior to numerical comparison. Fixed-share exploratory laws in `src/cx012_pulse.py`. New literature including asymmetric receptor inheritance, segregation optimization and growth bias. 25,777,630 HTTP bytes. Test matched activity laws next.
