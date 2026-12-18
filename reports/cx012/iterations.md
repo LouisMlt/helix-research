@@ -84,3 +84,7 @@ Independent integer verification from rounded witnesses bounds every interior ra
 ## 20. Recover without local analysis outputs
 
 Repeated the work from a clean GitHub clone with checked source workbooks, all analysis outputs and paper PDFs removed from their expected locations. Exact matches, 9 focused and 120 total tests. No prior study modified. Supplied proofs identify where the claims depend on the source of the pulse, sampling of families, active-state definition, independent transmission and loss heterogeneity.
+
+## 21. Final review
+
+The report distinguishes relative sensitivity, replacement and the survival probability of a family. Verified the linked objects in Git and checked the scientific manifest. The experimental question remains open. The theoretical result and negative biological checks are recoverable independently of this workspace.
