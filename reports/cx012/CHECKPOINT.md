@@ -1,0 +1,13 @@
+# Can distinct resistance routes create the same vulnerability?
+
+18 December 2026 UTC. Base `d672328fbdb0d7ae5c57372aaf8535f2aa323cbc` matched the live CX-011 head. Eleven prior heads, no CX-012 head. Separate clean checkout, inherited CX-011 manifest passed. Assignment SHA-256 `d0ef7becc454fd4d593f2ed7bd4d64f0f60d37589c47de09c696a5e9fffe097e`. The supplied previous report matches the prior deliverable byte for byte. No hidden outcomes opened. No new scientific transfers yet. 50,000,000 bytes available, CPU accounting starts at 78,541,432 µs. No time ceiling, GPU or incremental spending.
+
+```bash
+git clone --single-branch -b cx012/theory-of-acquired-vulnerability https://github.com/LouisMlt/helix-research.git
+cd helix-research
+git rev-parse HEAD
+git ls-remote origin refs/heads/cx012/theory-of-acquired-vulnerability
+sha256sum --quiet -c reports/cx011/SHA256SUMS
+```
+
+Read [iterations](iterations.md) in order. All inherited studies and readings are prior knowledge. No merges. Next reconstruct the strongest alternatives to the candidate mechanisms.
