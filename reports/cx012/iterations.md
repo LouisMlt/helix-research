@@ -56,3 +56,7 @@ At illustrative 15% pulse CV, an early maternal contribution of 0.75 and a steep
 ## 13. Restore uncertainty to the decision
 
 Allow every admissible equal-mass block to choose a different assignment, even by time and history. At 91% retention all acute data agree but 12-generation output can be 0.743–1.095. At 90.5% the upper bound falls below one. A mother-specific retention shift of ±0.015 or a second legacy age can erase the illustrative 24-step sign crossing at 91.5%. The ranking remains. Focus on the biological limit of acute prediction rather than precise critical retention.
+
+## 14. Give the microscopy rival a stronger test
+
+Optimizing the clipped packet prediction over each active set did not rescue it. But using the nuclear area fraction as the binomial allocation probability lowers 0 h loss to 0.0157, versus 0.0332. That uses simultaneous images. With 0.8–1.25 area ratio in both fit and score, the original advantage over binomial is under 1% at all times. Physical inference from extra foci noise is rejected. Independent checks of the tilt, sister outcome distributions, sign, positive witnesses, survival mean and backward envelopes passed.
