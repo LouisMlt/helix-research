@@ -25,3 +25,5 @@ Read [iterations](iterations.md) in order. All inherited studies and readings ar
 `baefdb8` verified. [Analytic proposal](lineage-theory.md) before numerical work. No new outcome access to detachment Figs. 3–4. 23.37 MB before follow-up search. Next test finite cases and seek historical amplification rivals.
 
 `7cd41b4` verified. `python -m src.cx012_lineage`. Upper and lower brackets and numerical failures preserved. 24,360,801 bytes. Refine carryover result and reconstruct literature rivals next.
+
+`a6815ad` verified. [Carryover](protein.md) resolves much of the earlier gap. The stronger conjecture concerns sister allocation. Code and finite tests next. Figs. 3–4 still closed.

@@ -32,3 +32,7 @@ The detached-count proxy fails. A per-unit probability of transmitting zero, one
 ## 7. A real decision gap in the proof
 
 At 90% retention, a smooth growth requirement of 50 units and Hill slope 6, the initial upper bound excludes sustained growth for one unit of cargo (0.836). For cargo pairs direct calculation predicts growth (1.102) but a conservative interval proof gives only 0.972. An unknown protein delay could seem decisive. Replace the floor argument with a pathwise use of protein conservation and growth curvature. Keep weak-retention and shallow-response failures visible.
+
+## 8. Separate protein conservation from inheritance
+
+Jensen removes the asymptotic loss in the lower certificate on the high band. But protein can be conserved across *both* sisters and nevertheless subsidize the better template lineage. A scan over split size, retention, initial load and memory finds opposing early and late orders. Direct matrix evaluation is too routine to be the discovery. Seek which co-inheritance information is provably indispensable, including when concordance is measured.
