@@ -52,3 +52,7 @@ Neither tumour line reaches 19% median tracer CV. The 24% analogy fails. Earlier
 ## 12. Check persistence without an imposed ceiling
 
 At illustrative 15% pulse CV, an early maternal contribution of 0.75 and a steep dose gate, both populations are suppressed by more than the starting margin at generation 12. Their 24-generation outputs straddle one. A positive upper witness gives a rate below 0.994 even on unbounded copy space and a restricted lower witness exceeds 1.011. An initial factor-of-two error in the independent mean check was caught and corrected before use. The 48-point stress grid preserves ordering but only 17 ratios exceed 1.25 at generation 12. Rare bypass and low asymmetry weaken the application. Resolve which decisions survive without knowing the pairing.
+
+## 13. Restore uncertainty to the decision
+
+Allow every admissible equal-mass block to choose a different assignment, even by time and history. At 91% retention all acute data agree but 12-generation output can be 0.743–1.095. At 90.5% the upper bound falls below one. A mother-specific retention shift of ±0.015 or a second legacy age can erase the illustrative 24-step sign crossing at 91.5%. The ranking remains. Focus on the biological limit of acute prediction rather than precise critical retention.
