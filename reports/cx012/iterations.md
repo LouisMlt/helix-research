@@ -76,3 +76,7 @@ The distinction between two marginal assays and a linked observation needs a str
 ## 18. An additional observable
 
 The full-curve equivalence assumes fixed molecular mixing. Expansion of the fourth moment gives an exact sign switch with relative expression gain. The later observation can need far fewer pairs than an earlier one, provided no selection has intervened. This breaks any claim that multimodal imaging is the only exit. Amended the abstract, numerical example and experiment.
+
+## 19. Recheck the strongest statements
+
+Independent integer verification from rounded witnesses bounds every interior ratio for decline by 0.993005, exterior by 0.511393 and every growth ratio on the retained band below by 1.011075. No reliance on a floating-point root or an artificial tail rule for the sign. Post-draft work on old template strands and circular DNA suggests no equivalent sign law. Multiple maturation times can indeed defeat fixed-time ambiguity. The paper now says so.

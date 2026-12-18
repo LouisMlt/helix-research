@@ -47,3 +47,5 @@ Read [iterations](iterations.md) in order. All inherited studies and readings ar
 `b3a96e1` verified. `scripts/cx012-paper.sh` produced 8 and 1 pages. No TeX warnings or overfull boxes. Reviewed page images. Next attack the matched-activity premise by allowing a second expression time.
 
 `8ae34b6` verified. `python -m src.cx012_timing`. Revised 9-page paper and 1-page brief. No hidden observations used. Next verify signs via independent extended precision, review priority and complete replay.
+
+`9ea86ad` verified. `python -m src.cx012_exact` certificates passed. Post-draft review appended to originality. Final scientific HTTP 27,427,608 bytes in 188 ledger entries. Next replay an independent remote checkout and complete the technical record.
