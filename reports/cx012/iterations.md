@@ -64,3 +64,7 @@ Optimizing the clipped packet prediction over each active set did not rescue it.
 ## 15. Reduce the theory
 
 Tomographic switching and a transport solver recover generic ambiguity. Ranking recipient fitness and ordinary branching recover the fixed split result. Retain the conditional result linking the spread of inherited protection in high-imbalance divisions to replacement, its cancellation law, and the calibrated limits on use. A prior equivalent or failure of a conservation check would reopen it.
+
+## 16. Make the physical prediction inspectable
+
+Illustrate an explicit matched pair of divisions with 12 total templates, conserved pulse and identical acute activities. Separate the generation-12 envelope, active family fractions and the high-legacy assumption. Reviewed rasterizations of both vector figures.

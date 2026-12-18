@@ -41,3 +41,5 @@ Read [iterations](iterations.md) in order. All inherited studies and readings ar
 `bd80a31` verified. 182 scientific requests, 27,227,797 bytes. `python -m unittest discover -s tests -p test_cx012.py` passed 8 checks. `python -m src.cx012_robust ../gate`. Wrappers staged for paper and figures, not yet runnable end to end. Next record reductions before drafting.
 
 `0ee6ace` verified. [Priority challenge](originality.md) and [search record](inventory.md) before manuscript. Next prepare primary figures and paper, then challenge the draft independently of these novelty decisions.
+
+`65f2d2f` verified. `python -m src.cx012_figure`, two original vector drawings and 320 dpi exports. Run scripts/cx012.sh with data next. Paper source follows.
