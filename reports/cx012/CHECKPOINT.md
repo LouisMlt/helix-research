@@ -21,3 +21,5 @@ Read [iterations](iterations.md) in order. All inherited studies and readings ar
 `4595b01` verified. [New lock](detachment-lock.md). All Xie detachment tables still closed. 22,550,878 HTTP bytes. Open Extended 9 and Figs. 1–2 next. Hold Figs. 3–4.
 
 `bf008f2` verified. `python -m src.cx012_detach ../gate`. No eligible matched panels. Extended 9 and Figs. 1–2 open. Detachment Figs. 3–4 still closed. Next derive an observation law that needs no reconstructed pairs.
+
+`baefdb8` verified. [Analytic proposal](lineage-theory.md) before numerical work. No new outcome access to detachment Figs. 3–4. 23.37 MB before follow-up search. Next test finite cases and seek historical amplification rivals.

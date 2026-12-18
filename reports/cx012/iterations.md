@@ -24,3 +24,7 @@ The simple independent model misses variation among mitoses. A concave transform
 ## 5. Confront a failed scale prediction
 
 HeLa has seven zero counts among 33 treated metaphases and zero reported zero percentages among 33 values. Other panels have different lengths. No paired molecular estimates, zero-truncated likelihood, or bootstrap of reconstructed cells justified. Even imposing compatible first moments, Cauchy gives 0.722 as an upper plug-in scale, below 1.177. The hypothesized HeLa demonstration fails. SNU16 allows but does not establish a crossing. Preserve this failure and find a direct molecular interpretation of the separate detachment distributions.
+
+## 6. Switch to a measurable lineage law
+
+The detached-count proxy fails. A per-unit probability of transmitting zero, one or two active copies yields an exact change of measure. Protein inherited before circle loss can bridge a shortage. Summing functional output over a path may instead establish a delay-independent barrier. Need to test finite horizons, actual fitness signs, and possible reduction to classical amplification and mutation-selection work.
