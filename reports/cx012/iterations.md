@@ -16,3 +16,7 @@ Twelve baseline clones imply a range of excess allocation noise. Fixed the foci-
 ## 3. Confront the forecasts
 
 The common allocation term wins all four clones at baseline, improving mean loss 12.7%. Similar gains under JQ1. But area correlation reaches 0.80 and matching area erases most excess, challenging literal interpretation. There are no zeros, indicative of conditioning or detection. In HeLa the 0.354 week-four ratio beats a flat forecast under geometric decay, but week two rebounds. Drug interaction ratios 0.575 and 0.455 at the two highest doses coexist with larger normalized residual signal than parental. Prior qualitative results replicated. Nothing here establishes a universal loss regime.
+
+## 4. Reformulate the loss process
+
+The simple independent model misses variation among mitoses. A concave transform yields a distribution-sensitive bound in units recoverable even when totals at zero are unknown. Ask whether two patterns of coverage with the same marginal can generate different persistence. Prospective check in new detachment columns, retaining the previous knowledge of drug direction. Need exact viability conditions and an originality challenge.
